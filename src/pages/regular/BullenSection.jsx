@@ -1092,142 +1092,153 @@ const BullenSection = () => {
           {activeSaleType === 'kach' && (
             <div className="mb-8 p-4 bg-cyan-50/50 rounded-lg border border-cyan-100">
               <h3 className="text-lg font-semibold mb-4 text-cyan-800">Kachi Badal</h3>
-              <form onSubmit={handleKachiBadalSubmit} className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-                <div>
-                  <label className="block text-sm font-medium mb-1">Date</label>
-                  <input
-                    type="date"
-                    value={kachiBadalFormData.date}
-                    onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, date: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 bg-white"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-1">From No</label>
-                  <input
-                    type="text"
-                    value={kachiBadalFormData.formNo}
-                    onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, formNo: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 bg-white"
-                    placeholder="From / Bill No"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-1">Bullen Name</label>
-                  <select
-                    value={kachiBadalFormData.bullenName}
-                    onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, bullenName: e.target.value, customBullenName: '' })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 bg-white"
-                    required
-                  >
-                    <option value="">Select Bullen</option>
-                    {bullenNames.map((name, index) => (
-                      <option key={index} value={name}>{name}</option>
-                    ))}
-                    <option value="new">+ Add New Bullen</option>
-                  </select>
-                </div>
-
-                {kachiBadalFormData.bullenName === 'new' && (
+              <form onSubmit={handleKachiBadalSubmit} className="space-y-4">
+                {/* Row 1: Date & Bullen Name */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1">New Bullen Name</label>
+                    <label className="block text-sm font-medium mb-1">Date</label>
                     <input
-                      type="text"
-                      value={kachiBadalFormData.customBullenName}
-                      onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, customBullenName: e.target.value })}
+                      type="date"
+                      value={kachiBadalFormData.date}
+                      onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, date: e.target.value })}
                       className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 bg-white"
-                      placeholder="Enter new bullen name"
                       required
                     />
                   </div>
-                )}
 
-                <div>
-                  <label className="block text-sm font-medium mb-1">Raw Silver Weight (g)</label>
-                  <input
-                    type="number"
-                    step="0.001"
-                    value={kachiBadalFormData.weight}
-                    onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, weight: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 bg-white"
-                    required
-                  />
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Bullen Name</label>
+                    <select
+                      value={kachiBadalFormData.bullenName}
+                      onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, bullenName: e.target.value, customBullenName: '' })}
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 bg-white"
+                      required
+                    >
+                      <option value="">Select Bullen</option>
+                      {bullenNames.map((name, index) => (
+                        <option key={index} value={name}>{name}</option>
+                      ))}
+                      <option value="new">+ Add New Bullen</option>
+                    </select>
+                  </div>
+
+                  {kachiBadalFormData.bullenName === 'new' && (
+                    <div className="md:col-span-2">
+                      <label className="block text-sm font-medium mb-1">New Bullen Name</label>
+                      <input
+                        type="text"
+                        value={kachiBadalFormData.customBullenName}
+                        onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, customBullenName: e.target.value })}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 bg-white"
+                        placeholder="Enter new bullen name"
+                        required
+                      />
+                    </div>
+                  )}
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium mb-1">Touch (%)</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={kachiBadalFormData.touch}
-                    onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, touch: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 bg-white"
-                    required
-                  />
+                {/* Row 2: From No, Raw Silver Weight, Touch, Total Fine */}
+                <div className="p-3 bg-white rounded-lg border border-cyan-200">
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-1">From No</label>
+                      <input
+                        type="text"
+                        value={kachiBadalFormData.formNo}
+                        onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, formNo: e.target.value })}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500"
+                        placeholder="From / Bill No"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Raw Silver Weight (g)</label>
+                      <input
+                        type="number"
+                        step="0.001"
+                        value={kachiBadalFormData.weight}
+                        onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, weight: e.target.value })}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Touch (%)</label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        value={kachiBadalFormData.touch}
+                        onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, touch: e.target.value })}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Total Fine (g) (Auto)</label>
+                      <input
+                        type="number"
+                        step="0.001"
+                        value={kachiBadalFormData.fine}
+                        readOnly
+                        className="w-full px-3 py-2 border rounded-lg bg-gray-100 cursor-not-allowed font-semibold text-cyan-700"
+                      />
+                    </div>
+                  </div>
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium mb-1">Total Fine (g) (Auto)</label>
-                  <input
-                    type="number"
-                    step="0.001"
-                    value={kachiBadalFormData.fine}
-                    readOnly
-                    className="w-full px-3 py-2 border rounded-lg bg-gray-100 cursor-not-allowed font-semibold text-cyan-700"
-                  />
-                </div>
+                {/* Row 3: Badal, Gut Return, Description */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Badala</label>
+                    <div className="flex">
+                      <input
+                        type="number"
+                        step="0.001"
+                        value={kachiBadalFormData.badal}
+                        onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, badal: e.target.value })}
+                        className="w-full px-3 py-2 border rounded-l-lg focus:ring-2 focus:ring-cyan-500 bg-white"
+                        placeholder="Badal amount"
+                        required
+                      />
+                      <select
+                        value={kachiBadalFormData.badalUnit}
+                        onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, badalUnit: e.target.value })}
+                        className="bg-gray-100 border border-l-0 px-3 py-2 rounded-r-lg font-medium text-sm focus:ring-2 focus:ring-cyan-500"
+                      >
+                        <option value="g">g</option>
+                        <option value="rs">₹</option>
+                      </select>
+                    </div>
+                  </div>
 
-                <div>
-                  <label className="block text-sm font-medium mb-1">Badal</label>
-                  <div className="flex">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Gut Return (g)</label>
                     <input
                       type="number"
                       step="0.001"
-                      value={kachiBadalFormData.badal}
-                      onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, badal: e.target.value })}
-                      className="w-full px-3 py-2 border rounded-l-lg focus:ring-2 focus:ring-cyan-500 bg-white"
-                      placeholder="Amount"
+                      value={kachiBadalFormData.gutReturn}
+                      onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, gutReturn: e.target.value })}
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 bg-white"
                       required
                     />
-                    <select
-                      value={kachiBadalFormData.badalUnit}
-                      onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, badalUnit: e.target.value })}
-                      className="bg-gray-100 border border-l-0 px-3 py-2 rounded-r-lg font-medium text-sm focus:ring-2 focus:ring-cyan-500"
-                    >
-                      <option value="g">g</option>
-                      <option value="rs">₹</option>
-                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Description</label>
+                    <input
+                      type="text"
+                      value={kachiBadalFormData.description}
+                      onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, description: e.target.value })}
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 bg-white"
+                      placeholder="Optional"
+                    />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-1">Gut Return (g)</label>
-                  <input
-                    type="number"
-                    step="0.001"
-                    value={kachiBadalFormData.gutReturn}
-                    onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, gutReturn: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 bg-white"
-                    required
-                  />
-                </div>
-
-                <div className="col-span-full">
-                  <label className="block text-sm font-medium mb-1">Description</label>
-                  <input
-                    type="text"
-                    value={kachiBadalFormData.description}
-                    onChange={(e) => setKachiBadalFormData({ ...kachiBadalFormData, description: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 bg-white"
-                    placeholder="Optional"
-                  />
-                </div>
-
-                <div className="col-span-full">
                   <button
                     type="submit"
                     className="px-6 py-2 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 transition-colors font-medium shadow-sm"
@@ -1243,130 +1254,141 @@ const BullenSection = () => {
           {activeSaleType === 'kach_to_kach' && (
             <div className="mb-8 p-4 bg-blue-50/50 rounded-lg border border-blue-100">
               <h3 className="text-lg font-semibold mb-4 text-blue-800">Kachi to Kachi Badal</h3>
-              <form onSubmit={handleKachToKachSubmit} className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-                <div>
-                  <label className="block text-sm font-medium mb-1">Date</label>
-                  <input
-                    type="date"
-                    value={kachToKachFormData.date}
-                    onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, date: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-1">From No</label>
-                  <input
-                    type="text"
-                    value={kachToKachFormData.formNo}
-                    onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, formNo: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
-                    placeholder="From / Bill No"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-1">Bullen Name</label>
-                  <select
-                    value={kachToKachFormData.bullenName}
-                    onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, bullenName: e.target.value, customBullenName: '' })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
-                    required
-                  >
-                    <option value="">Select Bullen</option>
-                    {bullenNames.map((name, index) => (
-                      <option key={index} value={name}>{name}</option>
-                    ))}
-                    <option value="new">+ Add New Bullen</option>
-                  </select>
-                </div>
-
-                {kachToKachFormData.bullenName === 'new' && (
+              <form onSubmit={handleKachToKachSubmit} className="space-y-4">
+                {/* Row 1: Date & Bullen Name */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1">New Bullen Name</label>
+                    <label className="block text-sm font-medium mb-1">Date</label>
                     <input
-                      type="text"
-                      value={kachToKachFormData.customBullenName}
-                      onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, customBullenName: e.target.value })}
+                      type="date"
+                      value={kachToKachFormData.date}
+                      onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, date: e.target.value })}
                       className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
-                      placeholder="Enter new bullen name"
                       required
                     />
                   </div>
-                )}
 
-                <div>
-                  <label className="block text-sm font-medium mb-1">Raw Silver (g)</label>
-                  <input
-                    type="number"
-                    step="0.001"
-                    value={kachToKachFormData.rawSilver}
-                    onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, rawSilver: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-1">Touch (%)</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={kachToKachFormData.touch}
-                    onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, touch: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-1">Fine Weight (g) (Auto)</label>
-                  <input
-                    type="number"
-                    step="0.001"
-                    value={kachToKachFormData.weight}
-                    readOnly
-                    className="w-full px-3 py-2 border rounded-lg bg-gray-100 cursor-not-allowed font-semibold text-blue-700"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-1">Badal</label>
-                  <div className="flex">
-                    <input
-                      type="number"
-                      step="0.001"
-                      value={kachToKachFormData.badal}
-                      onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, badal: e.target.value })}
-                      className="w-full px-3 py-2 border rounded-l-lg focus:ring-2 focus:ring-blue-500 bg-white"
-                      placeholder="Amount"
-                      required
-                    />
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Bullen Name</label>
                     <select
-                      value={kachToKachFormData.badalUnit}
-                      onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, badalUnit: e.target.value })}
-                      className="bg-gray-100 border border-l-0 px-3 py-2 rounded-r-lg font-medium text-sm focus:ring-2 focus:ring-blue-500"
+                      value={kachToKachFormData.bullenName}
+                      onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, bullenName: e.target.value, customBullenName: '' })}
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
+                      required
                     >
-                      <option value="g">g</option>
-                      <option value="rs">₹</option>
+                      <option value="">Select Bullen</option>
+                      {bullenNames.map((name, index) => (
+                        <option key={index} value={name}>{name}</option>
+                      ))}
+                      <option value="new">+ Add New Bullen</option>
                     </select>
                   </div>
+
+                  {kachToKachFormData.bullenName === 'new' && (
+                    <div className="md:col-span-2">
+                      <label className="block text-sm font-medium mb-1">New Bullen Name</label>
+                      <input
+                        type="text"
+                        value={kachToKachFormData.customBullenName}
+                        onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, customBullenName: e.target.value })}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
+                        placeholder="Enter new bullen name"
+                        required
+                      />
+                    </div>
+                  )}
                 </div>
 
-                <div className="col-span-full">
-                  <label className="block text-sm font-medium mb-1">Description</label>
-                  <input
-                    type="text"
-                    value={kachToKachFormData.description}
-                    onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, description: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
-                    placeholder="Optional"
-                  />
+                {/* Row 2: From No, Raw Silver, Touch, Weight */}
+                <div className="p-3 bg-white rounded-lg border border-blue-200">
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-1">From No</label>
+                      <input
+                        type="text"
+                        value={kachToKachFormData.formNo}
+                        onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, formNo: e.target.value })}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                        placeholder="From / Bill No"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Raw Silver (g)</label>
+                      <input
+                        type="number"
+                        step="0.001"
+                        value={kachToKachFormData.rawSilver}
+                        onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, rawSilver: e.target.value })}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Touch (%)</label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        value={kachToKachFormData.touch}
+                        onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, touch: e.target.value })}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Weight (g) (Auto)</label>
+                      <input
+                        type="number"
+                        step="0.001"
+                        value={kachToKachFormData.weight}
+                        readOnly
+                        className="w-full px-3 py-2 border rounded-lg bg-gray-100 cursor-not-allowed font-semibold text-blue-700"
+                      />
+                    </div>
+                  </div>
                 </div>
 
-                <div className="col-span-full">
+                {/* Row 3: Badala & Description */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Badala</label>
+                    <div className="flex">
+                      <input
+                        type="number"
+                        step="0.001"
+                        value={kachToKachFormData.badal}
+                        onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, badal: e.target.value })}
+                        className="w-full px-3 py-2 border rounded-l-lg focus:ring-2 focus:ring-blue-500 bg-white"
+                        placeholder="Badal amount"
+                        required
+                      />
+                      <select
+                        value={kachToKachFormData.badalUnit}
+                        onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, badalUnit: e.target.value })}
+                        className="bg-gray-100 border border-l-0 px-3 py-2 rounded-r-lg font-medium text-sm focus:ring-2 focus:ring-blue-500"
+                      >
+                        <option value="g">g</option>
+                        <option value="rs">₹</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Description</label>
+                    <input
+                      type="text"
+                      value={kachToKachFormData.description}
+                      onChange={(e) => setKachToKachFormData({ ...kachToKachFormData, description: e.target.value })}
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
+                      placeholder="Optional"
+                    />
+                  </div>
+                </div>
+
+                <div>
                   <button
                     type="submit"
                     className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-sm"
