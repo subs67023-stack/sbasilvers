@@ -190,6 +190,11 @@ export default function CustomerLedgerModal({ customer, onClose }) {
                                                                 {txn.type.replace('_', ' ')}
                                                             </span>
                                                             {txn.notes && <div className="text-xs text-gray-500 mt-1">{txn.notes}</div>}
+                                                            {txn.pieces > 0 && (
+                                                                <span className="inline-block bg-blue-50 text-blue-700 text-[10px] font-semibold px-1.5 py-0.5 rounded border border-blue-200 mt-1">
+                                                                    {txn.pieces} pcs settled
+                                                                </span>
+                                                            )}
                                                             {txn.sale?.voucherNumber && <div className="text-xs text-blue-500">#{txn.sale.voucherNumber}</div>}
                                                         </td>
 

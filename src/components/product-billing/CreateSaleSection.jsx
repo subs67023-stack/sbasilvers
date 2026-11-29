@@ -38,6 +38,8 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
 
     // Payment States
     const [paymentMode, setPaymentMode] = useState('none'); // none, silver, cash, multiple
+    const [settlePieces, setSettlePieces] = useState('');
+    const [userModifiedSettlePieces, setUserModifiedSettlePieces] = useState(false);
     const [silverPaymentsList, setSilverPaymentsList] = useState([]);
     const [newSilverPayment, setNewSilverPayment] = useState({
         name: '',
@@ -165,11 +167,13 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
     };
 
     const calculateTotals = () => {
+        let totalPieces = 0;
         let totalNetWeight = 0;
         let totalSilverWeight = 0;
         let subtotal = 0;
 
         items.forEach(item => {
+            const pcs = parseInt(item.pieces) || 0;
             const net = parseFloat(item.netWeight) || 0;
             const wastage = parseFloat(item.wastage) || 0;
             const touch = parseFloat(item.touch) || 0;
@@ -179,6 +183,7 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
             const silver = Math.round(((touch + wastage) * net) / 100);
             const labor = (gross / 1000) * laborRate;
 
+            totalPieces += pcs;
             totalNetWeight += net;
             totalSilverWeight += silver;
             subtotal += labor;
@@ -214,6 +219,7 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
         const balanceSilver = Math.round(billTotalSilver - paidSilver - c4sWeight);
 
         return {
+            totalPieces,
             totalNetWeight: totalNetWeight.toFixed(3),
             totalSilverWeight: Math.round(totalSilverWeight),
             subtotal: subtotal.toFixed(2),
@@ -232,16 +238,26 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
 
     const totals = calculateTotals();
 
+    useEffect(() => {
+        if (!userModifiedSettlePieces && totals.totalPieces > 0) {
+            setSettlePieces(totals.totalPieces.toString());
+        }
+    }, [totals.totalPieces, userModifiedSettlePieces]);
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (loading) return; // Prevent double submission
         setLoading(true);
 
         try {
+            const pcsToSettle = parseInt(settlePieces || 0);
+
             const payload = {
                 customerId: formData.customerId,
                 billingType: 'wholesale',
                 date: formData.date,
+                totalPieces: totals.totalPieces,
+                settledPieces: pcsToSettle,
                 items: items.map(item => ({
                     ...item,
                     pieces: item.pieces !== '' && item.pieces !== null ? parseInt(item.pieces) : 0,
@@ -257,6 +273,7 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
                 paidSilver: totals.paidSilver,
                 notes: formData.notes && formData.notes.trim() ? formData.notes.trim() : '',
                 paymentDetails: {
+                    settledPieces: pcsToSettle,
                     silverPayments: silverPaymentsList.map(sp => ({
                         name: sp.name && sp.name.trim() ? sp.name.trim() : null,
                         fromNo: sp.fromNo && sp.fromNo.trim() ? sp.fromNo.trim() : null,
@@ -271,6 +288,10 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
                     }
                 }
             };
+
+            if (pcsToSettle > 0) {
+                payload.notes = (payload.notes ? payload.notes + '\n' : '') + `[Settled Pieces]: ${pcsToSettle} pcs`;
+            }
 
             // Append detailed payment info to notes if silver payments exist
             if (silverPaymentsList.length > 0) {
@@ -406,6 +427,33 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
 
                 <div className="bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-lg border border-green-200">
                     <h3 className="text-lg font-bold mb-4 text-gray-800">Payment</h3>
+
+                    {/* Pieces Settle UI */}
+                    <div className="bg-white p-3 rounded-lg border border-blue-200 mb-4 shadow-sm">
+                        <div className="flex justify-between items-center mb-1">
+                            <label className="block text-xs font-bold text-blue-900">
+                                Settle Pcs (Pieces Settled)
+                            </label>
+                            <span className="text-xs text-blue-700 font-medium">
+                                Total Pcs Sold: <b>{totals.totalPieces} pcs</b>
+                            </span>
+                        </div>
+                        <input
+                            type="number"
+                            min="0"
+                            value={settlePieces}
+                            onChange={e => {
+                                setSettlePieces(e.target.value);
+                                setUserModifiedSettlePieces(true);
+                            }}
+                            className="w-full p-2 border rounded font-bold text-base text-blue-900 bg-white focus:ring-2 focus:ring-blue-500"
+                            placeholder="Pieces settled with this bill"
+                        />
+                        <p className="text-[11px] text-gray-500 mt-1">
+                            Pieces sold in this bill that are settled with this payment.
+                        </p>
+                    </div>
+
                     <div className="flex gap-2 mb-4">
                         {['none', 'silver', 'cash', 'cashsilver', 'multiple'].map(mode => (
                             <button
@@ -539,6 +587,21 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
                             <div className="flex justify-between border-t pt-2 font-bold text-lg text-red-600">
                                 <span>Bal. Labor</span>
                                 <span>₹{totals.balanceLabor}</span>
+                            </div>
+                            {/* Pieces Summary */}
+                            <div className="border-t pt-2 mt-2 space-y-1">
+                                <div className="flex justify-between text-xs text-blue-900">
+                                    <span>Total Pcs Sold:</span>
+                                    <span className="font-bold">{totals.totalPieces} pcs</span>
+                                </div>
+                                <div className="flex justify-between text-xs text-green-700">
+                                    <span>- Settled Pcs:</span>
+                                    <span className="font-bold">{parseInt(settlePieces) || 0} pcs</span>
+                                </div>
+                                <div className="flex justify-between text-xs text-orange-700 font-semibold">
+                                    <span>Unsettled Pcs:</span>
+                                    <span>{Math.max(0, totals.totalPieces - (parseInt(settlePieces) || 0))} pcs</span>
+                                </div>
                             </div>
                         </div>
                     </div>

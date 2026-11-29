@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../utils/api';
 
 export default function ProductPaymentModal({ open, sale, onClose, onUpdate }) {
     const [loading, setLoading] = useState(false);
     const [paymentMode, setPaymentMode] = useState('cash'); // cash, silver, cashsilver, multiple
+    const [settlePieces, setSettlePieces] = useState('');
 
     // Payment States
     const [payments, setPayments] = useState({
@@ -23,6 +24,25 @@ export default function ProductPaymentModal({ open, sale, onClose, onUpdate }) {
         touch: '',
         fine: ''
     });
+
+    const totalPcsSold = sale?.totalPieces > 0
+        ? parseInt(sale.totalPieces)
+        : (sale?.items?.reduce((sum, item) => sum + (parseInt(item.pieces) || 0), 0) || 0);
+
+    const alreadySettled = parseInt(sale?.settledPieces) || 0;
+    const remainingPcs = Math.max(0, totalPcsSold - alreadySettled);
+
+    useEffect(() => {
+        if (sale && open) {
+            const total = sale.totalPieces > 0
+                ? parseInt(sale.totalPieces)
+                : (sale.items?.reduce((sum, item) => sum + (parseInt(item.pieces) || 0), 0) || 0);
+            const settled = parseInt(sale.settledPieces) || 0;
+            const rem = Math.max(0, total - settled);
+            // Default to remaining pcs if any, otherwise total pcs
+            setSettlePieces(rem > 0 ? rem.toString() : (total > 0 ? total.toString() : ''));
+        }
+    }, [sale, open]);
 
     // Silver Helper Functions
     const handleNewSilverPaymentChange = (field, value) => {
@@ -59,9 +79,10 @@ export default function ProductPaymentModal({ open, sale, onClose, onUpdate }) {
         const silverTotal = parseFloat(calculateTotalPaidSilver());
         const cashForSilverWt = parseFloat(payments.cashForSilver.weight || 0);
         const cashForSilverRate = parseFloat(payments.cashForSilver.rate || 0);
+        const pcsToSettle = parseInt(settlePieces || 0);
 
-        if (cashAmount <= 0 && silverTotal <= 0 && cashForSilverWt <= 0) {
-            alert('Please enter at least one payment amount (Cash or Silver)');
+        if (cashAmount <= 0 && silverTotal <= 0 && cashForSilverWt <= 0 && pcsToSettle <= 0) {
+            alert('Please enter at least one payment amount (Cash, Silver) or Pieces to Settle');
             return;
         }
 
@@ -75,15 +96,20 @@ export default function ProductPaymentModal({ open, sale, onClose, onUpdate }) {
                     rate: cashForSilverRate
                 },
                 paymentMode: paymentMode,
+                settledPieces: pcsToSettle,
                 notes: 'Payment Received',
                 paymentDetails: {
                     silverPayments: silverPaymentsList,
                     cashPayment: payments.cash,
-                    cashForSilver: payments.cashForSilver
+                    cashForSilver: payments.cashForSilver,
+                    settledPieces: pcsToSettle
                 }
             };
 
             // Construct detailed notes
+            if (pcsToSettle > 0) {
+                payload.notes += `\n[Settled Pieces]: ${pcsToSettle} pcs`;
+            }
             if (silverPaymentsList.length > 0) {
                 let paymentNote = `\n[Silver Payments]:\n`;
                 silverPaymentsList.forEach(p => {
@@ -94,7 +120,6 @@ export default function ProductPaymentModal({ open, sale, onClose, onUpdate }) {
             if (cashForSilverWt > 0) {
                 payload.notes += `\n[Cash for Silver]: ${cashForSilverWt}g @ ₹${cashForSilverRate}/g`;
             }
-
 
             const res = await api.post(`/product-billing/sales/${sale.id}/payment`, payload);
 
@@ -118,30 +143,69 @@ export default function ProductPaymentModal({ open, sale, onClose, onUpdate }) {
             <motion.div
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                className="bg-white rounded-lg p-6 w-[500px] shadow-xl max-h-[90vh] overflow-y-auto"
+                className="bg-white rounded-lg p-6 w-[520px] shadow-xl max-h-[90vh] overflow-y-auto"
             >
                 <h3 className="text-xl font-bold mb-4">Record Payment</h3>
                 <div className="bg-gray-100 p-3 rounded mb-4 text-sm">
-                    <p>Voucher: <b>{sale.voucherNumber}</b></p>
-                    <div className="grid grid-cols-2 gap-4 mt-2">
-                        <div className="text-red-600 font-bold">Labor Due: ₹{sale.balanceLabor}</div>
-                        <div className="text-orange-600 font-bold">Silver Due: {Math.round(parseFloat(sale.balanceSilver || 0))} g</div>
+                    <div className="flex justify-between items-center">
+                        <p>Voucher: <b>{sale.voucherNumber}</b></p>
+                        <span className="text-xs bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded font-semibold">
+                            Product Billing
+                        </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 mt-2">
+                        <div className="text-red-600 font-bold text-xs">
+                            Labor Due: ₹{parseFloat(sale.balanceLabor || 0).toLocaleString()}
+                        </div>
+                        <div className="text-orange-600 font-bold text-xs">
+                            Silver Due: {Math.round(parseFloat(sale.balanceSilver || 0))} g
+                        </div>
+                        <div className="text-blue-700 font-bold text-xs">
+                            Pcs Sold: {totalPcsSold}
+                            {alreadySettled > 0 && <span className="block text-[10px] text-green-700 font-normal">({alreadySettled} settled)</span>}
+                        </div>
                     </div>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
+                    {/* Pieces Settle UI */}
+                    <div className="bg-blue-50 p-3 rounded border border-blue-200">
+                        <div className="flex justify-between items-center mb-1">
+                            <label className="block text-xs font-bold text-blue-900">
+                                Settle Pcs (Pieces Settled)
+                            </label>
+                            <span className="text-xs text-blue-700 font-medium">
+                                Sold: <b>{totalPcsSold} pcs</b> {alreadySettled > 0 && `| Remaining: ${remainingPcs} pcs`}
+                            </span>
+                        </div>
+                        <input
+                            type="number"
+                            min="0"
+                            value={settlePieces}
+                            onChange={e => setSettlePieces(e.target.value)}
+                            className="w-full p-2 border rounded font-bold text-base text-blue-900 bg-white focus:ring-2 focus:ring-blue-500"
+                            placeholder="Enter pieces settled"
+                        />
+                        <p className="text-[11px] text-gray-500 mt-1">
+                            Pieces sold in this bill that are settled with this payment.
+                        </p>
+                    </div>
+
                     {/* Payment Mode Selector */}
-                    <div className="flex gap-2 mb-2">
-                        {['cash', 'silver', 'cashsilver', 'multiple'].map(mode => (
-                            <button
-                                key={mode}
-                                type="button"
-                                onClick={() => setPaymentMode(mode)}
-                                className={`px-2 py-1 text-xs rounded capitalize ${paymentMode === mode ? 'bg-blue-600 text-white shadow' : 'bg-white border hover:bg-gray-50'}`}
-                            >
-                                {mode === 'cash' ? 'Cash' : mode === 'cashsilver' ? 'Cash/Silver' : mode}
-                            </button>
-                        ))}
+                    <div>
+                        <label className="block text-xs font-medium text-gray-700 mb-1">Payment Mode</label>
+                        <div className="flex gap-2 mb-2">
+                            {['cash', 'silver', 'cashsilver', 'multiple'].map(mode => (
+                                <button
+                                    key={mode}
+                                    type="button"
+                                    onClick={() => setPaymentMode(mode)}
+                                    className={`px-2 py-1 text-xs rounded capitalize ${paymentMode === mode ? 'bg-blue-600 text-white shadow' : 'bg-white border hover:bg-gray-50'}`}
+                                >
+                                    {mode === 'cash' ? 'Cash' : mode === 'cashsilver' ? 'Cash/Silver' : mode}
+                                </button>
+                            ))}
+                        </div>
                     </div>
 
                     <AnimatePresence>
