@@ -44,6 +44,52 @@ const JamaKharchCash = () => {
   const [dateSortOrder, setDateSortOrder] = useState('desc'); // 'desc' = latest first, 'asc' = oldest first
   const [filteredTransactions, setFilteredTransactions] = useState([]);
 
+  // Edit State
+  const [editingTxn, setEditingTxn] = useState(null);
+  const [editFormData, setEditFormData] = useState({
+    date: '',
+    amount: '',
+    name: '',
+    description: '',
+    type: 'JAMA'
+  });
+  const [editLoading, setEditLoading] = useState(false);
+
+  const handleOpenEdit = (txn) => {
+    setEditingTxn(txn);
+    setEditFormData({
+      date: txn.date ? String(txn.date).split('T')[0] : getTodayDate(),
+      amount: txn.amount || '',
+      name: txn.name || '',
+      description: txn.description || '',
+      type: txn.type || 'JAMA'
+    });
+  };
+
+  const handleSaveEdit = async (e) => {
+    e.preventDefault();
+    if (!editingTxn) return;
+    setEditLoading(true);
+    try {
+      await api.put(`/regular-jama-kharch/cash/${editingTxn.id}`, {
+        date: editFormData.date,
+        amount: parseFloat(editFormData.amount),
+        name: editFormData.name,
+        description: editFormData.description,
+        type: editFormData.type
+      });
+      alert('Transaction updated successfully!');
+      setEditingTxn(null);
+      fetchTransactions();
+      fetchOverallAnalysis();
+    } catch (error) {
+      console.error('Error updating transaction:', error);
+      alert('Failed to update transaction');
+    } finally {
+      setEditLoading(false);
+    }
+  };
+
   // Form State
   const [formData, setFormData] = useState({
     date: getTodayDate(),
@@ -524,14 +570,23 @@ const JamaKharchCash = () => {
 
                               <td className="p-3 font-medium text-gray-800">{txn.name}</td>
                               <td className="p-3 text-gray-600">{txn.description || '-'}</td>
-                              <td className="p-3 text-center">
-                                <button
-                                  onClick={() => handleDelete(txn.id)}
-                                  className="text-rose-600 hover:text-rose-800 p-1 rounded hover:bg-rose-50 transition"
-                                  title="Delete entry"
-                                >
-                                  🗑️ Delete
-                                </button>
+                              <td className="p-3 text-center whitespace-nowrap">
+                                <div className="flex items-center justify-center gap-2">
+                                  <button
+                                    onClick={() => handleOpenEdit(txn)}
+                                    className="text-blue-600 hover:text-blue-800 p-1.5 rounded hover:bg-blue-50 transition font-medium flex items-center gap-1 text-xs"
+                                    title="Edit entry"
+                                  >
+                                    ✏️ Edit
+                                  </button>
+                                  <button
+                                    onClick={() => handleDelete(txn.id)}
+                                    className="text-rose-600 hover:text-rose-800 p-1.5 rounded hover:bg-rose-50 transition font-medium flex items-center gap-1 text-xs"
+                                    title="Delete entry"
+                                  >
+                                    🗑️ Delete
+                                  </button>
+                                </div>
                               </td>
                             </tr>
                           );
@@ -761,6 +816,97 @@ const JamaKharchCash = () => {
                 </div>
               </>
             ) : null}
+          </div>
+        )}
+        {/* EDIT TRANSACTION MODAL */}
+        {editingTxn && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+            <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full p-6 border border-gray-200 animate-scale-in">
+              <div className="flex justify-between items-center pb-3 border-b mb-4">
+                <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
+                  <span>✏️</span> Edit Cash Entry (हिशोब संपादन)
+                </h3>
+                <button
+                  onClick={() => setEditingTxn(null)}
+                  className="text-gray-400 hover:text-gray-600 text-lg font-bold w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100"
+                >
+                  ✕
+                </button>
+              </div>
+              <form onSubmit={handleSaveEdit} className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-gray-700 mb-1">Date *</label>
+                    <input
+                      type="date"
+                      value={editFormData.date}
+                      onChange={e => setEditFormData({ ...editFormData, date: e.target.value })}
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-gray-700 mb-1">Type *</label>
+                    <select
+                      value={editFormData.type}
+                      onChange={e => setEditFormData({ ...editFormData, type: e.target.value })}
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm font-bold"
+                      required
+                    >
+                      <option value="JAMA" className="text-emerald-700 font-bold">📥 JAMA (आवक)</option>
+                      <option value="KHARCHA" className="text-rose-700 font-bold">📤 KHARCHA (जावक)</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 mb-1">Amount (₹) *</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    value={editFormData.amount}
+                    onChange={e => setEditFormData({ ...editFormData, amount: e.target.value })}
+                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm font-bold"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 mb-1">Party / Person Name *</label>
+                  <input
+                    type="text"
+                    value={editFormData.name}
+                    onChange={e => setEditFormData({ ...editFormData, name: e.target.value })}
+                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 mb-1">Description / Remarks</label>
+                  <input
+                    type="text"
+                    value={editFormData.description}
+                    onChange={e => setEditFormData({ ...editFormData, description: e.target.value })}
+                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm"
+                    placeholder="Optional notes"
+                  />
+                </div>
+                <div className="flex justify-end gap-3 pt-3 border-t">
+                  <button
+                    type="button"
+                    onClick={() => setEditingTxn(null)}
+                    className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-sm font-semibold transition"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={editLoading}
+                    className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-bold shadow transition flex items-center gap-1.5"
+                  >
+                    {editLoading ? 'Saving...' : '💾 Save Changes'}
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         )}
       </div>

@@ -45,6 +45,84 @@ const JamaKharchSilver = () => {
   const [dateSortOrder, setDateSortOrder] = useState('desc'); // 'desc' = latest first, 'asc' = oldest first
   const [filteredTransactions, setFilteredTransactions] = useState([]);
 
+  // Edit State
+  const [editingTxn, setEditingTxn] = useState(null);
+  const [editFormData, setEditFormData] = useState({
+    date: '',
+    type: 'JAMA',
+    silverType: 'fine',
+    silverWeight: '',
+    formNo: '',
+    grossWeight: '',
+    touch: '',
+    totalSilver: '',
+    name: '',
+    description: ''
+  });
+  const [editLoading, setEditLoading] = useState(false);
+
+  const handleOpenEdit = (txn) => {
+    setEditingTxn(txn);
+    setEditFormData({
+      date: txn.date ? String(txn.date).split('T')[0] : getTodayDate(),
+      type: txn.type || 'JAMA',
+      silverType: txn.silverType || 'fine',
+      silverWeight: txn.silverWeight || '',
+      formNo: txn.formNo || '',
+      grossWeight: txn.grossWeight || '',
+      touch: txn.touch || '',
+      totalSilver: txn.totalSilver || txn.silverWeight || '',
+      name: txn.name || '',
+      description: txn.description || ''
+    });
+  };
+
+  const handleEditGrossTouchChange = (field, val) => {
+    const updated = { ...editFormData, [field]: val };
+    const g = parseFloat(field === 'grossWeight' ? val : updated.grossWeight) || 0;
+    const t = parseFloat(field === 'touch' ? val : updated.touch) || 0;
+    if (g > 0 && t > 0) {
+      updated.totalSilver = Math.round(((g * t) / 100) * 1000) / 1000;
+    }
+    setEditFormData(updated);
+  };
+
+  const handleSaveEdit = async (e) => {
+    e.preventDefault();
+    if (!editingTxn) return;
+    setEditLoading(true);
+    try {
+      const payload = {
+        date: editFormData.date,
+        type: editFormData.type,
+        silverType: editFormData.silverType,
+        name: editFormData.name,
+        description: editFormData.description
+      };
+
+      if (editFormData.silverType === 'fine') {
+        payload.silverWeight = parseFloat(editFormData.silverWeight);
+      } else {
+        payload.formNo = editFormData.formNo;
+        payload.grossWeight = parseFloat(editFormData.grossWeight);
+        payload.touch = parseFloat(editFormData.touch);
+        payload.totalSilver = parseFloat(editFormData.totalSilver);
+        payload.silverWeight = parseFloat(editFormData.totalSilver);
+      }
+
+      await api.put(`/wholesale-jama-kharch/silver/${editingTxn.id}`, payload);
+      alert('Transaction updated successfully!');
+      setEditingTxn(null);
+      fetchTransactions();
+      fetchOverallAnalysis();
+    } catch (error) {
+      console.error('Error updating silver transaction:', error);
+      alert('Failed to update transaction');
+    } finally {
+      setEditLoading(false);
+    }
+  };
+
   // Forms
   const [fineFormData, setFineFormData] = useState({
     date: getTodayDate(),
@@ -739,7 +817,14 @@ const JamaKharchSilver = () => {
                                   txn.description || '-'
                                 )}
                               </td>
-                              <td className="p-3 text-center">
+                              <td className="p-3 text-center whitespace-nowrap space-x-2">
+                                <button
+                                  onClick={() => handleOpenEdit(txn)}
+                                  className="text-blue-600 hover:text-blue-800 p-1 rounded hover:bg-blue-50 transition font-medium"
+                                  title="Edit entry"
+                                >
+                                  ✏️ Edit
+                                </button>
                                 <button
                                   onClick={() => handleDelete(txn.id)}
                                   className="text-rose-600 hover:text-rose-800 p-1 rounded hover:bg-rose-50 transition"
@@ -982,6 +1067,188 @@ const JamaKharchSilver = () => {
                 </div>
               </>
             ) : null}
+          </div>
+        )}
+
+        {/* Edit Silver Transaction Modal */}
+        {editingTxn && (
+          <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full p-6 animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto">
+              <div className="flex justify-between items-center pb-3 border-b mb-4">
+                <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
+                  <span>✏️</span> Edit Silver Transaction
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setEditingTxn(null)}
+                  className="text-gray-400 hover:text-gray-600 text-xl font-bold"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <form onSubmit={handleSaveEdit} className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-gray-700 mb-1">Date *</label>
+                    <input
+                      type="date"
+                      value={editFormData.date}
+                      onChange={e => setEditFormData({ ...editFormData, date: e.target.value })}
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-gray-700 mb-1">Type *</label>
+                    <select
+                      value={editFormData.type}
+                      onChange={e => setEditFormData({ ...editFormData, type: e.target.value })}
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm font-bold"
+                      required
+                    >
+                      <option value="JAMA" className="text-emerald-700 font-bold">📥 JAMA (आवक)</option>
+                      <option value="KHARCHA" className="text-rose-700 font-bold">📤 KHARCHA (जावक)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 mb-1">Silver Type</label>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setEditFormData({ ...editFormData, silverType: 'fine' })}
+                      className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold border transition ${
+                        editFormData.silverType === 'fine'
+                          ? 'bg-blue-600 text-white border-blue-600 shadow'
+                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-gray-300'
+                      }`}
+                    >
+                      ✨ Fine Silver
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditFormData({ ...editFormData, silverType: 'raw' })}
+                      className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold border transition ${
+                        editFormData.silverType === 'raw'
+                          ? 'bg-blue-600 text-white border-blue-600 shadow'
+                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-gray-300'
+                      }`}
+                    >
+                      🪙 Raw Silver (Touch)
+                    </button>
+                  </div>
+                </div>
+
+                {editFormData.silverType === 'fine' ? (
+                  <div>
+                    <label className="block text-xs font-bold text-gray-700 mb-1">Silver Weight (Grams) *</label>
+                    <input
+                      type="number"
+                      step="0.001"
+                      value={editFormData.silverWeight}
+                      onChange={e => setEditFormData({ ...editFormData, silverWeight: e.target.value })}
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm font-bold"
+                      placeholder="e.g. 150.50"
+                      required
+                    />
+                  </div>
+                ) : (
+                  <div className="space-y-3 bg-gray-50 p-3 rounded-lg border border-gray-200">
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-bold text-gray-700 mb-1">Form No</label>
+                        <input
+                          type="text"
+                          value={editFormData.formNo}
+                          onChange={e => setEditFormData({ ...editFormData, formNo: e.target.value })}
+                          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm"
+                          placeholder="Optional"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-gray-700 mb-1">Gross Wt (g) *</label>
+                        <input
+                          type="number"
+                          step="0.001"
+                          value={editFormData.grossWeight}
+                          onChange={e => handleEditGrossTouchChange('grossWeight', e.target.value)}
+                          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm font-bold"
+                          placeholder="0.000"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-bold text-gray-700 mb-1">Touch (%) *</label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          value={editFormData.touch}
+                          onChange={e => handleEditGrossTouchChange('touch', e.target.value)}
+                          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm font-bold"
+                          placeholder="e.g. 80"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-gray-700 mb-1">Total Fine (g) *</label>
+                        <input
+                          type="number"
+                          step="0.001"
+                          value={editFormData.totalSilver}
+                          readOnly
+                          className="w-full px-3 py-2 border rounded-lg bg-gray-100 text-blue-900 font-bold text-sm"
+                          placeholder="Calculated"
+                          required
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 mb-1">Party / Person Name *</label>
+                  <input
+                    type="text"
+                    value={editFormData.name}
+                    onChange={e => setEditFormData({ ...editFormData, name: e.target.value })}
+                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 mb-1">Description / Remarks</label>
+                  <input
+                    type="text"
+                    value={editFormData.description}
+                    onChange={e => setEditFormData({ ...editFormData, description: e.target.value })}
+                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm"
+                    placeholder="Optional notes"
+                  />
+                </div>
+
+                <div className="flex justify-end gap-3 pt-3 border-t">
+                  <button
+                    type="button"
+                    onClick={() => setEditingTxn(null)}
+                    className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-sm font-semibold transition"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={editLoading}
+                    className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-bold shadow transition flex items-center gap-1.5"
+                  >
+                    {editLoading ? 'Saving...' : '💾 Save Changes'}
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         )}
       </div>

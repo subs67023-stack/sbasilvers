@@ -89,6 +89,197 @@ const SalarySection = () => {
     }
   };
 
+  // Find currently selected employee object for Baki display & PDF slip generation
+  const selectedEmployee = employees.find(emp => String(emp.id) === String(formData.employeeId));
+
+  // Generate and download a professional single Salary Slip / Payment Voucher PDF
+  const generateSalarySlipPDF = (salary, empObj = null) => {
+    try {
+      const doc = new jsPDF('p', 'mm', 'a4');
+      const pageWidth = doc.internal.pageSize.getWidth();
+
+      // Resolve employee info
+      const emp = empObj || employees.find(e => String(e.id) === String(salary.employeeId)) || {};
+      const empName = salary.employeeName || emp.name || 'Employee';
+      const empDept = emp.department || salary.department || '-';
+      const empPhone = emp.phoneNumber || salary.phoneNumber || '-';
+
+      // Header - small, modern and placed high up (compact)
+      let y = 8;
+      doc.setFillColor(34, 197, 94); // Green accent top bar
+      doc.rect(14, y, pageWidth - 28, 1.5, 'F');
+      y += 7;
+
+      doc.setFontSize(15);
+      doc.setFont(undefined, 'bold');
+      doc.setTextColor(30, 41, 59);
+      doc.text('SHREE BALAJI JEWELLERS', 14, y);
+
+      doc.setFontSize(10);
+      doc.setFont(undefined, 'bold');
+      doc.setTextColor(34, 197, 94);
+      doc.text('SALARY PAYMENT VOUCHER', pageWidth - 14, y, { align: 'right' });
+      y += 5;
+
+      doc.setFontSize(8);
+      doc.setFont(undefined, 'normal');
+      doc.setTextColor(100);
+      doc.text(`Voucher No: SAL-${salary.id || Date.now()}`, 14, y);
+      doc.text(`Issue Date: ${formatDate(new Date())}`, pageWidth - 14, y, { align: 'right' });
+      y += 5;
+
+      // Divider line
+      doc.setDrawColor(220, 225, 230);
+      doc.line(14, y, pageWidth - 14, y);
+      y += 4;
+
+      // Employee Information Box
+      autoTable(doc, {
+        startY: y,
+        body: [
+          [
+            { content: 'Employee Name:', styles: { fontStyle: 'bold', textColor: [70, 70, 70] } },
+            { content: empName, styles: { fontStyle: 'bold', fontSize: 9 } },
+            { content: 'Salary Period:', styles: { fontStyle: 'bold', textColor: [70, 70, 70] } },
+            { content: `${formatDate(salary.fromDate)} to ${formatDate(salary.toDate)}`, styles: { fontStyle: 'bold' } }
+          ],
+          [
+            { content: 'Department:', styles: { fontStyle: 'bold', textColor: [70, 70, 70] } },
+            { content: empDept },
+            { content: 'Days Worked:', styles: { fontStyle: 'bold', textColor: [70, 70, 70] } },
+            { content: `${parseFloat(salary.daysWorked || 0).toFixed(1)} Days` }
+          ],
+          [
+            { content: 'Contact Number:', styles: { fontStyle: 'bold', textColor: [70, 70, 70] } },
+            { content: empPhone },
+            { content: 'Daily Rate (Pagar):', styles: { fontStyle: 'bold', textColor: [70, 70, 70] } },
+            { content: `Rs. ${parseFloat(salary.pagar || 0).toFixed(2)} / day` }
+          ]
+        ],
+        theme: 'plain',
+        styles: {
+          fontSize: 8.5,
+          cellPadding: 2,
+        },
+        columnStyles: {
+          0: { cellWidth: 35 },
+          1: { cellWidth: 55 },
+          2: { cellWidth: 35 },
+          3: { cellWidth: 55 }
+        },
+        margin: { left: 14, right: 14 }
+      });
+
+      y = doc.lastAutoTable.finalY + 4;
+
+      // Payment Breakdown Table
+      const isBaki = Boolean(salary.addToBaki);
+      const breakdownRows = [
+        [
+          'Gross Salary (Total Pagar)',
+          `${parseFloat(salary.daysWorked || 0).toFixed(1)} days × Rs. ${parseFloat(salary.pagar || 0).toFixed(2)}`,
+          `Rs. ${parseFloat(salary.totalPagar || 0).toFixed(2)}`
+        ],
+        [
+          'Advance Adjustment',
+          isBaki
+            ? 'Added to Employee Baki Debt (Not deducted from salary payment)'
+            : 'Deducted directly from salary',
+          `${isBaki ? '(+) ' : '(-) '}Rs. ${parseFloat(salary.advance || 0).toFixed(2)}`
+        ],
+        [
+          'Final Pagar (Salary Payable)',
+          isBaki ? 'Full Pagar (advance carried over as debt)' : 'Total Pagar minus Advance',
+          `Rs. ${parseFloat(salary.finalPagar || 0).toFixed(2)}`
+        ],
+        [
+          'Baki / Debt Return Deducted',
+          'Previous debt recovered from this salary',
+          `(-) Rs. ${parseFloat(salary.bakiReturn || 0).toFixed(2)}`
+        ],
+        [
+          'NET GIVEN PAGAR (NET CASH PAID)',
+          'Total Net Amount Paid to Employee',
+          `Rs. ${parseFloat(salary.givenPagar || 0).toFixed(2)}`
+        ]
+      ];
+
+      autoTable(doc, {
+        startY: y,
+        head: [['Particulars / Description', 'Details / Calculation', 'Amount (Rs.)']],
+        body: breakdownRows,
+        theme: 'grid',
+        styles: {
+          fontSize: 8.5,
+          cellPadding: 2.8,
+          lineColor: [220, 225, 230],
+          lineWidth: 0.2
+        },
+        headStyles: {
+          fillColor: [34, 197, 94],
+          textColor: [255, 255, 255],
+          fontStyle: 'bold',
+          fontSize: 9
+        },
+        columnStyles: {
+          0: { cellWidth: 65, fontStyle: 'bold' },
+          1: { cellWidth: 75, textColor: [90, 90, 90] },
+          2: { cellWidth: 40, halign: 'right', fontStyle: 'bold' }
+        },
+        didParseCell: (data) => {
+          if (data.row.index === breakdownRows.length - 1) {
+            data.cell.styles.fillColor = [220, 252, 231];
+            data.cell.styles.textColor = [22, 101, 52];
+            data.cell.styles.fontStyle = 'bold';
+            data.cell.styles.fontSize = 9.5;
+          }
+        },
+        margin: { left: 14, right: 14 }
+      });
+
+      y = doc.lastAutoTable.finalY + 6;
+
+      // Current Baki Debt Notice
+      if (emp && emp.bakiAmount !== undefined) {
+        doc.setFontSize(8.5);
+        doc.setFont(undefined, 'bold');
+        doc.setTextColor(185, 28, 28);
+        doc.text(`Current Employee Outstanding Baki: Rs. ${parseFloat(emp.bakiAmount || 0).toFixed(2)}`, 14, y);
+        y += 5;
+      }
+
+      if (salary.description) {
+        doc.setFontSize(8);
+        doc.setFont(undefined, 'italic');
+        doc.setTextColor(100);
+        doc.text(`Notes / Remarks: ${salary.description}`, 14, y);
+        y += 6;
+      }
+
+      // Signatures
+      y += 14;
+      doc.setDrawColor(180, 180, 180);
+      doc.line(14, y, 65, y);
+      doc.line(pageWidth - 65, y, pageWidth - 14, y);
+      y += 4;
+
+      doc.setFontSize(8);
+      doc.setFont(undefined, 'normal');
+      doc.setTextColor(80);
+      doc.text('Employee Signature', 22, y);
+      doc.text('Authorized Signatory', pageWidth - 55, y);
+
+      // Save PDF with clear filename
+      const safeEmpName = empName.replace(/[^a-zA-Z0-9_-]/g, '_');
+      const safeFrom = formatDate(salary.fromDate).replace(/\//g, '-');
+      const safeTo = formatDate(salary.toDate).replace(/\//g, '-');
+      doc.save(`Salary_Slip_${safeEmpName}_${safeFrom}_to_${safeTo}.pdf`);
+    } catch (err) {
+      console.error('Error generating salary slip PDF:', err);
+      alert('Could not generate PDF: ' + err.message);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -98,7 +289,7 @@ const SalarySection = () => {
     }
 
     try {
-      await api.post('/salaries', {
+      const payload = {
         employeeId: parseInt(formData.employeeId),
         fromDate: formData.fromDate,
         toDate: formData.toDate,
@@ -111,9 +302,19 @@ const SalarySection = () => {
         bakiReturn: parseFloat(formData.bakiReturn) || 0,
         givenPagar: parseFloat(formData.givenPagar),
         description: formData.description
-      });
+      };
 
-      alert('Salary record created successfully!');
+      const res = await api.post('/salaries', payload);
+
+      // Auto-download Salary Slip PDF on create
+      const createdSalary = res.data?.data || payload;
+      generateSalarySlipPDF({
+        ...payload,
+        id: createdSalary.id || Date.now(),
+        employeeName: selectedEmployee ? selectedEmployee.name : 'Employee'
+      }, selectedEmployee);
+
+      alert('Salary record created successfully! Salary slip downloaded.');
       setFormData({
         employeeId: '',
         fromDate: new Date().toISOString().split('T')[0],
@@ -251,9 +452,6 @@ const SalarySection = () => {
 
     doc.save(`Salary_Report_${new Date().toISOString().split('T')[0]}.pdf`);
   };
-
-  // Find currently selected employee object for Baki display
-  const selectedEmployee = employees.find(emp => String(emp.id) === String(formData.employeeId));
 
   return (
     <div>
@@ -530,10 +728,17 @@ const SalarySection = () => {
                     <td className="border p-3 text-sm text-gray-600">
                       {salary.description || '-'}
                     </td>
-                    <td className="border p-3 text-center">
+                    <td className="border p-3 text-center whitespace-nowrap space-x-1.5">
+                      <button
+                        onClick={() => generateSalarySlipPDF(salary)}
+                        className="px-2.5 py-1 bg-green-600 text-white rounded hover:bg-green-700 text-xs font-semibold transition-colors shadow-sm inline-flex items-center gap-1"
+                        title="Download Salary Slip PDF"
+                      >
+                        📄 Slip
+                      </button>
                       <button
                         onClick={() => handleDelete(salary.id)}
-                        className="px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-xs font-medium transition-colors"
+                        className="px-2.5 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-xs font-medium transition-colors"
                         title="Delete Record"
                       >
                         🗑️
