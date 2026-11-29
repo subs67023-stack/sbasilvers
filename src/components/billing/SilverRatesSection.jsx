@@ -172,12 +172,12 @@ function AddProductForm({ producers, onAdd }) {
   const [items, setItems] = useState([
     {
       name: '',
-      stamp: '92.5',
+      stamp: '',
       pieces: '',
       grossWeight: '',
       stoneWeight: '',
       netWeight: 0,
-      touch: '92.50',
+      touch: '',
       pureSilver: 0
     }
   ]);
@@ -206,12 +206,12 @@ function AddProductForm({ producers, onAdd }) {
       ...items,
       {
         name: '',
-        stamp: '92.5',
+        stamp: '',
         pieces: '',
         grossWeight: '',
         stoneWeight: '',
         netWeight: 0,
-        touch: '92.50',
+        touch: '',
         pureSilver: 0
       }
     ]);
@@ -274,7 +274,7 @@ function AddProductForm({ producers, onAdd }) {
           const stone = parseFloat(it.stoneWeight || 0);
           return {
             name: it.name,
-            stamp: it.stamp && it.stamp.trim() ? it.stamp.trim() : '92.5',
+            stamp: it.stamp && it.stamp.trim() ? it.stamp.trim() : null,
             pieces: pcs,
             grossWeight: parseFloat(it.grossWeight),
             stoneWeight: stone,
@@ -293,12 +293,12 @@ function AddProductForm({ producers, onAdd }) {
         setItems([
           {
             name: '',
-            stamp: '92.5',
+            stamp: '',
             pieces: '',
             grossWeight: '',
             stoneWeight: '',
             netWeight: 0,
-            touch: '92.50',
+            touch: '',
             pureSilver: 0
           }
         ]);

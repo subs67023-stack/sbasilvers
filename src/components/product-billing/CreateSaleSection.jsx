@@ -26,13 +26,13 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
         {
             productId: '',
             description: '',
-            pieces: 1,
+            pieces: '',
             grossWeight: '',
-            stoneWeight: 0,
+            stoneWeight: '',
             netWeight: '',
-            wastage: 0,
-            touch: 92.50,
-            laborRatePerKg: 1000
+            wastage: '',
+            touch: '',
+            laborRatePerKg: ''
         }
     ]);
 
@@ -127,13 +127,13 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
         setItems([...items, {
             productId: '',
             description: '',
-            pieces: 1,
+            pieces: '',
             grossWeight: '',
-            stoneWeight: 0,
+            stoneWeight: '',
             netWeight: '',
-            wastage: 0,
-            touch: 92.50,
-            laborRatePerKg: 1000
+            wastage: '',
+            touch: '',
+            laborRatePerKg: ''
         }]);
     };
 
@@ -242,15 +242,33 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
                 customerId: formData.customerId,
                 billingType: 'wholesale',
                 date: formData.date,
-                items: items,
+                items: items.map(item => ({
+                    ...item,
+                    pieces: item.pieces !== '' && item.pieces !== null ? parseInt(item.pieces) : 0,
+                    grossWeight: parseFloat(item.grossWeight) || 0,
+                    stoneWeight: parseFloat(item.stoneWeight) || 0,
+                    netWeight: parseFloat(item.netWeight) || 0,
+                    wastage: parseFloat(item.wastage) || 0,
+                    touch: parseFloat(item.touch) || 0,
+                    laborRatePerKg: parseFloat(item.laborRatePerKg) || 0
+                })),
                 silverRate: 0,
-                paidAmount: payments.cash || 0,
+                paidAmount: parseFloat(payments.cash) || 0,
                 paidSilver: totals.paidSilver,
-                notes: formData.notes,
+                notes: formData.notes && formData.notes.trim() ? formData.notes.trim() : '',
                 paymentDetails: {
-                    silverPayments: silverPaymentsList,
-                    cashPayment: payments.cash,
-                    cashForSilver: payments.cashForSilver
+                    silverPayments: silverPaymentsList.map(sp => ({
+                        name: sp.name && sp.name.trim() ? sp.name.trim() : null,
+                        fromNo: sp.fromNo && sp.fromNo.trim() ? sp.fromNo.trim() : null,
+                        weight: parseFloat(sp.weight) || 0,
+                        touch: parseFloat(sp.touch) || 0,
+                        fine: parseFloat(sp.fine) || 0
+                    })),
+                    cashPayment: parseFloat(payments.cash) || 0,
+                    cashForSilver: {
+                        rate: parseFloat(payments.cashForSilver?.rate) || 0,
+                        weight: parseFloat(payments.cashForSilver?.weight) || 0
+                    }
                 }
             };
 

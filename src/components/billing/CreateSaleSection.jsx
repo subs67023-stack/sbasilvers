@@ -26,14 +26,14 @@ export default function CreateSaleSection({ onSaleCreated, onCancel }) {
     {
       productId: '',
       description: '',
-      pieces: 1,
+      pieces: '',
       grossWeight: '',
-      stoneWeight: 0,
+      stoneWeight: '',
       netWeight: '',
-      wastage: 0,
-      touch: 92.50,
-      laborRatePerKg: 1000,
-      stamp: '92.5'
+      wastage: '',
+      touch: '',
+      laborRatePerKg: '',
+      stamp: ''
     }
   ]);
 
@@ -170,9 +170,9 @@ export default function CreateSaleSection({ onSaleCreated, onCancel }) {
 
     if (product) {
       updatedItems[index].description = product.name;
-      updatedItems[index].stamp = product.stamp || '92.5';
-      updatedItems[index].touch = product.touch;
-      updatedItems[index].wastage = 0;
+      updatedItems[index].stamp = product.stamp || '';
+      updatedItems[index].touch = product.touch !== undefined && product.touch !== null ? product.touch : '';
+      updatedItems[index].wastage = '';
 
       const stockPcs = parseInt(product.pieces || 1);
       const inputPcs = parseFloat(updatedItems[index].pieces || 1);
@@ -206,14 +206,14 @@ export default function CreateSaleSection({ onSaleCreated, onCancel }) {
     setItems([...items, {
       productId: '',
       description: '',
-      pieces: 1,
+      pieces: '',
       grossWeight: '',
-      stoneWeight: 0,
+      stoneWeight: '',
       netWeight: '',
-      wastage: 0,
-      touch: 92.50,
-      laborRatePerKg: 1000,
-      stamp: '92.5'
+      wastage: '',
+      touch: '',
+      laborRatePerKg: '',
+      stamp: ''
     }]);
   };
 
@@ -345,16 +345,35 @@ export default function CreateSaleSection({ onSaleCreated, onCancel }) {
         customerId: formData.customerId,
         billingType: formData.billingType,
         date: formData.date,
-        items: items,
+        items: items.map(item => ({
+          ...item,
+          stamp: item.stamp && item.stamp.trim() ? item.stamp.trim() : null,
+          pieces: item.pieces !== '' && item.pieces !== null ? parseInt(item.pieces) : 0,
+          grossWeight: parseFloat(item.grossWeight) || 0,
+          stoneWeight: parseFloat(item.stoneWeight) || 0,
+          netWeight: parseFloat(item.netWeight) || 0,
+          wastage: parseFloat(item.wastage) || 0,
+          touch: parseFloat(item.touch) || 0,
+          laborRatePerKg: parseFloat(item.laborRatePerKg) || 0
+        })),
         silverRate: 0, // No Rate
-        paidAmount: payments.cash || 0, // Cash payment
+        paidAmount: parseFloat(payments.cash) || 0, // Cash payment
         paidSilver: totals.paidSilver,  // Total Fine Silver
         gstApplicable: false, // Force False logic
-        notes: formData.notes,
+        notes: formData.notes && formData.notes.trim() ? formData.notes.trim() : '',
         paymentDetails: {
-          silverPayments: silverPaymentsList,
-          cashPayment: payments.cash,
-          cashForSilver: payments.cashForSilver
+          silverPayments: silverPaymentsList.map(sp => ({
+            name: sp.name && sp.name.trim() ? sp.name.trim() : null,
+            fromNo: sp.fromNo && sp.fromNo.trim() ? sp.fromNo.trim() : null,
+            weight: parseFloat(sp.weight) || 0,
+            touch: parseFloat(sp.touch) || 0,
+            fine: parseFloat(sp.fine) || 0
+          })),
+          cashPayment: parseFloat(payments.cash) || 0,
+          cashForSilver: {
+            rate: parseFloat(payments.cashForSilver?.rate) || 0,
+            weight: parseFloat(payments.cashForSilver?.weight) || 0
+          }
         }
       };
 

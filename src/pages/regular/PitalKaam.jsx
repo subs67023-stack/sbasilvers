@@ -292,10 +292,10 @@ export default function PitalKaam() {
         kg: totals.totalKg,
         ratePerKg: totals.avgRate,
         total: totals.totalAmount,
-        takenRatePerKg: veekhariForm.takenRatePerKg !== '' && veekhariForm.takenRatePerKg !== null
+        takenRatePerKg: veekhariForm.takenRatePerKg !== '' && veekhariForm.takenRatePerKg !== null && !isNaN(parseFloat(veekhariForm.takenRatePerKg)) && parseFloat(veekhariForm.takenRatePerKg) > 0
           ? parseFloat(veekhariForm.takenRatePerKg)
           : null,
-        notes: veekhariForm.notes,
+        notes: veekhariForm.notes && veekhariForm.notes.trim() ? veekhariForm.notes.trim() : null,
         items: veekhariForm.items.map(it => ({
           productName: it.productName.trim(),
           kg: parseFloat(it.kg),

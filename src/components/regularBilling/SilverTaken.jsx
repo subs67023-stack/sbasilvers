@@ -79,11 +79,11 @@ export default function SilverTaken({ onSilverTaken }) {
     try {
       const payload = {
         regularCustomerId: formData.regularCustomerId,
-        fromNo: formData.fromNo,
-        weight: parseFloat(formData.weight),
-        touch: parseFloat(formData.touch),
-        fine: parseFloat(calculateFine()),
-        notes: formData.notes
+        fromNo: formData.fromNo && formData.fromNo.trim() ? formData.fromNo.trim() : null,
+        weight: parseFloat(formData.weight) || 0,
+        touch: parseFloat(formData.touch) || 0,
+        fine: parseFloat(calculateFine()) || 0,
+        notes: formData.notes && formData.notes.trim() ? formData.notes.trim() : null
       };
 
       const response = await api.post('/regular-billing/silver-taken', payload);

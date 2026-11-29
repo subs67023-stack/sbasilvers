@@ -39,14 +39,14 @@ export default function CreateRegularSale({
   const [items, setItems] = useState([
     {
       description: '',
-      stamp: '-',
-      pieces: 1,
+      stamp: '',
+      pieces: '',
       grossWeight: '',
-      stoneWeight: 0,
+      stoneWeight: '',
       netWeight: '',
-      wastage: 0,
-      touch: 13.0,
-      laborRatePerKg: 500
+      wastage: '',
+      touch: '',
+      laborRatePerKg: ''
     }
   ]);
 
@@ -261,14 +261,14 @@ export default function CreateRegularSale({
       ...items,
       {
         description: '',
-        stamp: '-',
-        pieces: 1,
+        stamp: '',
+        pieces: '',
         grossWeight: '',
-        stoneWeight: 0,
+        stoneWeight: '',
         netWeight: '',
-        wastage: 0,
-        touch: 13.0,
-        laborRatePerKg: 500
+        wastage: '',
+        touch: '',
+        laborRatePerKg: ''
       }
     ]);
   };
@@ -406,30 +406,32 @@ export default function CreateRegularSale({
         date: formData.date,
         items: items.map(item => ({
           description: item.description,
-          stamp: item.stamp && item.stamp.trim() ? item.stamp.trim() : '-',
-          pieces: item.pieces,
-          grossWeight: parseFloat(item.grossWeight),
-          stoneWeight: parseFloat(item.stoneWeight || 0),
-          netWeight: parseFloat(item.netWeight || 0),
-          wastage: parseFloat(item.wastage || 0),
-          touch: parseFloat(item.touch || 0),
-          laborRatePerKg: parseFloat(item.laborRatePerKg || 0)
+          stamp: item.stamp && item.stamp.trim() ? item.stamp.trim() : null,
+          pieces: item.pieces !== '' && item.pieces !== null ? parseInt(item.pieces) : 0,
+          grossWeight: parseFloat(item.grossWeight) || 0,
+          stoneWeight: parseFloat(item.stoneWeight) || 0,
+          netWeight: parseFloat(item.netWeight) || 0,
+          wastage: parseFloat(item.wastage) || 0,
+          touch: parseFloat(item.touch) || 0,
+          laborRatePerKg: parseFloat(item.laborRatePerKg) || 0
         })),
         includePreviousDue: formData.includePreviousDue,
-        notes: formData.notes,
+        notes: formData.notes && formData.notes.trim() ? formData.notes.trim() : null,
         paymentMode,
         payments: {
           silverPayments: silverPaymentsList.map(sp => ({
-            ...sp,
-            weight: parseFloat(sp.weight),
-            point: parseFloat(sp.touch), // Ensure consistency
-            fine: parseFloat(sp.fine)
+            name: sp.name && sp.name.trim() ? sp.name.trim() : null,
+            fromNo: sp.fromNo && sp.fromNo.trim() ? sp.fromNo.trim() : null,
+            weight: parseFloat(sp.weight) || 0,
+            point: parseFloat(sp.touch) || 0,
+            touch: parseFloat(sp.touch) || 0,
+            fine: parseFloat(sp.fine) || 0
           })),
           cashForSilver: {
-            rate: parseFloat(payments.cashForSilver.rate || 0),
-            weight: parseFloat(payments.cashForSilver.weight || 0)
+            rate: parseFloat(payments.cashForSilver?.rate) || 0,
+            weight: parseFloat(payments.cashForSilver?.weight) || 0
           },
-          labor: parseFloat(payments.labor || 0)
+          labor: parseFloat(payments.labor) || 0
         }
       };
 
@@ -458,14 +460,14 @@ export default function CreateRegularSale({
         setItems([
           {
             description: '',
-            stamp: '-',
-            pieces: 1,
+            stamp: '',
+            pieces: '',
             grossWeight: '',
-            stoneWeight: 0,
+            stoneWeight: '',
             netWeight: '',
-            wastage: 0,
-            touch: 13.0,
-            laborRatePerKg: 500
+            wastage: '',
+            touch: '',
+            laborRatePerKg: ''
           }
         ]);
         setSelectedCustomer(null);
