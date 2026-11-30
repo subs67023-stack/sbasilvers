@@ -250,7 +250,58 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
         setLoading(true);
 
         try {
+            if (!formData.customerId) {
+                alert('Please select a customer');
+                setLoading(false);
+                return;
+            }
+
+            // Auto-include pending silver payment if user filled weight and touch without clicking "+"
+            let finalSilverPaymentsList = [...silverPaymentsList];
+            if (newSilverPayment.weight && parseFloat(newSilverPayment.weight) > 0 && newSilverPayment.touch && parseFloat(newSilverPayment.touch) > 0) {
+                const fine = Math.round((parseFloat(newSilverPayment.weight) * parseFloat(newSilverPayment.touch)) / 100);
+                finalSilverPaymentsList.push({
+                    ...newSilverPayment,
+                    fine
+                });
+            }
+
+            // Filter active items
+            const activeItems = items.filter(item =>
+                (item.description && String(item.description).trim()) ||
+                (item.productId && String(item.productId).trim()) ||
+                parseFloat(item.grossWeight) > 0
+            );
+
             const pcsToSettle = parseInt(settlePieces || 0);
+
+            // Calculate paid silver from finalSilverPaymentsList
+            let calculatedPaidSilver = 0;
+            finalSilverPaymentsList.forEach(p => {
+                calculatedPaidSilver += Math.round(parseFloat(p.fine || 0));
+            });
+
+            const hasPayment = 
+                calculatedPaidSilver > 0 ||
+                finalSilverPaymentsList.length > 0 ||
+                parseFloat(payments.cash || 0) > 0 ||
+                parseFloat(payments.cashForSilver?.weight || 0) > 0 ||
+                pcsToSettle > 0;
+
+            if (activeItems.length === 0 && !hasPayment) {
+                alert('Please add at least one item or enter payment details');
+                setLoading(false);
+                return;
+            }
+
+            if (activeItems.length > 0) {
+                const hasInvalid = activeItems.some(item => !item.description || !item.grossWeight);
+                if (hasInvalid) {
+                    alert('Please fill all item details (Description and Gross Weight) for added items');
+                    setLoading(false);
+                    return;
+                }
+            }
 
             const payload = {
                 customerId: formData.customerId,
@@ -258,7 +309,7 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
                 date: formData.date,
                 totalPieces: totals.totalPieces,
                 settledPieces: pcsToSettle,
-                items: items.map(item => ({
+                items: activeItems.map(item => ({
                     ...item,
                     pieces: item.pieces !== '' && item.pieces !== null ? parseInt(item.pieces) : 0,
                     grossWeight: parseFloat(item.grossWeight) || 0,
@@ -270,11 +321,11 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
                 })),
                 silverRate: 0,
                 paidAmount: parseFloat(payments.cash) || 0,
-                paidSilver: totals.paidSilver,
+                paidSilver: calculatedPaidSilver,
                 notes: formData.notes && formData.notes.trim() ? formData.notes.trim() : '',
                 paymentDetails: {
                     settledPieces: pcsToSettle,
-                    silverPayments: silverPaymentsList.map(sp => ({
+                    silverPayments: finalSilverPaymentsList.map(sp => ({
                         name: sp.name && sp.name.trim() ? sp.name.trim() : null,
                         fromNo: sp.fromNo && sp.fromNo.trim() ? sp.fromNo.trim() : null,
                         weight: parseFloat(sp.weight) || 0,

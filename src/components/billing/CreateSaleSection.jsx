@@ -337,6 +337,43 @@ export default function CreateSaleSection({ onSaleCreated, onCancel }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (loading) return; // Prevent double submission
+
+    if (!formData.customerId) {
+      alert('Please select a customer');
+      return;
+    }
+
+    // Auto-include pending newSilverPayment if entered but not clicked '+'
+    const finalSilverPaymentsList = [...silverPaymentsList];
+    if (newSilverPayment.weight && newSilverPayment.touch) {
+      const fine = Math.round((parseFloat(newSilverPayment.weight) * parseFloat(newSilverPayment.touch)) / 100);
+      finalSilverPaymentsList.push({
+        ...newSilverPayment,
+        fine: newSilverPayment.fine || fine.toString()
+      });
+    }
+
+    const hasSilverPayment = finalSilverPaymentsList.length > 0 || totals.paidSilver > 0;
+    const hasCash = parseFloat(payments.cash || 0) > 0;
+    const hasCashSilver = parseFloat(payments.cashForSilver?.weight || 0) > 0;
+    const hasPayment = hasSilverPayment || hasCash || hasCashSilver;
+
+    const validItems = items.filter(
+      item =>
+        (item.description && item.description.trim()) ||
+        parseFloat(item.grossWeight) > 0
+    );
+
+    if (validItems.length === 0 && !hasPayment) {
+      alert('Please add at least one item or enter payment details');
+      return;
+    }
+
+    if (validItems.length > 0 && validItems.some(item => !item.description || !item.grossWeight)) {
+      alert('Please fill all item details for the added items');
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -345,7 +382,7 @@ export default function CreateSaleSection({ onSaleCreated, onCancel }) {
         customerId: formData.customerId,
         billingType: formData.billingType,
         date: formData.date,
-        items: items.map(item => ({
+        items: validItems.map(item => ({
           ...item,
           stamp: item.stamp && item.stamp.trim() ? item.stamp.trim() : null,
           pieces: item.pieces !== '' && item.pieces !== null ? parseInt(item.pieces) : 0,
@@ -362,7 +399,7 @@ export default function CreateSaleSection({ onSaleCreated, onCancel }) {
         gstApplicable: false, // Force False logic
         notes: formData.notes && formData.notes.trim() ? formData.notes.trim() : '',
         paymentDetails: {
-          silverPayments: silverPaymentsList.map(sp => ({
+          silverPayments: finalSilverPaymentsList.map(sp => ({
             name: sp.name && sp.name.trim() ? sp.name.trim() : null,
             fromNo: sp.fromNo && sp.fromNo.trim() ? sp.fromNo.trim() : null,
             weight: parseFloat(sp.weight) || 0,
