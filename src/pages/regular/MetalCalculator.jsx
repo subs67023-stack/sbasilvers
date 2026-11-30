@@ -13,7 +13,6 @@ const MetalCalculator = () => {
     name: '',
     targetPurity: 52,
     batches: [
-      { weight: '', purity: '' },
       { weight: '', purity: '' }
     ]
   });
@@ -90,7 +89,13 @@ const MetalCalculator = () => {
   const calculateType1 = () => {
     const { batches, targetPurity } = type1Data;
     
-    if (batches.some(b => !b.weight || !b.purity)) {
+    const validBatches = batches.filter(b => (b.weight && String(b.weight).trim() !== '') || (b.purity && String(b.purity).trim() !== ''));
+    if (validBatches.length === 0) {
+      alert('Please fill at least one batch with weight and purity');
+      return;
+    }
+
+    if (validBatches.some(b => !b.weight || !b.purity)) {
       alert('Please fill all batch weights and purities');
       return;
     }
@@ -103,7 +108,7 @@ const MetalCalculator = () => {
     let totalPureSilver = 0;
     let totalWeight = 0;
     
-    const batchDetails = batches.map((batch, index) => {
+    const batchDetails = validBatches.map((batch, index) => {
       const weight = parseFloat(batch.weight);
       const purity = parseFloat(batch.purity);
       const pureSilver = weight * (purity / 100);
@@ -260,7 +265,7 @@ const MetalCalculator = () => {
   };
 
   const removeBatch = (index) => {
-    if (type1Data.batches.length > 2) {
+    if (type1Data.batches.length > 1) {
       const newBatches = type1Data.batches.filter((_, i) => i !== index);
       setType1Data({ ...type1Data, batches: newBatches });
     }
@@ -763,7 +768,7 @@ const MetalCalculator = () => {
                           placeholder="Auto"
                         />
                       </div>
-                      {type1Data.batches.length > 2 && (
+                      {type1Data.batches.length > 1 && (
                         <button
                           type="button"
                           onClick={() => removeBatch(index)}
@@ -1037,9 +1042,77 @@ const MetalCalculator = () => {
                 </select>
               </div>
             </div>
+
+            {/* Add Existing Silver of Same Purity */}
+            <div className="mb-6 p-5 bg-gradient-to-r from-purple-50 to-indigo-50 border-2 border-purple-200 rounded-xl shadow-sm">
+              <div className="flex justify-between items-center mb-3">
+                <div>
+                  <h5 className="font-bold text-base text-purple-900 flex items-center gap-2">
+                    <span>➕</span> Add Existing Silver ({type3Data.targetPurity || '62.5'}% Purity)
+                  </h5>
+                  <p className="text-xs text-gray-600">
+                    If you already have silver of this same {type3Data.targetPurity || '62.5'}% purity, add it here to combine with calculated batch.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={addType3Item}
+                  className="px-3 py-1.5 bg-purple-700 text-white text-xs font-semibold rounded-lg hover:bg-purple-800 transition shadow-sm"
+                >
+                  + Add Item
+                </button>
+              </div>
+
+              <div className="space-y-2 mb-3">
+                {type3AddedItems.map((item, idx) => (
+                  <div key={idx} className="flex gap-2 items-center bg-white p-2.5 rounded-lg border border-gray-200">
+                    <input
+                      type="text"
+                      value={item.description}
+                      onChange={(e) => updateType3Item(idx, 'description', e.target.value)}
+                      placeholder={`Item ${idx + 1} Note`}
+                      className="w-1/3 px-3 py-1.5 text-sm border rounded focus:ring-2 focus:ring-purple-400"
+                    />
+                    <div className="flex-1 flex items-center gap-2">
+                      <input
+                        type="number"
+                        step="0.001"
+                        value={item.weight}
+                        onChange={(e) => updateType3Item(idx, 'weight', e.target.value)}
+                        placeholder="Weight (g)"
+                        className="flex-1 px-3 py-1.5 text-sm border rounded focus:ring-2 focus:ring-purple-400 font-medium"
+                      />
+                      <span className="text-xs font-bold px-2 py-1 bg-purple-100 text-purple-800 rounded">
+                        {type3Data.targetPurity || '62.5'}%
+                      </span>
+                      <span className="text-xs text-gray-500 w-28 text-right font-medium">
+                        Fine: {((parseFloat(item.weight) || 0) * (parseFloat(type3Data.targetPurity || 62.5) / 100)).toFixed(3)}g
+                      </span>
+                    </div>
+                    {type3AddedItems.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => removeType3Item(idx)}
+                        className="text-red-500 hover:text-red-700 text-sm font-bold px-2"
+                        title="Remove item"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {totalType3AddedWeight > 0 && (
+                <div className="text-right text-xs font-bold text-purple-900 pr-2">
+                  Total Added Silver: {totalType3AddedWeight.toFixed(3)} g | Fine: {totalType3AddedFine.toFixed(3)} g
+                </div>
+              )}
+            </div>
+
             <button
               onClick={calculateType3}
-              className="px-6 py-2 bg-purple-900 text-white rounded-lg hover:bg-purple-800 transition-colors"
+              className="px-6 py-2.5 bg-purple-900 text-white rounded-lg hover:bg-purple-800 transition-colors font-semibold shadow"
             >
               Calculate
             </button>
@@ -1076,89 +1149,30 @@ const MetalCalculator = () => {
                     <span className="block font-medium text-orange-700 mt-1">50% of added mass</span>
                   </div>
                 </div>
-                {/* Add Existing Silver of Same Purity */}
-                <div className="mt-6 p-5 bg-gradient-to-r from-purple-50 to-indigo-50 border-2 border-purple-200 rounded-xl shadow-sm">
-                  <div className="flex justify-between items-center mb-3">
-                    <div>
-                      <h5 className="font-bold text-base text-purple-900 flex items-center gap-2">
-                        <span>➕</span> Add Existing Silver ({type3Result.targetPurity}% Purity)
-                      </h5>
-                      <p className="text-xs text-gray-600">
-                        If you already have silver of this same {type3Result.targetPurity}% purity, add it here to combine with calculated batch.
-                      </p>
+
+                {/* Combined Total Summary Card */}
+                <div className="mt-6 bg-white p-4 rounded-xl border-2 border-purple-500 shadow-md">
+                  <h6 className="font-bold text-sm text-purple-950 mb-3 border-b pb-1 flex justify-between items-center">
+                    <span>📊 Final Total Silver (+ of Both)</span>
+                    <span className="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-bold">
+                      Tounch: {type3Result.targetPurity}%
+                    </span>
+                  </h6>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                    <div className="p-2.5 bg-gray-50 rounded-lg border">
+                      <span className="text-xs text-gray-500 block">1. Calculated Batch:</span>
+                      <strong className="text-base text-gray-800">{type3Result.finalMixMass} g</strong>
+                      <span className="text-xs text-gray-500 block">Fine: {(parseFloat(type3Result.finalMixMass) * (parseFloat(type3Result.targetPurity) / 100)).toFixed(3)} g</span>
                     </div>
-                    <button
-                      type="button"
-                      onClick={addType3Item}
-                      className="px-3 py-1.5 bg-purple-700 text-white text-xs font-semibold rounded-lg hover:bg-purple-800 transition"
-                    >
-                      + Add Item
-                    </button>
-                  </div>
-
-                  <div className="space-y-2 mb-4">
-                    {type3AddedItems.map((item, idx) => (
-                      <div key={idx} className="flex gap-2 items-center bg-white p-2.5 rounded-lg border border-gray-200">
-                        <input
-                          type="text"
-                          value={item.description}
-                          onChange={(e) => updateType3Item(idx, 'description', e.target.value)}
-                          placeholder={`Item ${idx + 1} Note`}
-                          className="w-1/3 px-3 py-1.5 text-sm border rounded focus:ring-2 focus:ring-purple-400"
-                        />
-                        <div className="flex-1 flex items-center gap-2">
-                          <input
-                            type="number"
-                            step="0.001"
-                            value={item.weight}
-                            onChange={(e) => updateType3Item(idx, 'weight', e.target.value)}
-                            placeholder="Weight (g)"
-                            className="flex-1 px-3 py-1.5 text-sm border rounded focus:ring-2 focus:ring-purple-400 font-medium"
-                          />
-                          <span className="text-xs font-bold px-2 py-1 bg-purple-100 text-purple-800 rounded">
-                            {type3Result.targetPurity}%
-                          </span>
-                          <span className="text-xs text-gray-500 w-28 text-right">
-                            Fine: {((parseFloat(item.weight) || 0) * (parseFloat(type3Result.targetPurity) / 100)).toFixed(3)}g
-                          </span>
-                        </div>
-                        {type3AddedItems.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => removeType3Item(idx)}
-                            className="text-red-500 hover:text-red-700 text-sm font-bold px-2"
-                          >
-                            ✕
-                          </button>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Combined Total Summary Card */}
-                  <div className="bg-white p-4 rounded-xl border-2 border-purple-500 shadow-md">
-                    <h6 className="font-bold text-sm text-purple-950 mb-3 border-b pb-1 flex justify-between items-center">
-                      <span>📊 Final Total Silver (+ of Both)</span>
-                      <span className="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-bold">
-                        Tounch: {type3Result.targetPurity}%
-                      </span>
-                    </h6>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-                      <div className="p-2.5 bg-gray-50 rounded-lg border">
-                        <span className="text-xs text-gray-500 block">1. Calculated Batch:</span>
-                        <strong className="text-base text-gray-800">{type3Result.finalMixMass} g</strong>
-                        <span className="text-xs text-gray-500 block">Fine: {(parseFloat(type3Result.finalMixMass) * (parseFloat(type3Result.targetPurity) / 100)).toFixed(3)} g</span>
-                      </div>
-                      <div className="p-2.5 bg-purple-50 rounded-lg border border-purple-200">
-                        <span className="text-xs text-purple-700 block">2. Added Existing Silver:</span>
-                        <strong className="text-base text-purple-800">{totalType3AddedWeight.toFixed(3)} g</strong>
-                        <span className="text-xs text-purple-600 block">Fine: {totalType3AddedFine.toFixed(3)} g</span>
-                      </div>
-                      <div className="p-2.5 bg-green-50 rounded-lg border-2 border-green-500">
-                        <span className="text-xs font-bold text-green-700 block">3. Combined Total Silver:</span>
-                        <strong className="text-lg text-green-700 block">{grandTotalType3Weight.toFixed(3)} g</strong>
-                        <span className="text-xs font-bold text-green-800 block">Total Fine: {grandTotalType3Fine.toFixed(3)} g</span>
-                      </div>
+                    <div className="p-2.5 bg-purple-50 rounded-lg border border-purple-200">
+                      <span className="text-xs text-purple-700 block">2. Added Existing Silver:</span>
+                      <strong className="text-base text-purple-800">{totalType3AddedWeight.toFixed(3)} g</strong>
+                      <span className="text-xs text-purple-600 block">Fine: {totalType3AddedFine.toFixed(3)} g</span>
+                    </div>
+                    <div className="p-2.5 bg-green-50 rounded-lg border-2 border-green-500">
+                      <span className="text-xs font-bold text-green-700 block">3. Combined Total Silver:</span>
+                      <strong className="text-lg text-green-700 block">{grandTotalType3Weight.toFixed(3)} g</strong>
+                      <span className="text-xs font-bold text-green-800 block">Total Fine: {grandTotalType3Fine.toFixed(3)} g</span>
                     </div>
                   </div>
                 </div>
@@ -1232,9 +1246,76 @@ const MetalCalculator = () => {
                 </div>
               </div>
 
+              {/* Add Existing Silver (37% Purity) */}
+              <div className="p-5 bg-gradient-to-r from-pink-50 to-purple-50 border-2 border-pink-200 rounded-xl shadow-sm">
+                <div className="flex justify-between items-center mb-3">
+                  <div>
+                    <h5 className="font-bold text-base text-pink-900 flex items-center gap-2">
+                      <span>➕</span> Add Existing Silver (37% Purity)
+                    </h5>
+                    <p className="text-xs text-gray-600">
+                      If you already have silver of this same 37% purity, add it here to combine with calculated batch.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={addType4Item}
+                    className="px-3 py-1.5 bg-pink-700 text-white text-xs font-semibold rounded-lg hover:bg-pink-800 transition shadow-sm"
+                  >
+                    + Add Item
+                  </button>
+                </div>
+
+                <div className="space-y-2 mb-3">
+                  {type4AddedItems.map((item, idx) => (
+                    <div key={idx} className="flex gap-2 items-center bg-white p-2.5 rounded-lg border border-gray-200">
+                      <input
+                        type="text"
+                        value={item.description}
+                        onChange={(e) => updateType4Item(idx, 'description', e.target.value)}
+                        placeholder={`Item ${idx + 1} Note`}
+                        className="w-1/3 px-3 py-1.5 text-sm border rounded focus:ring-2 focus:ring-pink-400"
+                      />
+                      <div className="flex-1 flex items-center gap-2">
+                        <input
+                          type="number"
+                          step="0.01"
+                          value={item.weight}
+                          onChange={(e) => updateType4Item(idx, 'weight', e.target.value)}
+                          placeholder="Weight (g)"
+                          className="flex-1 px-3 py-1.5 text-sm border rounded focus:ring-2 focus:ring-pink-400 font-medium"
+                        />
+                        <span className="text-xs font-bold px-2 py-1 bg-pink-100 text-pink-800 rounded">
+                          37.00%
+                        </span>
+                        <span className="text-xs text-gray-500 w-28 text-right font-medium">
+                          Fine: {((parseFloat(item.weight) || 0) * 0.37).toFixed(3)}g
+                        </span>
+                      </div>
+                      {type4AddedItems.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => removeType4Item(idx)}
+                          className="text-red-500 hover:text-red-700 text-sm font-bold px-2"
+                          title="Remove item"
+                        >
+                          ✕
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {totalType4AddedWeight > 0 && (
+                  <div className="text-right text-xs font-bold text-pink-900 pr-2">
+                    Total Added Silver: {totalType4AddedWeight.toFixed(2)} g | Fine: {totalType4AddedFine.toFixed(3)} g
+                  </div>
+                )}
+              </div>
+
               <button
                 onClick={calculateType4}
-                className="w-full px-4 py-3 bg-gradient-to-r from-pink-600 to-pink-700 text-white rounded-lg hover:from-pink-700 hover:to-pink-800 font-semibold"
+                className="w-full px-4 py-3 bg-gradient-to-r from-pink-600 to-pink-700 text-white rounded-lg hover:from-pink-700 hover:to-pink-800 font-semibold shadow"
               >
                 Calculate Type 4
               </button>
@@ -1288,89 +1369,29 @@ const MetalCalculator = () => {
                     </div>
                   </div>
 
-                  {/* Add Existing Silver (37% Purity) */}
-                  <div className="mt-4 p-5 bg-gradient-to-r from-pink-50 to-purple-50 border-2 border-pink-200 rounded-xl shadow-sm">
-                    <div className="flex justify-between items-center mb-3">
-                      <div>
-                        <h5 className="font-bold text-base text-pink-900 flex items-center gap-2">
-                          <span>➕</span> Add Existing Silver (37% Purity)
-                        </h5>
-                        <p className="text-xs text-gray-600">
-                          If you already have silver of this same 37% purity, add it here to combine with calculated batch.
-                        </p>
+                  {/* Combined Total Summary Card */}
+                  <div className="mt-4 bg-white p-4 rounded-xl border-2 border-pink-500 shadow-md">
+                    <h6 className="font-bold text-sm text-pink-950 mb-3 border-b pb-1 flex justify-between items-center">
+                      <span>📊 Final Total Silver (+ of Both)</span>
+                      <span className="text-xs bg-pink-100 text-pink-800 px-2 py-0.5 rounded font-bold">
+                        Tounch: 37.00%
+                      </span>
+                    </h6>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                      <div className="p-2.5 bg-gray-50 rounded-lg border">
+                        <span className="text-xs text-gray-500 block">1. Calculated Batch:</span>
+                        <strong className="text-base text-gray-800">{type4Result.finalWeight} g</strong>
+                        <span className="text-xs text-gray-500 block">Fine: {(parseFloat(type4Result.finalWeight) * 0.37).toFixed(3)} g</span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={addType4Item}
-                        className="px-3 py-1.5 bg-pink-700 text-white text-xs font-semibold rounded-lg hover:bg-pink-800 transition"
-                      >
-                        + Add Item
-                      </button>
-                    </div>
-
-                    <div className="space-y-2 mb-4">
-                      {type4AddedItems.map((item, idx) => (
-                        <div key={idx} className="flex gap-2 items-center bg-white p-2.5 rounded-lg border border-gray-200">
-                          <input
-                            type="text"
-                            value={item.description}
-                            onChange={(e) => updateType4Item(idx, 'description', e.target.value)}
-                            placeholder={`Item ${idx + 1} Note`}
-                            className="w-1/3 px-3 py-1.5 text-sm border rounded focus:ring-2 focus:ring-pink-400"
-                          />
-                          <div className="flex-1 flex items-center gap-2">
-                            <input
-                              type="number"
-                              step="0.01"
-                              value={item.weight}
-                              onChange={(e) => updateType4Item(idx, 'weight', e.target.value)}
-                              placeholder="Weight (g)"
-                              className="flex-1 px-3 py-1.5 text-sm border rounded focus:ring-2 focus:ring-pink-400 font-medium"
-                            />
-                            <span className="text-xs font-bold px-2 py-1 bg-pink-100 text-pink-800 rounded">
-                              37.00%
-                            </span>
-                            <span className="text-xs text-gray-500 w-28 text-right">
-                              Fine: {((parseFloat(item.weight) || 0) * 0.37).toFixed(3)}g
-                            </span>
-                          </div>
-                          {type4AddedItems.length > 1 && (
-                            <button
-                              type="button"
-                              onClick={() => removeType4Item(idx)}
-                              className="text-red-500 hover:text-red-700 text-sm font-bold px-2"
-                            >
-                              ✕
-                            </button>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Combined Total Summary Card */}
-                    <div className="bg-white p-4 rounded-xl border-2 border-pink-500 shadow-md">
-                      <h6 className="font-bold text-sm text-pink-950 mb-3 border-b pb-1 flex justify-between items-center">
-                        <span>📊 Final Total Silver (+ of Both)</span>
-                        <span className="text-xs bg-pink-100 text-pink-800 px-2 py-0.5 rounded font-bold">
-                          Tounch: 37.00%
-                        </span>
-                      </h6>
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-                        <div className="p-2.5 bg-gray-50 rounded-lg border">
-                          <span className="text-xs text-gray-500 block">1. Calculated Batch:</span>
-                          <strong className="text-base text-gray-800">{type4Result.finalWeight} g</strong>
-                          <span className="text-xs text-gray-500 block">Fine: {(parseFloat(type4Result.finalWeight) * 0.37).toFixed(3)} g</span>
-                        </div>
-                        <div className="p-2.5 bg-pink-50 rounded-lg border border-pink-200">
-                          <span className="text-xs text-pink-700 block">2. Added Existing Silver:</span>
-                          <strong className="text-base text-pink-800">{totalType4AddedWeight.toFixed(2)} g</strong>
-                          <span className="text-xs text-pink-600 block">Fine: {totalType4AddedFine.toFixed(3)} g</span>
-                        </div>
-                        <div className="p-2.5 bg-green-50 rounded-lg border-2 border-green-500">
-                          <span className="text-xs font-bold text-green-700 block">3. Combined Total Silver:</span>
-                          <strong className="text-lg text-green-700 block">{grandTotalType4Weight.toFixed(2)} g</strong>
-                          <span className="text-xs font-bold text-green-800 block">Total Fine: {grandTotalType4Fine.toFixed(3)} g</span>
-                        </div>
+                      <div className="p-2.5 bg-pink-50 rounded-lg border border-pink-200">
+                        <span className="text-xs text-pink-700 block">2. Added Existing Silver:</span>
+                        <strong className="text-base text-pink-800">{totalType4AddedWeight.toFixed(2)} g</strong>
+                        <span className="text-xs text-pink-600 block">Fine: {totalType4AddedFine.toFixed(3)} g</span>
+                      </div>
+                      <div className="p-2.5 bg-green-50 rounded-lg border-2 border-green-500">
+                        <span className="text-xs font-bold text-green-700 block">3. Combined Total Silver:</span>
+                        <strong className="text-lg text-green-700 block">{grandTotalType4Weight.toFixed(2)} g</strong>
+                        <span className="text-xs font-bold text-green-800 block">Total Fine: {grandTotalType4Fine.toFixed(3)} g</span>
                       </div>
                     </div>
                   </div>
