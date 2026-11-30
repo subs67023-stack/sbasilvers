@@ -35,8 +35,8 @@ const LoadingScreen = () => {
         <h1 className="text-2xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-gray-100 via-cyan-200 to-gray-300 uppercase mb-1">
           SBA SILVERS
         </h1>
-        <p className="text-xs font-medium tracking-wider text-gray-400 uppercase mb-5">
-          Shree Basaveshwar Agarbatti & Silvers
+        <p className="text-xs font-medium tracking-wider text-cyan-400/80 uppercase mb-5">
+          SBA Silvers
         </p>
 
         {/* Minimalist Shimmer Bar */}

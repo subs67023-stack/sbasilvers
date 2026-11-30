@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import api from '../../utils/api';
 import * as XLSX from 'xlsx';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 import RegularDashboard from './RegularDashboard';
 
 const BullenLedger = () => {
@@ -48,7 +50,7 @@ const BullenLedger = () => {
             ...base,
             'From No': entry.formNo || '-',
             'Weight (g)': entry.weight ? parseFloat(entry.weight).toFixed(3) : '-',
-            'Badal (g)': entry.badal ? parseFloat(entry.badal).toFixed(3) : '-',
+            'Badal': badalDisplay,
             'Total Weight (g)': entry.totalWeight ? parseFloat(entry.totalWeight).toFixed(3) : (entry.weight && entry.badal ? (parseFloat(entry.weight) + parseFloat(entry.badal)).toFixed(3) : '-'),
             'Raw Silver (g)': entry.rawSilver ? parseFloat(entry.rawSilver).toFixed(3) : '-',
             'Touch': entry.touch ? parseFloat(entry.touch).toFixed(2) : '-',
@@ -58,11 +60,15 @@ const BullenLedger = () => {
         } else if (entry.saleType === 'kach_to_kach') {
           return {
             ...base,
-            'From No': entry.formNo || '-',
-            'Raw Silver (g)': entry.rawSilver ? parseFloat(entry.rawSilver).toFixed(3) : '-',
-            'Touch': entry.touch ? parseFloat(entry.touch).toFixed(2) : '-',
-            'Fine Weight (g)': entry.weight ? parseFloat(entry.weight).toFixed(3) : (entry.fine ? parseFloat(entry.fine).toFixed(3) : '-'),
+            'Give From No': entry.formNo || '-',
+            'Give Raw Silver (g)': entry.rawSilver ? parseFloat(entry.rawSilver).toFixed(3) : '-',
+            'Give Touch (%)': entry.touch ? parseFloat(entry.touch).toFixed(2) : '-',
+            'Give Fine Weight (g)': entry.weight ? parseFloat(entry.weight).toFixed(3) : (entry.fine ? parseFloat(entry.fine).toFixed(3) : '-'),
             'Badal': badalDisplay,
+            'Taken From No': entry.takenFormNo || '-',
+            'Taken Silver Wt (g)': entry.takenSilverWeight ? parseFloat(entry.takenSilverWeight).toFixed(3) : '-',
+            'Taken Touch (%)': entry.takenTouch ? parseFloat(entry.takenTouch).toFixed(2) : '-',
+            'Taken Total (g)': entry.takenTotal ? parseFloat(entry.takenTotal).toFixed(3) : '-',
             'Description': entry.description || '-'
           };
         } else {
@@ -95,6 +101,77 @@ const BullenLedger = () => {
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Bullen Ledger');
     XLSX.writeFile(workbook, `${bullenName}_Ledger_${new Date().toISOString().split('T')[0]}.xlsx`);
+  };
+
+  const exportToPDF = () => {
+    const doc = new jsPDF('l', 'mm', 'a4');
+    const pageWidth = doc.internal.pageSize.getWidth();
+    let y = 14;
+
+    doc.setFontSize(16);
+    doc.setFont(undefined, 'bold');
+    doc.text('SBA SILVERS', pageWidth / 2, y, { align: 'center' });
+    y += 7;
+
+    doc.setFontSize(11);
+    doc.setFont(undefined, 'normal');
+    doc.text(`Bullen Ledger: ${bullenName} | Generated: ${new Date().toLocaleDateString()}`, pageWidth / 2, y, { align: 'center' });
+    y += 6;
+
+    const head = [['Date', 'Type', 'From No', 'Weight (g)', 'Total Wt', 'Touch', 'Fine (g)', 'Bhav', 'Badal', 'Raw Silver', 'Total Silver', 'Gut Return', 'Total Amount', 'Taken Info', 'Description']];
+
+    const body = entries.map(entry => {
+      const badalDisplay = entry.badal 
+        ? `${parseFloat(entry.badal)} ${entry.badalUnit === 'rs' ? '₹' : 'g'}` 
+        : '-';
+
+      let takenInfo = '-';
+      if (entry.saleType === 'kach_to_kach') {
+        takenInfo = `From #${entry.takenFormNo || '-'}: ${entry.takenSilverWeight ? parseFloat(entry.takenSilverWeight).toFixed(3) : '0'}g @ ${entry.takenTouch || 0}% = ${entry.takenTotal ? parseFloat(entry.takenTotal).toFixed(3) : '0'}g`;
+      }
+
+      return [
+        new Date(entry.date).toLocaleDateString(),
+        getTransactionLabel(entry),
+        entry.formNo || '-',
+        entry.weight ? parseFloat(entry.weight).toFixed(3) : '-',
+        entry.totalWeight ? parseFloat(entry.totalWeight).toFixed(3) : (entry.transactionType === 'badal' && entry.saleType === 'gut' && entry.weight && entry.badal ? (parseFloat(entry.weight) + parseFloat(entry.badal)).toFixed(3) : '-'),
+        entry.touch ? parseFloat(entry.touch).toFixed(2) : '-',
+        entry.fine ? parseFloat(entry.fine).toFixed(3) : '-',
+        entry.bhav ? `Rs.${parseFloat(entry.bhav).toFixed(2)}` : '-',
+        badalDisplay,
+        entry.rawSilver ? parseFloat(entry.rawSilver).toFixed(3) : '-',
+        entry.totalSilver ? parseFloat(entry.totalSilver).toFixed(3) : '-',
+        entry.gutReturn ? parseFloat(entry.gutReturn).toFixed(3) : '-',
+        entry.totalAmount ? `Rs.${parseFloat(entry.totalAmount).toFixed(2)}` : '-',
+        takenInfo,
+        entry.description || '-'
+      ];
+    });
+
+    autoTable(doc, {
+      startY: y,
+      head: head,
+      body: body,
+      theme: 'grid',
+      headStyles: {
+        fillColor: [30, 41, 59],
+        textColor: [255, 255, 255],
+        fontStyle: 'bold',
+        fontSize: 7.5,
+        halign: 'center'
+      },
+      bodyStyles: {
+        fontSize: 7.5,
+        textColor: [30, 41, 59]
+      },
+      alternateRowStyles: {
+        fillColor: [248, 250, 252]
+      },
+      margin: { left: 8, right: 8 }
+    });
+
+    doc.save(`SBA_${bullenName}_Ledger_${new Date().toISOString().split('T')[0]}.pdf`);
   };
 
   const getTransactionLabel = (entry) => {
@@ -150,12 +227,20 @@ const BullenLedger = () => {
             <h2 className="text-2xl font-bold">Ledger: {bullenName}</h2>
             <p className="text-gray-600">All transactions for this bullen</p>
           </div>
-          <button
-            onClick={exportToExcel}
-            className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2"
-          >
-            📊 Export to Excel
-          </button>
+          <div className="flex gap-2">
+            <button
+              onClick={exportToExcel}
+              className="px-5 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2 text-sm font-medium"
+            >
+              📊 Export to Excel
+            </button>
+            <button
+              onClick={exportToPDF}
+              className="px-5 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 flex items-center gap-2 text-sm font-medium"
+            >
+              📄 Export to PDF
+            </button>
+          </div>
         </div>
 
         {loading ? (
@@ -180,6 +265,7 @@ const BullenLedger = () => {
                   <th className="border p-2 text-right">Total Silver (g)</th>
                   <th className="border p-2 text-right">Gut Return (g)</th>
                   <th className="border p-2 text-right">Total Amount</th>
+                  <th className="border p-2 text-left">Taken Info</th>
                   <th className="border p-2 text-left">Description</th>
                 </tr>
               </thead>
@@ -207,6 +293,13 @@ const BullenLedger = () => {
                     <td className="border p-2 text-right font-semibold">{entry.totalSilver ? parseFloat(entry.totalSilver).toFixed(3) : '-'}</td>
                     <td className="border p-2 text-right">{entry.gutReturn ? parseFloat(entry.gutReturn).toFixed(3) : '-'}</td>
                     <td className="border p-2 text-right font-semibold">{entry.totalAmount ? `₹${parseFloat(entry.totalAmount).toFixed(2)}` : '-'}</td>
+                    <td className="border p-2 text-xs">
+                      {entry.saleType === 'kach_to_kach' && (entry.takenFormNo || entry.takenSilverWeight) ? (
+                        <span className="text-indigo-700 font-medium">
+                          #{entry.takenFormNo || '-'}: {entry.takenSilverWeight ? parseFloat(entry.takenSilverWeight).toFixed(3) : '0'}g @ {entry.takenTouch || 0}% = {entry.takenTotal ? parseFloat(entry.takenTotal).toFixed(3) : '0'}g
+                        </span>
+                      ) : '-'}
+                    </td>
                     <td className="border p-2">{entry.description || '-'}</td>
                   </tr>
                 ))}

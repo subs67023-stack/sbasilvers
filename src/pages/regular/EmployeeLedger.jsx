@@ -74,8 +74,20 @@ const exportToPDF = () => {
   // --- HEADER SECTION ---
   doc.setFontSize(16);
   doc.setFont(undefined, 'bold');
+  doc.setTextColor(30, 41, 59);
+  doc.text('SBA SILVERS', 14, yPosition);
+
+  doc.setFontSize(9);
+  doc.setFont(undefined, 'normal');
+  doc.setTextColor(100);
+  doc.text(`Generated on: ${formatDate(new Date())}`, pageWidth - 14, yPosition, { align: 'right' });
+  doc.setTextColor(0);
+  yPosition += 6;
+
+  doc.setFontSize(12);
+  doc.setFont(undefined, 'bold');
   doc.text(`Employee Ledger: ${employee?.name || 'N/A'}`, 14, yPosition);
-  yPosition += 8;
+  yPosition += 7;
 
   // Employee Info
   doc.setFontSize(11);
@@ -208,7 +220,7 @@ const exportToPDF = () => {
   }
 
   // Generate filename and save
-  const fileName = `${employee?.name}_Ledger_${new Date().toISOString().split('T')[0]}.pdf`;
+  const fileName = `SBA_${employee ? employee.name.replace(/[^a-zA-Z0-9]/g, '_') : 'Employee'}_Ledger_${new Date().toISOString().split('T')[0]}.pdf`;
   doc.save(fileName);
 };
 

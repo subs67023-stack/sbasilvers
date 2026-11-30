@@ -84,9 +84,10 @@ const EmployeeList = () => {
     let yPosition = 8; // Compact raised header
 
     // Header Title
-    doc.setFontSize(14);
+    doc.setFontSize(16);
     doc.setFont(undefined, 'bold');
-    doc.text('Employee Directory & Baki Report', 14, yPosition);
+    doc.setTextColor(30, 41, 59);
+    doc.text('SBA SILVERS', 14, yPosition);
 
     // Subtitle / Date
     doc.setFontSize(9);
@@ -94,6 +95,12 @@ const EmployeeList = () => {
     doc.setTextColor(100);
     doc.text(`Generated on: ${formatDate(new Date())} | Total Employees: ${filteredEmployees.length}`, pageWidth - 14, yPosition, { align: 'right' });
     doc.setTextColor(0);
+
+    yPosition += 6;
+
+    doc.setFontSize(11);
+    doc.setFont(undefined, 'bold');
+    doc.text('Employee Directory & Baki Report', 14, yPosition);
 
     yPosition += 6;
 
@@ -147,7 +154,7 @@ const EmployeeList = () => {
       margin: { left: 12, right: 12 }
     });
 
-    doc.save(`Employee_List_${new Date().toISOString().split('T')[0]}.pdf`);
+    doc.save(`SBA_Employee_List_${new Date().toISOString().split('T')[0]}.pdf`);
   };
 
   const filteredEmployees = employees.filter(emp =>

@@ -113,7 +113,7 @@ const SalarySection = () => {
       doc.setFontSize(15);
       doc.setFont(undefined, 'bold');
       doc.setTextColor(30, 41, 59);
-      doc.text('SHREE BALAJI JEWELLERS', 14, y);
+      doc.text('SBA SILVERS', 14, y);
 
       doc.setFontSize(10);
       doc.setFont(undefined, 'bold');
@@ -273,7 +273,7 @@ const SalarySection = () => {
       const safeEmpName = empName.replace(/[^a-zA-Z0-9_-]/g, '_');
       const safeFrom = formatDate(salary.fromDate).replace(/\//g, '-');
       const safeTo = formatDate(salary.toDate).replace(/\//g, '-');
-      doc.save(`Salary_Slip_${safeEmpName}_${safeFrom}_to_${safeTo}.pdf`);
+      doc.save(`SBA_Salary_Slip_${safeEmpName}_${safeFrom}_to_${safeTo}.pdf`);
     } catch (err) {
       console.error('Error generating salary slip PDF:', err);
       alert('Could not generate PDF: ' + err.message);
@@ -358,16 +358,26 @@ const SalarySection = () => {
     const pageWidth = doc.internal.pageSize.getWidth();
     let yPosition = 8; // Compact header placed high up
 
-    // Header Title
-    doc.setFontSize(14);
+    // Company Header
+    doc.setFontSize(16);
     doc.setFont(undefined, 'bold');
-    doc.text('Employee Salary Report', 14, yPosition);
+    doc.setTextColor(30, 41, 59);
+    doc.text('SBA SILVERS', 14, yPosition);
 
     // Subtitle / Date
     doc.setFontSize(9);
     doc.setFont(undefined, 'normal');
     doc.setTextColor(100);
     doc.text(`Generated on: ${formatDate(new Date())} | Records: ${salaries.length}`, pageWidth - 14, yPosition, { align: 'right' });
+    doc.setTextColor(0);
+
+    yPosition += 6;
+
+    // Report Title
+    doc.setFontSize(12);
+    doc.setFont(undefined, 'bold');
+    doc.setTextColor(34, 197, 94);
+    doc.text('Employee Salary Report', 14, yPosition);
     doc.setTextColor(0);
 
     yPosition += 6;
@@ -450,7 +460,7 @@ const SalarySection = () => {
       margin: { left: 10, right: 10 }
     });
 
-    doc.save(`Salary_Report_${new Date().toISOString().split('T')[0]}.pdf`);
+    doc.save(`SBA_Salary_Report_${new Date().toISOString().split('T')[0]}.pdf`);
   };
 
   return (
