@@ -1,6 +1,6 @@
 const en = {
   // Brand & Layout
-  brandName: 'ARGENTUM',
+  brandName: 'SBA SILVERS',
   adminBadge: 'ADMIN',
   welcome: 'Welcome',
   logout: 'Logout',

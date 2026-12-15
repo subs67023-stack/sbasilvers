@@ -1,6 +1,6 @@
 const mr = {
   // Brand & Layout
-  brandName: 'ARGENTUM',
+  brandName: 'SBA SILVERS',
   adminBadge: 'प्रशासक',
   welcome: 'स्वागत आहे',
   logout: 'लॉगआउट',

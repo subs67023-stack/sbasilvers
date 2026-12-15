@@ -122,7 +122,7 @@ const AuthForm = () => {
             <Crown className="w-7 h-7" strokeWidth={2} />
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold text-white mb-1.5 tracking-wider drop-shadow-lg animate-slideInLeft">
-            ARGENTUM
+            SBA SILVERS
           </h1>
           <p className="text-gray-300 text-base sm:text-lg tracking-wide animate-slideInRight">
             Silver Grace Jewelry

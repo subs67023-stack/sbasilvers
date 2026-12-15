@@ -30,7 +30,7 @@ const UnderProgress = () => {
           <div className="flex items-center space-x-3">
             <Crown className="w-7 h-7 text-amber-400" />
             <div>
-              <span className="text-xl font-bold tracking-wider text-white">ARGENTUM</span>
+              <span className="text-xl font-bold tracking-wider text-white">SBA SILVERS</span>
               <span className="block text-xs text-gray-400">Silver Grace Jewelry</span>
             </div>
           </div>
@@ -130,7 +130,7 @@ const UnderProgress = () => {
 
       {/* Footer */}
       <footer className="w-full border-t border-white/10 bg-black/40 backdrop-blur-md px-6 py-4 text-center text-xs text-gray-400">
-        ARGENTUM Jewellery &copy; {new Date().getFullYear()} • All rights reserved.
+        SBA SILVERS Jewellery &copy; {new Date().getFullYear()} • All rights reserved.
       </footer>
     </div>
   );

@@ -9,7 +9,7 @@ const Footer = () => {
           <div>
             <div className="flex items-center space-x-2 mb-4">
               <Crown className="w-6 h-6 text-amber-400" />
-              <span className="text-xl font-bold">ARGENTUM</span>
+              <span className="text-xl font-bold">SBA SILVERS</span>
             </div>
             <p className="text-gray-400 text-sm">
               Timeless silver jewelry crafted for elegance
@@ -41,7 +41,7 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold mb-4">Contact</h3>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li>Email: info@argentum.com</li>
+              <li>Email: info@sbasilvers.com</li>
               <li>Phone: +1 (234) 567-8900</li>
               <li>Hours: Mon-Fri 9AM-6PM</li>
             </ul>
@@ -49,7 +49,7 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
-          <p>&copy; 2024 Argentum. All rights reserved.</p>
+          <p>&copy; 2024 SBA SILVERS. All rights reserved.</p>
         </div>
       </div>
     </footer>
