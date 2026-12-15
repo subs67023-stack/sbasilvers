@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { LanguageProvider } from './contexts/LanguageContext';
 import { useState, useEffect } from 'react';
 import LoadingScreen from './components/LoadingScreen';
 import Header from './components/layout/Header';
@@ -73,7 +74,8 @@ function App() {
   return (
     <Router>
       <AuthProvider>
-        <Routes>
+        <LanguageProvider>
+          <Routes>
           <Route path="/login" element={<Login />} />
 
           {/* Admin Routes */}
@@ -345,6 +347,7 @@ function App() {
           {/* Catch-all: Redirect unknown routes via RootRedirect */}
           <Route path="*" element={<RootRedirect />} />
         </Routes>
+        </LanguageProvider>
       </AuthProvider>
     </Router>
   );

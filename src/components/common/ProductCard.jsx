@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
+import { MessageCircle } from 'lucide-react';
 
 const ProductCard = ({ product }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -87,7 +88,7 @@ const ProductCard = ({ product }) => {
             onClick={handleWhatsAppContact}
             className="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg font-semibold transition flex items-center justify-center space-x-2"
           >
-            <span>💬</span>
+            <span><MessageCircle className="w-4 h-4 inline-block" /></span>
             <span>Buy on WhatsApp</span>
           </button>
         </div>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import RegularDashboard from './RegularDashboard';
 import api from '../../utils/api';
+import { BarChart3, Gem, CircleDollarSign, User, Banknote, Coins } from 'lucide-react';
 
 const RegularHome = () => {
   const [stats, setStats] = useState({
@@ -74,7 +75,7 @@ const RegularHome = () => {
     {
       title: 'Total Sales',
       value: stats.totalSales,
-      icon: '📊',
+      icon: <BarChart3 className="w-5 h-5 inline-block" />,
       color: 'blue',
       bgColor: 'bg-blue-100',
       textColor: 'text-blue-600'
@@ -82,7 +83,7 @@ const RegularHome = () => {
     {
       title: 'Total Silver',
       value: `${stats.totalSilver.toFixed(3)}g`,
-      icon: '💎',
+      icon: <Gem className="w-5 h-5 inline-block" />,
       color: 'purple',
       bgColor: 'bg-purple-100',
       textColor: 'text-purple-600'
@@ -90,7 +91,7 @@ const RegularHome = () => {
     {
       title: 'Total Amount',
       value: `₹${stats.totalAmount.toFixed(2)}`,
-      icon: '💰',
+      icon: <CircleDollarSign className="w-5 h-5 inline-block" />,
       color: 'green',
       bgColor: 'bg-green-100',
       textColor: 'text-green-600'
@@ -98,7 +99,7 @@ const RegularHome = () => {
     {
       title: 'Total Users',
       value: stats.totalUsers,
-      icon: '👤',
+      icon: <User className="w-5 h-5 inline-block" />,
       color: 'orange',
       bgColor: 'bg-orange-100',
       textColor: 'text-orange-600'
@@ -131,28 +132,28 @@ const RegularHome = () => {
               href="/regular/billing"
               className="flex items-center gap-3 p-4 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors"
             >
-              <span className="text-2xl">💰</span>
+              <span className="text-2xl"><CircleDollarSign className="w-4 h-4 inline-block" /></span>
               <span className="font-medium">Create New Sale</span>
             </a>
             <a
               href="/regular/jama-kharch-silver"
               className="flex items-center gap-3 p-4 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors"
             >
-              <span className="text-2xl">💎</span>
+              <span className="text-2xl"><Gem className="w-4 h-4 inline-block" /></span>
               <span className="font-medium">Jama/Kharch Silver</span>
             </a>
             <a
               href="/regular/jama-kharch-cash"
               className="flex items-center gap-3 p-4 bg-green-50 hover:bg-green-100 rounded-lg transition-colors"
             >
-              <span className="text-2xl">💵</span>
+              <span className="text-2xl"><Banknote className="w-4 h-4 inline-block" /></span>
               <span className="font-medium">Jama/Kharch Cash</span>
             </a>
             <a
               href="/regular/pital-kaam"
               className="flex items-center gap-3 p-4 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors"
             >
-              <span className="text-2xl">🪙</span>
+              <span className="text-2xl"><Coins className="w-4 h-4 inline-block" /></span>
               <span className="font-medium">Pital Kaam</span>
             </a>
           </div>

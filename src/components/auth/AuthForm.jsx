@@ -1,12 +1,25 @@
 import { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import {
+  Crown,
+  Lock,
+  Sparkles,
+  AlertTriangle,
+  Mail,
+  User,
+  Phone,
+  Users,
+  ArrowRight,
+  ArrowLeft,
+  Loader2,
+} from 'lucide-react';
 
 const AuthForm = () => {
   const [activeTab, setActiveTab] = useState('login');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  
+
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -16,7 +29,7 @@ const AuthForm = () => {
     gender: ''
   });
 
-  const { login, signup, logout } = useAuth();
+  const { login, signup } = useAuth();
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -34,7 +47,7 @@ const AuthForm = () => {
 
     try {
       const user = await login(formData.email, formData.password);
-      
+
       // Auto-route based on role
       if (user.role === 'admin') {
         navigate('/admin', { replace: true });
@@ -58,8 +71,8 @@ const AuthForm = () => {
         ...formData,
         role: 'user'
       };
-      
-      const user = await signup(userData);
+
+      await signup(userData);
       navigate('/under-progress', { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Signup failed. Please try again.');
@@ -81,8 +94,8 @@ const AuthForm = () => {
   };
 
   return (
-    <div 
-      className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden"
+    <div
+      className="min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-hidden"
       style={{
         backgroundImage: 'url(/silver-jewelry-bg.jpg)',
         backgroundSize: 'cover',
@@ -91,55 +104,59 @@ const AuthForm = () => {
       }}
     >
       {/* Animated Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/70 to-black/80 animate-gradient"></div>
-      
+      <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/70 to-black/80 animate-gradient" />
+
       {/* Floating Particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="particle particle-1"></div>
-        <div className="particle particle-2"></div>
-        <div className="particle particle-3"></div>
-        <div className="particle particle-4"></div>
-        <div className="particle particle-5"></div>
+        <div className="particle particle-1" />
+        <div className="particle particle-2" />
+        <div className="particle particle-3" />
+        <div className="particle particle-4" />
+        <div className="particle particle-5" />
       </div>
 
-      <div className="max-w-md w-full relative z-10 animate-fadeInUp">
-        {/* Logo */}
-        <div className="text-center mb-8 animate-fadeInDown">
-          <div className="inline-block animate-bounce-slow">
-            <div className="text-6xl mb-2 filter drop-shadow-glow">👑</div>
+      <div className="max-w-md w-full relative z-10 animate-fadeInUp my-4">
+        {/* Logo & Brand */}
+        <div className="text-center mb-6 sm:mb-8 animate-fadeInDown">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 mb-3 shadow-lg">
+            <Crown className="w-7 h-7" strokeWidth={2} />
           </div>
-          <h1 className="text-5xl font-bold text-white mb-2 tracking-wider drop-shadow-lg animate-slideInLeft">
+          <h1 className="text-4xl sm:text-5xl font-bold text-white mb-1.5 tracking-wider drop-shadow-lg animate-slideInLeft">
             ARGENTUM
           </h1>
-          <p className="text-gray-300 text-lg animate-slideInRight">Silver Grace Jewelry</p>
+          <p className="text-gray-300 text-base sm:text-lg tracking-wide animate-slideInRight">
+            Silver Grace Jewelry
+          </p>
         </div>
 
         {/* Form Card */}
-        <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-white/20 animate-scaleIn">
+        <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-6 sm:p-8 border border-white/30 animate-scaleIn">
           {/* Tab Navigation */}
-          <div className="flex gap-2 mb-6 bg-gray-100 p-1 rounded-xl">
+          <div className="grid grid-cols-2 gap-1.5 mb-6 bg-gray-100 p-1.5 rounded-xl">
             <button
+              type="button"
               onClick={() => {
                 setActiveTab('login');
                 resetForm();
               }}
-              className={`flex-1 py-3 px-4 rounded-lg font-semibold text-sm transition-all duration-300 transform ${
+              className={`py-2.5 px-4 rounded-lg font-semibold text-sm transition-all duration-200 ${
                 activeTab === 'login'
-                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg scale-105'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200'
+                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-md'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/70'
               }`}
             >
               Login
             </button>
             <button
+              type="button"
               onClick={() => {
                 setActiveTab('signup');
                 resetForm();
               }}
-              className={`flex-1 py-3 px-4 rounded-lg font-semibold text-sm transition-all duration-300 transform ${
+              className={`py-2.5 px-4 rounded-lg font-semibold text-sm transition-all duration-200 ${
                 activeTab === 'signup'
-                  ? 'bg-gradient-to-r from-green-600 to-green-700 text-white shadow-lg scale-105'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200'
+                  ? 'bg-gradient-to-r from-green-600 to-green-700 text-white shadow-md'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/70'
               }`}
             >
               Sign Up
@@ -148,26 +165,33 @@ const AuthForm = () => {
 
           {/* Title with Icon */}
           <div className="text-center mb-6">
-            <div className="text-4xl mb-2">
-              {activeTab === 'login' && '🔐'}
-              {activeTab === 'signup' && '✨'}
+            <div
+              className={`inline-flex items-center justify-center w-12 h-12 rounded-2xl mb-3 ${
+                activeTab === 'login'
+                  ? 'bg-blue-50 text-blue-600 border border-blue-100'
+                  : 'bg-green-50 text-green-600 border border-green-100'
+              }`}
+            >
+              {activeTab === 'login' ? (
+                <Lock className="w-6 h-6" strokeWidth={2} />
+              ) : (
+                <Sparkles className="w-6 h-6" strokeWidth={2} />
+              )}
             </div>
-            <h2 className="text-2xl font-bold text-gray-900">
-              {activeTab === 'login' && 'Welcome Back'}
-              {activeTab === 'signup' && 'Join the Family'}
+            <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+              {activeTab === 'login' ? 'Welcome Back' : 'Join the Family'}
             </h2>
-            <p className="text-sm text-gray-600 mt-1">
-              {activeTab === 'login' && 'Sign in to continue'}
-              {activeTab === 'signup' && 'Create your account'}
+            <p className="text-sm text-gray-500 mt-1">
+              {activeTab === 'login' ? 'Sign in to continue' : 'Create your account'}
             </p>
           </div>
 
-          {/* Error Message with Animation */}
+          {/* Error Message */}
           {error && (
-            <div className="mb-4 p-4 bg-red-50 border-l-4 border-red-500 text-red-700 rounded-lg animate-shake">
-              <div className="flex items-center">
-                <span className="text-xl mr-2">⚠️</span>
-                <span className="text-sm">{error}</span>
+            <div className="mb-5 p-3.5 bg-red-50 border border-red-200 border-l-4 border-l-red-500 text-red-700 rounded-xl animate-shake">
+              <div className="flex items-center gap-2.5">
+                <AlertTriangle className="w-5 h-5 flex-shrink-0 text-red-500" />
+                <span className="text-sm font-medium">{error}</span>
               </div>
             </div>
           )}
@@ -175,9 +199,10 @@ const AuthForm = () => {
           {/* Login Form */}
           {activeTab === 'login' && (
             <form onSubmit={handleLogin} className="space-y-4">
-              <div className="form-group">
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  📧 Email Address
+              <div>
+                <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-1.5">
+                  <Mail className="w-4 h-4 text-gray-500" />
+                  <span>Email Address</span>
                 </label>
                 <input
                   type="email"
@@ -185,14 +210,16 @@ const AuthForm = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                  autoComplete="email"
+                  className="w-full px-4 py-3 text-sm text-gray-900 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600 transition-all duration-200 placeholder:text-gray-400"
                   placeholder="you@example.com"
                 />
               </div>
 
-              <div className="form-group">
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  🔒 Password
+              <div>
+                <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-1.5">
+                  <Lock className="w-4 h-4 text-gray-500" />
+                  <span>Password</span>
                 </label>
                 <input
                   type="password"
@@ -201,7 +228,8 @@ const AuthForm = () => {
                   onChange={handleChange}
                   required
                   minLength={6}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                  autoComplete="current-password"
+                  className="w-full px-4 py-3 text-sm text-gray-900 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600 transition-all duration-200 placeholder:text-gray-400"
                   placeholder="••••••••"
                 />
               </div>
@@ -209,31 +237,29 @@ const AuthForm = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-4 rounded-xl font-bold hover:from-blue-700 hover:to-blue-800 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl"
+                className="w-full mt-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3.5 px-4 rounded-xl font-semibold text-sm tracking-wide hover:from-blue-700 hover:to-blue-800 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg flex items-center justify-center gap-2"
               >
                 {loading ? (
-                  <span className="flex items-center justify-center">
-                    <svg className="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    Logging in...
-                  </span>
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Logging in...</span>
+                  </>
                 ) : (
-                  'LOG IN'
+                  <span>LOG IN</span>
                 )}
               </button>
 
-              <div className="text-center pt-2">
+              <div className="text-center pt-3 border-t border-gray-100">
                 <button
                   type="button"
                   onClick={() => {
                     setActiveTab('signup');
                     resetForm();
                   }}
-                  className="text-sm text-blue-600 hover:text-blue-800 font-semibold hover:underline transition-all"
+                  className="inline-flex items-center gap-1.5 text-sm text-blue-600 hover:text-blue-800 font-semibold hover:underline transition-colors"
                 >
-                  Don't have an account? Sign Up →
+                  <span>Don't have an account? Sign Up</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </form>
@@ -242,10 +268,11 @@ const AuthForm = () => {
           {/* Signup Form */}
           {activeTab === 'signup' && (
             <form onSubmit={handleSignup} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="form-group">
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    👤 First Name
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="flex items-center gap-1.5 text-sm font-semibold text-gray-700 mb-1.5">
+                    <User className="w-4 h-4 text-gray-500" />
+                    <span>First Name</span>
                   </label>
                   <input
                     type="text"
@@ -253,13 +280,13 @@ const AuthForm = () => {
                     value={formData.firstName}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                    className="w-full px-3.5 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500/30 focus:border-green-600 transition-all duration-200 placeholder:text-gray-400"
                     placeholder="John"
                   />
                 </div>
 
-                <div className="form-group">
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">
                     Last Name
                   </label>
                   <input
@@ -267,15 +294,16 @@ const AuthForm = () => {
                     name="lastName"
                     value={formData.lastName}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                    className="w-full px-3.5 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500/30 focus:border-green-600 transition-all duration-200 placeholder:text-gray-400"
                     placeholder="Doe"
                   />
                 </div>
               </div>
 
-              <div className="form-group">
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  📧 Email Address
+              <div>
+                <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-1.5">
+                  <Mail className="w-4 h-4 text-gray-500" />
+                  <span>Email Address</span>
                 </label>
                 <input
                   type="email"
@@ -283,14 +311,16 @@ const AuthForm = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                  autoComplete="email"
+                  className="w-full px-4 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500/30 focus:border-green-600 transition-all duration-200 placeholder:text-gray-400"
                   placeholder="you@example.com"
                 />
               </div>
 
-              <div className="form-group">
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  🔒 Password
+              <div>
+                <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-1.5">
+                  <Lock className="w-4 h-4 text-gray-500" />
+                  <span>Password</span>
                 </label>
                 <input
                   type="password"
@@ -299,37 +329,42 @@ const AuthForm = () => {
                   onChange={handleChange}
                   required
                   minLength={6}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                  autoComplete="new-password"
+                  className="w-full px-4 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500/30 focus:border-green-600 transition-all duration-200 placeholder:text-gray-400"
                   placeholder="••••••••"
                 />
                 <p className="text-xs text-gray-500 mt-1">Minimum 6 characters</p>
               </div>
 
-              <div className="form-group">
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  📱 Phone (Optional)
+              <div>
+                <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-1.5">
+                  <Phone className="w-4 h-4 text-gray-500" />
+                  <span>Phone (Optional)</span>
                 </label>
                 <input
                   type="tel"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                  className="w-full px-4 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500/30 focus:border-green-600 transition-all duration-200 placeholder:text-gray-400"
                   placeholder="+1 234 567 8900"
                 />
               </div>
 
-              {/* Gender Selection with Icons */}
-              <div className="form-group">
-                <label className="block text-sm font-semibold text-gray-700 mb-3">
-                  ⚧ Gender
+              {/* Gender Selection */}
+              <div>
+                <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2">
+                  <Users className="w-4 h-4 text-gray-500" />
+                  <span>Gender</span>
                 </label>
-                <div className="grid grid-cols-3 gap-3">
-                  <label className={`flex flex-col items-center p-4 border-2 rounded-xl cursor-pointer transition-all duration-300 ${
-                    formData.gender === 'male' 
-                      ? 'border-blue-500 bg-blue-50 shadow-md scale-105' 
-                      : 'border-gray-200 hover:border-blue-300 hover:bg-gray-50'
-                  }`}>
+                <div className="grid grid-cols-3 gap-2.5">
+                  <label
+                    className={`flex flex-col items-center justify-center py-3 px-2 border rounded-xl cursor-pointer transition-all duration-200 ${
+                      formData.gender === 'male'
+                        ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-sm'
+                        : 'border-gray-200 text-gray-700 hover:border-blue-300 hover:bg-gray-50'
+                    }`}
+                  >
                     <input
                       type="radio"
                       name="gender"
@@ -339,15 +374,17 @@ const AuthForm = () => {
                       required
                       className="sr-only"
                     />
-                    <span className="text-3xl mb-1">👨</span>
-                    <span className="text-sm font-semibold">Male</span>
+                    <User className="w-5 h-5 mb-1" />
+                    <span className="text-xs font-semibold">Male</span>
                   </label>
 
-                  <label className={`flex flex-col items-center p-4 border-2 rounded-xl cursor-pointer transition-all duration-300 ${
-                    formData.gender === 'female' 
-                      ? 'border-pink-500 bg-pink-50 shadow-md scale-105' 
-                      : 'border-gray-200 hover:border-pink-300 hover:bg-gray-50'
-                  }`}>
+                  <label
+                    className={`flex flex-col items-center justify-center py-3 px-2 border rounded-xl cursor-pointer transition-all duration-200 ${
+                      formData.gender === 'female'
+                        ? 'border-pink-500 bg-pink-50 text-pink-700 shadow-sm'
+                        : 'border-gray-200 text-gray-700 hover:border-pink-300 hover:bg-gray-50'
+                    }`}
+                  >
                     <input
                       type="radio"
                       name="gender"
@@ -357,15 +394,17 @@ const AuthForm = () => {
                       required
                       className="sr-only"
                     />
-                    <span className="text-3xl mb-1">👩</span>
-                    <span className="text-sm font-semibold">Female</span>
+                    <User className="w-5 h-5 mb-1" />
+                    <span className="text-xs font-semibold">Female</span>
                   </label>
 
-                  <label className={`flex flex-col items-center p-4 border-2 rounded-xl cursor-pointer transition-all duration-300 ${
-                    formData.gender === 'other' 
-                      ? 'border-purple-500 bg-purple-50 shadow-md scale-105' 
-                      : 'border-gray-200 hover:border-purple-300 hover:bg-gray-50'
-                  }`}>
+                  <label
+                    className={`flex flex-col items-center justify-center py-3 px-2 border rounded-xl cursor-pointer transition-all duration-200 ${
+                      formData.gender === 'other'
+                        ? 'border-purple-500 bg-purple-50 text-purple-700 shadow-sm'
+                        : 'border-gray-200 text-gray-700 hover:border-purple-300 hover:bg-gray-50'
+                    }`}
+                  >
                     <input
                       type="radio"
                       name="gender"
@@ -375,8 +414,8 @@ const AuthForm = () => {
                       required
                       className="sr-only"
                     />
-                    <span className="text-3xl mb-1">🧑</span>
-                    <span className="text-sm font-semibold">Other</span>
+                    <Users className="w-5 h-5 mb-1" />
+                    <span className="text-xs font-semibold">Other</span>
                   </label>
                 </div>
               </div>
@@ -384,27 +423,33 @@ const AuthForm = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-green-600 to-green-700 text-white py-4 rounded-xl font-bold hover:from-green-700 hover:to-green-800 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl"
+                className="w-full mt-2 bg-gradient-to-r from-green-600 to-green-700 text-white py-3.5 px-4 rounded-xl font-semibold text-sm tracking-wide hover:from-green-700 hover:to-green-800 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg flex items-center justify-center gap-2"
               >
-                {loading ? 'Creating Account...' : 'CREATE ACCOUNT'}
+                {loading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Creating Account...</span>
+                  </>
+                ) : (
+                  <span>CREATE ACCOUNT</span>
+                )}
               </button>
 
-              <div className="text-center pt-2">
+              <div className="text-center pt-3 border-t border-gray-100">
                 <button
                   type="button"
                   onClick={() => {
                     setActiveTab('login');
                     resetForm();
                   }}
-                  className="text-sm text-blue-600 hover:text-blue-800 font-semibold hover:underline transition-all"
+                  className="inline-flex items-center gap-1.5 text-sm text-blue-600 hover:text-blue-800 font-semibold hover:underline transition-colors"
                 >
-                  ← Already have an account? Log In
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Already have an account? Log In</span>
                 </button>
               </div>
             </form>
           )}
-
-        
         </div>
       </div>
     </div>

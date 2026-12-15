@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../utils/api';
 import CreateSaleSection from './CreateSaleSection';
 import PaymentModal from './PaymentModal';
+import { BarChart3 } from 'lucide-react';
 
 export default function SalesListSection() {
   const [sales, setSales] = useState([]);
@@ -188,7 +189,7 @@ export default function SalesListSection() {
                 onClick={handleExportSales}
                 className="px-3 py-1 bg-green-600 text-white rounded text-sm hover:bg-green-700"
               >
-                📊 Export Excel
+                <BarChart3 className="w-4 h-4 inline-block" /> Export Excel
               </button>
             </div>
           )}

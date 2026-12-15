@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../utils/api';
 import { generateRegularPDF } from '../../utils/regularPdfGenerator';
+import { X } from 'lucide-react';
 
 const ITEM_DESCRIPTIONS = [
   "MASA", "GAI-VASRU", "GHODA", "GHUBAD", "KASAV",
@@ -810,7 +811,7 @@ export default function CreateRegularSale({
                               onClick={() => removeItem(index)}
                               className="text-red-600 hover:text-red-800 text-xs font-medium px-2 py-1 rounded hover:bg-red-50"
                             >
-                              ✕
+                              <X className="w-4 h-4 inline-block" />
                             </button>
                           )}
                         </td>
@@ -956,7 +957,7 @@ export default function CreateRegularSale({
                         onClick={() => removeSilverPayment(idx)}
                         className="text-red-500 hover:text-red-700 ml-2"
                       >
-                        ✕
+                        <X className="w-4 h-4 inline-block" />
                       </button>
                     </div>
                   ))}

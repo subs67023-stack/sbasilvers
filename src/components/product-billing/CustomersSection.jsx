@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import api from '../../utils/api';
 import CustomerLedgerModal from './CustomerLedgerModal';
+import { BookOpen } from 'lucide-react';
 
 export default function ProductCustomersSection() {
     const [customers, setCustomers] = useState([]);
@@ -76,7 +77,7 @@ export default function ProductCustomersSection() {
                                                 }}
                                                 className="px-3 py-1 bg-blue-100 text-blue-800 rounded hover:bg-blue-200 text-sm font-semibold transition"
                                             >
-                                                📖 Details
+                                                <BookOpen className="w-4 h-4 inline-block" /> Details
                                             </button>
                                         </td>
                                     </tr>

@@ -3,6 +3,7 @@ import api from '../../utils/api';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { formatDate } from '../../utils/dateUtils';
+import { FileText, Trash2 } from 'lucide-react';
 
 const SalarySection = () => {
   const [employees, setEmployees] = useState([]);
@@ -472,13 +473,13 @@ const SalarySection = () => {
             onClick={exportToPDF}
             className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 flex items-center gap-2 font-medium shadow-sm transition-colors"
           >
-            📄 Export PDF
+            <FileText className="w-4 h-4 inline-block" /> Export PDF
           </button>
           <button
             onClick={() => setShowForm(!showForm)}
             className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium shadow-sm transition-colors"
           >
-            {showForm ? '✕ Cancel' : '+ New Salary'}
+            {showForm ? 'Cancel' : '+ New Salary'}
           </button>
         </div>
       </div>
@@ -595,7 +596,7 @@ const SalarySection = () => {
                         : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-100'
                     }`}
                   >
-                    {formData.addToBaki ? '✓ Added in Baki (Full Pagar)' : '+ Add in Baki?'}
+                    {formData.addToBaki ? 'Added in Baki (Full Pagar)' : '+ Add in Baki?'}
                   </button>
                 )}
               </div>
@@ -610,7 +611,7 @@ const SalarySection = () => {
               {parseFloat(formData.advance) > 0 && (
                 <p className={`text-xs mt-1 ${formData.addToBaki ? 'text-amber-700 font-semibold' : 'text-gray-500'}`}>
                   {formData.addToBaki
-                    ? '⚠️ Advance will be added to Baki debt. Full pagar will be given!'
+                    ? 'Advance will be added to Baki debt. Full pagar will be given!'
                     : 'Advance will be deducted from this salary.'}
                 </p>
               )}
@@ -744,14 +745,14 @@ const SalarySection = () => {
                         className="px-2.5 py-1 bg-green-600 text-white rounded hover:bg-green-700 text-xs font-semibold transition-colors shadow-sm inline-flex items-center gap-1"
                         title="Download Salary Slip PDF"
                       >
-                        📄 Slip
+                        <FileText className="w-4 h-4 inline-block" /> Slip
                       </button>
                       <button
                         onClick={() => handleDelete(salary.id)}
                         className="px-2.5 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-xs font-medium transition-colors"
                         title="Delete Record"
                       >
-                        🗑️
+                        <Trash2 className="w-4 h-4 inline-block" />
                       </button>
                     </td>
                   </tr>

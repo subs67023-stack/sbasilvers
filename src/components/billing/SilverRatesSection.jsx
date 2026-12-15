@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../utils/api';
 import { formatDate } from '../../utils/dateUtils';
+import { Trash2, Package, Plus, X, Save, FileText } from 'lucide-react';
 
 export default function WholesaleStockManager() {
   const [activeTab, setActiveTab] = useState('list'); // list, add, producer
@@ -52,9 +53,9 @@ export default function WholesaleStockManager() {
                 : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}
           >
-            {tab === 'list' && '📋 Product List'}
-            {tab === 'add' && '➕ Add Product'}
-            {tab === 'producer' && '👥 Product Producer'}
+            {tab === 'list' && 'Product List'}
+            {tab === 'add' && 'Add Product'}
+            {tab === 'producer' && 'Product Producer'}
           </button>
         ))}
       </div>
@@ -148,7 +149,7 @@ function ProductList({ products, loading, refresh }) {
                 <td className="p-3 text-right">{parseFloat(p.touch || 0).toFixed(2)}</td>
                 <td className="p-3 text-right text-blue-600">{pure}</td>
                 <td className="p-3 text-center">
-                  <button onClick={() => handleDelete(p.id)} className="text-red-500 hover:text-red-700 text-xs">🗑️</button>
+                  <button onClick={() => handleDelete(p.id)} className="text-red-500 hover:text-red-700 text-xs"><Trash2 className="w-4 h-4 inline-block" /></button>
                 </td>
               </tr>
             );
@@ -365,7 +366,7 @@ function AddProductForm({ producers, onAdd }) {
         <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
           <div className="px-4 py-3 bg-gray-100 border-b flex justify-between items-center">
             <h3 className="font-bold text-gray-800 text-sm flex items-center gap-2">
-              <span>📦</span>
+              <span><Package className="w-4 h-4 inline-block" /></span>
               <span>Product Items ({items.length})</span>
             </h3>
             <button
@@ -373,7 +374,7 @@ function AddProductForm({ producers, onAdd }) {
               onClick={addItem}
               className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1 transition-all shadow-sm"
             >
-              <span>➕</span>
+              <span><Plus className="w-4 h-4 inline-block" /></span>
               <span>Add Item</span>
             </button>
           </div>
@@ -479,7 +480,7 @@ function AddProductForm({ producers, onAdd }) {
                           className="w-7 h-7 inline-flex items-center justify-center rounded-full text-red-600 hover:bg-red-100 font-bold transition-colors"
                           title="Remove Item"
                         >
-                          ✕
+                          <X className="w-4 h-4 inline-block" />
                         </button>
                       ) : (
                         <span className="text-gray-300">-</span>
@@ -526,7 +527,7 @@ function AddProductForm({ producers, onAdd }) {
             onClick={addItem}
             className="w-full sm:w-auto px-5 py-2.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-xl hover:bg-blue-100 font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm"
           >
-            <span className="text-lg">➕</span>
+            <span className="text-lg"><Plus className="w-4 h-4 inline-block" /></span>
             <span>+ Add Another Item (+ आणखी आयटम जोडा)</span>
           </button>
 
@@ -534,7 +535,7 @@ function AddProductForm({ producers, onAdd }) {
             type="submit"
             className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
           >
-            <span>💾</span>
+            <span><Save className="w-4 h-4 inline-block" /></span>
             <span>Save Stock Entry ({items.length} {items.length > 1 ? 'Items' : 'Item'})</span>
           </button>
         </div>
@@ -596,7 +597,7 @@ function ProductProducerView({ producers, products }) {
             onClick={() => alert('Ledger View requires integration.')}
             className="px-4 py-2 bg-gray-800 text-white rounded shadow text-sm hover:bg-gray-900"
           >
-            📄 View Ledger
+            <FileText className="w-4 h-4 inline-block" /> View Ledger
           </button>
         </div>
       )}

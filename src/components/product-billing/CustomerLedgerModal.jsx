@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../utils/api';
+import { X } from 'lucide-react';
 
 export default function CustomerLedgerModal({ customer, onClose }) {
     const [transactions, setTransactions] = useState([]);
@@ -56,7 +57,7 @@ export default function CustomerLedgerModal({ customer, onClose }) {
                                 onClick={onClose}
                                 className="text-white hover:bg-white/20 rounded-full p-2 transition"
                             >
-                                ✕
+                                <X className="w-4 h-4 inline-block" />
                             </button>
                         </div>
                     </div>

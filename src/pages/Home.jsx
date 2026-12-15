@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import api from '../utils/api';
 import ProductCard from '../components/common/ProductCard';
 import LoadingSkeleton from '../components/common/LoadingSkeleton';
+import { Crown, Star, MessageCircle, Sparkles, Gift } from 'lucide-react';
 
 const Home = () => {
   const [products, setProducts] = useState([]);
@@ -49,7 +50,7 @@ const Home = () => {
 
         <div className="relative z-20 text-center px-4 animate-fadeInUp">
           <div className="inline-block mb-4">
-            <span className="text-6xl animate-bounce-slow filter drop-shadow-glow">👑</span>
+            <span className="text-6xl animate-bounce-slow filter drop-shadow-glow"><Crown className="w-4 h-4 inline-block" /></span>
           </div>
           <h1 className="text-6xl md:text-7xl font-bold mb-6 drop-shadow-lg animate-slideInLeft">
             TIMELESS SILVER JEWELS
@@ -112,7 +113,7 @@ const Home = () => {
         <div className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl p-10">
           <div className="text-center mb-12">
             <span className="inline-block px-4 py-1 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-semibold rounded-full mb-4">
-              ⭐ Featured
+              <Star className="w-4 h-4 inline-block" /> Featured
             </span>
             <h2 className="text-4xl font-bold mb-3">Featured Products</h2>
             <p className="text-gray-600">Handpicked pieces from our latest collection</p>
@@ -150,17 +151,17 @@ const Home = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
             {
-              icon: '💬',
+              icon: <MessageCircle className="w-5 h-5 inline-block" />,
               title: 'WhatsApp Orders',
               description: 'Direct communication for easy purchasing'
             },
             {
-              icon: '✨',
+              icon: <Sparkles className="w-5 h-5 inline-block" />,
               title: 'Premium Quality',
               description: '925 Sterling Silver guaranteed'
             },
             {
-              icon: '🎁',
+              icon: <Gift className="w-5 h-5 inline-block" />,
               title: 'Perfect Gifts',
               description: 'Elegant packaging for special moments'
             }

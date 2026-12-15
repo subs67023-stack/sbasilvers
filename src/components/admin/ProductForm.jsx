@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
+import { useLanguage } from '../../contexts/LanguageContext';
 import api from '../../utils/api';
+import { Lightbulb } from 'lucide-react';
 
 const convertDriveUrl = (url) => {
   if (!url) return '';
@@ -33,6 +35,7 @@ const convertDriveUrl = (url) => {
 };
 
 const ProductForm = ({ initialData, onSubmit, loading }) => {
+  const { t } = useLanguage();
   const [categories, setCategories] = useState([]);
   const [imageUrls, setImageUrls] = useState(['', '', '', '', '']);
   const [formData, setFormData] = useState({
@@ -100,7 +103,7 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
       .map(url => convertDriveUrl(url));
 
     if (validImages.length === 0) {
-      alert('Please add at least one product image');
+      alert(t('addAtLeastOneImage'));
       return;
     }
 
@@ -118,7 +121,7 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
         
         <div className="md:col-span-2">
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Product Name *
+            {t('productNameLabel')}
           </label>
           <input
             type="text"
@@ -127,13 +130,13 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
             onChange={handleChange}
             required
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-            placeholder="Elegant Silver Ring"
+            placeholder={t('productNamePlaceholder')}
           />
         </div>
 
         <div className="md:col-span-2">
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Description
+            {t('descriptionLabel')}
           </label>
           <textarea
             name="description"
@@ -141,13 +144,13 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
             onChange={handleChange}
             rows={3}
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-            placeholder="Elegant silver ring with intricate floral design..."
+            placeholder={t('descriptionPlaceholder')}
           />
         </div>
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Category *
+            {t('categoryLabel')}
           </label>
           <select
             name="categoryId"
@@ -156,7 +159,7 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
             required
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
           >
-            <option value="">Select Category</option>
+            <option value="">{t('selectCategory')}</option>
             {categories.map((cat) => (
               <option key={cat.id} value={cat.id}>
                 {cat.name}
@@ -167,7 +170,7 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Price ($) *
+            {t('priceLabel')}
           </label>
           <input
             type="number"
@@ -184,7 +187,7 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Silver Weight (grams) *
+            {t('silverWeightLabel')}
           </label>
           <input
             type="number"
@@ -201,7 +204,7 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Stock Quantity *
+            {t('stockQuantityLabel')}
           </label>
           <input
             type="number"
@@ -217,7 +220,7 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
 
         <div className="md:col-span-2">
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            SKU (Stock Keeping Unit)
+            {t('skuLabel')}
           </label>
           <input
             type="text"
@@ -231,16 +234,17 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
 
         <div className="md:col-span-2 space-y-3">
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Product Images (4-5 images recommended) *
+            {t('productImagesLabel')}
           </label>
-          <p className="text-xs text-gray-500 mb-3">
-            💡 Google Drive: Share link → Copy → Paste here (auto-converted)
+          <p className="text-xs text-gray-500 mb-3 flex items-center gap-1.5">
+            <Lightbulb className="w-4 h-4 text-amber-500 flex-shrink-0" />
+            <span>{t('googleDriveTip')}</span>
           </p>
           
           {imageUrls.map((url, index) => (
             <div key={index} className="flex items-center space-x-2">
-              <span className="text-sm font-medium text-gray-600 w-20">
-                Image {index + 1}:
+              <span className="text-sm font-medium text-gray-600 w-24">
+                {t('imageLabel')} {index + 1}:
               </span>
               <input
                 type="url"
@@ -248,7 +252,7 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
                 onChange={(e) => handleImageChange(index, e.target.value)}
                 required={index === 0}
                 className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                placeholder={index === 0 ? "Required" : "Optional"}
+                placeholder={index === 0 ? t('requiredPlaceholder') : t('optionalPlaceholder')}
               />
               {url && (
                 <div className="w-12 h-12 border rounded overflow-hidden bg-gray-100 flex items-center justify-center">
@@ -280,7 +284,7 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
               onChange={handleChange}
               className="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
             />
-            <span className="ml-2 text-sm text-gray-700">Featured Product</span>
+            <span className="ml-2 text-sm text-gray-700">{t('featuredProduct')}</span>
           </label>
 
           <label className="flex items-center">
@@ -291,7 +295,7 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
               onChange={handleChange}
               className="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
             />
-            <span className="ml-2 text-sm text-gray-700">Active Product</span>
+            <span className="ml-2 text-sm text-gray-700">{t('activeProduct')}</span>
           </label>
         </div>
 
@@ -303,7 +307,7 @@ const ProductForm = ({ initialData, onSubmit, loading }) => {
           disabled={loading}
           className="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors disabled:opacity-50"
         >
-          {loading ? 'Saving...' : 'Save Product'}
+          {loading ? t('saving') : t('saveProduct')}
         </button>
       </div>
     </form>

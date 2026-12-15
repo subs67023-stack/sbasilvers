@@ -1,3 +1,5 @@
+import { Crown } from 'lucide-react';
+
 const Footer = () => {
   return (
     <footer className="bg-gray-900 text-white py-12 mt-20">
@@ -6,7 +8,7 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <div className="flex items-center space-x-2 mb-4">
-              <div className="text-2xl">👑</div>
+              <Crown className="w-6 h-6 text-amber-400" />
               <span className="text-xl font-bold">ARGENTUM</span>
             </div>
             <p className="text-gray-400 text-sm">

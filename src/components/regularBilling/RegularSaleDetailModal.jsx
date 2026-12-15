@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../utils/api';
 import { generateRegularPDF } from '../../utils/regularPdfGenerator';
+import { X } from 'lucide-react';
 
 export default function RegularSaleDetailModal({ sale, onClose, onUpdate }) {
   const [loading, setLoading] = useState(false);
@@ -164,7 +165,7 @@ export default function RegularSaleDetailModal({ sale, onClose, onUpdate }) {
               <p className="text-gray-400 text-sm">{sale.voucherNumber} | {formatDate(sale.saleDate)}</p>
             </div>
             <button onClick={onClose} className="text-gray-400 hover:text-white px-3 py-1 rounded border border-gray-600 hover:border-white transition-all">
-              ✕ Close
+              <X className="w-4 h-4 inline-block" /> Close
             </button>
           </div>
 

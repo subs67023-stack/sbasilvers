@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { Crown, LogOut, Construction } from 'lucide-react';
 
 const UnderProgress = () => {
   const { user, logout } = useAuth();
@@ -27,7 +28,7 @@ const UnderProgress = () => {
       <header className="w-full border-b border-white/10 bg-black/40 backdrop-blur-md px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <span className="text-3xl">👑</span>
+            <Crown className="w-7 h-7 text-amber-400" />
             <div>
               <span className="text-xl font-bold tracking-wider text-white">ARGENTUM</span>
               <span className="block text-xs text-gray-400">Silver Grace Jewelry</span>
@@ -47,7 +48,7 @@ const UnderProgress = () => {
               onClick={handleLogout}
               className="px-4 py-2 text-sm bg-red-600/90 hover:bg-red-700 text-white font-medium rounded-lg transition-all shadow-md flex items-center gap-2"
             >
-              <span>🚪</span>
+              <LogOut className="w-4 h-4" />
               <span>Logout</span>
             </button>
           </div>
@@ -58,8 +59,8 @@ const UnderProgress = () => {
       <main className="flex-1 flex items-center justify-center p-4 sm:p-8">
         <div className="max-w-xl w-full bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 sm:p-10 shadow-2xl text-center relative">
           {/* Decorative Badge */}
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-300 text-4xl shadow-lg mb-6 ring-4 ring-amber-500/20 animate-pulse">
-            🚧
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-900 shadow-lg mb-6 ring-4 ring-amber-500/20 animate-pulse">
+            <Construction className="w-10 h-10" />
           </div>
 
           <div className="inline-block px-3 py-1 bg-amber-500/20 border border-amber-400/40 rounded-full text-amber-300 text-xs font-semibold uppercase tracking-wider mb-4">
@@ -112,7 +113,7 @@ const UnderProgress = () => {
               onClick={handleLogout}
               className="w-full sm:w-auto px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl shadow-lg transition-all duration-200 flex items-center justify-center gap-2"
             >
-              <span>🚪</span>
+              <LogOut className="w-4 h-4" />
               <span>Logout Account</span>
             </button>
             {user?.role === 'admin' && (

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import { generateCustomerLedgerPDF, generateKharediPDF, generateVeekhariPDF } from '../../utils/pitalKaamPdfGenerator';
 import { formatDate } from '../../utils/dateUtils';
+import { X, FileText } from 'lucide-react';
 
 export default function PitalCustomerLedgerModal({ customerName, customerType = 'kharedi', onClose }) {
   const [loading, setLoading] = useState(true);
@@ -44,7 +45,7 @@ export default function PitalCustomerLedgerModal({ customerName, customerType = 
         }`}>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-2xl">{isKharedi ? '🛒' : '💰'}</span>
+              <span className="text-2xl">{isKharedi ? '' : ''}</span>
               <h2 className="text-xl font-bold">
                 {isKharedi ? 'Kharedi Party Statement:' : 'Veekhari Customer Statement:'} {customerName}
               </h2>
@@ -62,7 +63,7 @@ export default function PitalCustomerLedgerModal({ customerName, customerType = 
             onClick={onClose}
             className="text-white hover:text-gray-200 text-2xl font-bold p-1 rounded-lg hover:bg-white/10 transition"
           >
-            ✕
+            <X className="w-4 h-4 inline-block" />
           </button>
         </div>
 
@@ -145,7 +146,7 @@ export default function PitalCustomerLedgerModal({ customerName, customerType = 
                           className="p-1 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded transition"
                           title="Download PDF Receipt"
                         >
-                          📄
+                          <FileText className="w-4 h-4 inline-block" />
                         </button>
                       </td>
                     </tr>
@@ -175,7 +176,7 @@ export default function PitalCustomerLedgerModal({ customerName, customerType = 
                 isKharedi ? 'bg-amber-600 hover:bg-amber-700' : 'bg-emerald-600 hover:bg-emerald-700'
               }`}
             >
-              <span>📄</span> Download Statement PDF
+              <span><FileText className="w-4 h-4 inline-block" /></span> Download Statement PDF
             </button>
             <button
               onClick={onClose}

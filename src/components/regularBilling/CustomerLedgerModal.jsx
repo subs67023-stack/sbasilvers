@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../utils/api';
 import { generateLedgerPDF } from '../../utils/regularPdfGenerator';
+import { FileText, X } from 'lucide-react';
 
 export default function CustomerLedgerModal({ customer, onClose }) {
     const [loading, setLoading] = useState(true);
@@ -60,10 +61,10 @@ export default function CustomerLedgerModal({ customer, onClose }) {
                                 onClick={() => generateLedgerPDF(data, customer)}
                                 className="bg-white text-blue-700 px-3 py-1 rounded shadow hover:bg-gray-100 transition-all font-bold text-sm flex items-center gap-1"
                             >
-                                <span>📄</span> Download PDF
+                                <span><FileText className="w-4 h-4 inline-block" /></span> Download PDF
                             </button>
                             <button onClick={onClose} className="text-blue-200 hover:text-white px-3 py-1 rounded border border-blue-500 hover:border-white transition-all">
-                                ✕ Close
+                                <X className="w-4 h-4 inline-block" /> Close
                             </button>
                         </div>
                     </div>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FilePlus2, ClipboardList, Users } from 'lucide-react';
 import WholesaleDashboard from './WholesaleDashboard';
 import CreateBill from '../../components/wholesale/gst/CreateBill';
 import SaleList from '../../components/wholesale/gst/SaleList';
@@ -20,9 +21,9 @@ const GSTBilling = () => {
 
 
     const tabs = [
-        { id: 'create', label: 'Create Bill', icon: '📝' },
-        { id: 'list', label: 'Sale List', icon: '📋' },
-        { id: 'customers', label: 'Customer Details', icon: '👥' }
+        { id: 'create', label: 'Create Bill', icon: FilePlus2 },
+        { id: 'list', label: 'Sale List', icon: ClipboardList },
+        { id: 'customers', label: 'Customer Details', icon: Users }
     ];
 
     return (
@@ -30,7 +31,9 @@ const GSTBilling = () => {
             <div className="bg-white rounded-lg shadow-lg min-h-[calc(100vh-6rem)]">
                 {/* Tab Header */}
                 <div className="flex border-b">
-                    {tabs.map((tab) => (
+                    {tabs.map((tab) => {
+                        const IconComponent = tab.icon;
+                        return (
                         <button
                             key={tab.id}
                             onClick={() => setActiveTab(tab.id)}
@@ -40,10 +43,11 @@ const GSTBilling = () => {
                                     : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
                                 }`}
                         >
-                            <span className="text-xl">{tab.icon}</span>
-                            {tab.label}
+                            <IconComponent className="w-4 h-4" />
+                            <span>{tab.label}</span>
                         </button>
-                    ))}
+                        );
+                    })}
                 </div>
 
                 {/* Tab Content */}

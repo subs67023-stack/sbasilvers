@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import api from '../utils/api';
 import LoadingSkeleton from '../components/common/LoadingSkeleton';
 import ProductCard from '../components/common/ProductCard';
+import { Frown, Scale, Check, X, MessageCircle, Lightbulb, Sparkles, Package } from 'lucide-react';
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -60,7 +61,7 @@ const ProductDetail = () => {
     return (
       <div className="min-h-screen page-with-pattern flex items-center justify-center">
         <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl p-12 text-center max-w-md animate-scale-in">
-          <div className="text-6xl mb-4">😔</div>
+          <div className="text-6xl mb-4"><Frown className="w-4 h-4 inline-block" /></div>
           <h2 className="text-2xl font-bold text-secondary-dark mb-4">Product Not Found</h2>
           <p className="text-secondary-gray mb-6">The product you're looking for doesn't exist.</p>
           <Link 
@@ -181,7 +182,7 @@ const ProductDetail = () => {
                   ${parseFloat(product.price).toFixed(2)}
                 </span>
                 <span className="text-secondary-gray">
-                  ⚖️ {parseFloat(product.silverWeight).toFixed(2)}g
+                  <Scale className="w-4 h-4 inline-block" /> {parseFloat(product.silverWeight).toFixed(2)}g
                 </span>
               </div>
 
@@ -196,7 +197,7 @@ const ProductDetail = () => {
               <div className="mb-6 p-4 rounded-lg border-2 transition-all duration-300 animate-slide-up" style={{ animationDelay: '0.2s' }}>
                 {product.stock > 0 ? (
                   <div className="flex items-center text-accent-green border-accent-green bg-green-50">
-                    <span className="text-2xl mr-3">✓</span>
+                    <span className="text-2xl mr-3"><Check className="w-4 h-4 inline-block" /></span>
                     <div>
                       <div className="font-bold">In Stock</div>
                       <div className="text-sm">{product.stock} units available</div>
@@ -204,7 +205,7 @@ const ProductDetail = () => {
                   </div>
                 ) : (
                   <div className="flex items-center text-accent-red border-accent-red bg-red-50">
-                    <span className="text-2xl mr-3">✕</span>
+                    <span className="text-2xl mr-3"><X className="w-4 h-4 inline-block" /></span>
                     <div>
                       <div className="font-bold">Out of Stock</div>
                       <div className="text-sm">Contact us for availability</div>
@@ -250,12 +251,12 @@ const ProductDetail = () => {
                 className="w-full bg-gradient-to-r from-accent-green to-green-600 text-white py-5 rounded-xl font-bold text-lg hover:from-green-600 hover:to-accent-green transition-all duration-300 transform hover:scale-105 disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed shadow-xl hover:shadow-2xl mb-4 flex items-center justify-center space-x-3 animate-slide-up"
                 style={{ animationDelay: '0.4s' }}
               >
-                <span className="text-3xl">💬</span>
+                <span className="text-3xl"><MessageCircle className="w-4 h-4 inline-block" /></span>
                 <span>{product.stock > 0 ? 'BUY NOW ON WHATSAPP' : 'CONTACT US'}</span>
               </button>
 
               <p className="text-sm text-secondary-gray text-center mb-8">
-                💡 Click to chat with us on WhatsApp and complete your purchase
+                <Lightbulb className="w-4 h-4 inline-block" /> Click to chat with us on WhatsApp and complete your purchase
               </p>
 
               {/* Product Details Accordion - 60% dominant */}
@@ -263,32 +264,32 @@ const ProductDetail = () => {
                 <details className="group animate-slide-up" style={{ animationDelay: '0.5s' }}>
                   <summary className="flex items-center justify-between cursor-pointer p-4 bg-dominant-light rounded-xl hover:bg-accent-blue/10 transition-all duration-300 border border-secondary-light">
                     <div className="flex items-center space-x-3">
-                      <span className="text-2xl">✨</span>
+                      <span className="text-2xl"><Sparkles className="w-4 h-4 inline-block" /></span>
                       <span className="font-bold text-secondary-dark">MATERIAL & CARE</span>
                     </div>
                     <span className="group-open:rotate-180 transition-transform duration-300 text-accent-blue text-xl">▼</span>
                   </summary>
                   <div className="p-5 text-secondary-gray space-y-2 bg-white rounded-b-xl border-x border-b border-secondary-light">
-                    <p>✓ Pure 925 Sterling Silver</p>
-                    <p>✓ Care Instructions: Clean with soft cloth, avoid chemicals</p>
-                    <p>✓ Store in a cool, dry place</p>
-                    <p>✓ Remove before swimming or bathing</p>
+                    <p><Check className="w-4 h-4 inline-block" /> Pure 925 Sterling Silver</p>
+                    <p><Check className="w-4 h-4 inline-block" /> Care Instructions: Clean with soft cloth, avoid chemicals</p>
+                    <p><Check className="w-4 h-4 inline-block" /> Store in a cool, dry place</p>
+                    <p><Check className="w-4 h-4 inline-block" /> Remove before swimming or bathing</p>
                   </div>
                 </details>
 
                 <details className="group animate-slide-up" style={{ animationDelay: '0.6s' }}>
                   <summary className="flex items-center justify-between cursor-pointer p-4 bg-dominant-light rounded-xl hover:bg-accent-blue/10 transition-all duration-300 border border-secondary-light">
                     <div className="flex items-center space-x-3">
-                      <span className="text-2xl">📦</span>
+                      <span className="text-2xl"><Package className="w-4 h-4 inline-block" /></span>
                       <span className="font-bold text-secondary-dark">SHIPPING & RETURNS</span>
                     </div>
                     <span className="group-open:rotate-180 transition-transform duration-300 text-accent-blue text-xl">▼</span>
                   </summary>
                   <div className="p-5 text-secondary-gray space-y-2 bg-white rounded-b-xl border-x border-b border-secondary-light">
-                    <p>✓ Fast delivery via WhatsApp coordination</p>
-                    <p>✓ 7-day return policy</p>
-                    <p>✓ Secure packaging with bubble wrap</p>
-                    <p>✓ Includes authenticity certificate</p>
+                    <p><Check className="w-4 h-4 inline-block" /> Fast delivery via WhatsApp coordination</p>
+                    <p><Check className="w-4 h-4 inline-block" /> 7-day return policy</p>
+                    <p><Check className="w-4 h-4 inline-block" /> Secure packaging with bubble wrap</p>
+                    <p><Check className="w-4 h-4 inline-block" /> Includes authenticity certificate</p>
                   </div>
                 </details>
               </div>

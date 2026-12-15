@@ -4,6 +4,7 @@ import api from '../../utils/api';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { formatDate } from '../../utils/dateUtils';
+import { FileText, ClipboardList, Trash2 } from 'lucide-react';
 
 const EmployeeList = () => {
   const navigate = useNavigate();
@@ -171,13 +172,13 @@ const EmployeeList = () => {
             onClick={exportToPDF}
             className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2 font-semibold shadow-sm transition-all"
           >
-            📄 Export PDF
+            <FileText className="w-4 h-4 inline-block" /> Export PDF
           </button>
           <button
             onClick={() => setShowForm(!showForm)}
             className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
           >
-            {showForm ? '✕ Cancel' : '+ New Employee'}
+            {showForm ? 'Cancel' : '+ New Employee'}
           </button>
         </div>
       </div>
@@ -316,13 +317,13 @@ const EmployeeList = () => {
                           onClick={() => navigate(`/regular/employee-ledger/${employee.id}`)}
                           className="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm"
                         >
-                          📋 Details
+                          <ClipboardList className="w-4 h-4 inline-block" /> Details
                         </button>
                         <button
                           onClick={() => handleDelete(employee.id)}
                           className="px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-sm"
                         >
-                          🗑️
+                          <Trash2 className="w-4 h-4 inline-block" />
                         </button>
                       </div>
                     </td>

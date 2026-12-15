@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import api from '../../utils/api';
+import { Gem, ScrollText } from 'lucide-react';
 
 export default function SilverTaken({ onSilverTaken }) {
   const [loading, setLoading] = useState(false);
@@ -124,7 +125,7 @@ export default function SilverTaken({ onSilverTaken }) {
         animate={{ opacity: 1, y: 0 }}
         className="bg-white rounded-lg shadow-lg p-6"
       >
-        <h2 className="text-2xl font-bold text-gray-800 mb-6">💎 Record Silver Taken</h2>
+        <h2 className="text-2xl font-bold text-gray-800 mb-6"><Gem className="w-4 h-4 inline-block" /> Record Silver Taken</h2>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Customer Selection */}
@@ -264,7 +265,7 @@ export default function SilverTaken({ onSilverTaken }) {
             disabled={loading}
             className="w-full px-6 py-3 bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-lg font-semibold hover:from-orange-700 hover:to-red-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
           >
-            {loading ? '⏳ Processing...' : '✅ Record Silver Taken'}
+            {loading ? 'Processing...' : 'Record Silver Taken'}
           </motion.button>
         </form>
       </motion.div>
@@ -276,7 +277,7 @@ export default function SilverTaken({ onSilverTaken }) {
         transition={{ delay: 0.2 }}
         className="bg-white rounded-lg shadow-lg p-6"
       >
-        <h3 className="text-xl font-bold text-gray-800 mb-4">📜 Silver Taken History</h3>
+        <h3 className="text-xl font-bold text-gray-800 mb-4"><ScrollText className="w-4 h-4 inline-block" /> Silver Taken History</h3>
 
         {history.length === 0 ? (
           <p className="text-center text-gray-500 py-8">No records yet</p>

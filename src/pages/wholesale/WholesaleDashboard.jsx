@@ -1,5 +1,18 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import {
+  BarChart3,
+  CircleDollarSign,
+  Receipt,
+  ShoppingBag,
+  Gem,
+  Banknote,
+  Calculator,
+  Home,
+  LogOut,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 
 const WholesaleDashboard = ({ children }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -10,38 +23,37 @@ const WholesaleDashboard = ({ children }) => {
     {
       name: 'Dashboard',
       path: '/wholesale',
-      icon: '📊'
+      icon: BarChart3
     },
     {
       name: 'Billing',
       path: '/wholesale/billing',
-      icon: '💰'
+      icon: CircleDollarSign
     },
     {
       name: 'GST Billing',
       path: '/wholesale/gst-billing',
-      icon: '🧾'
+      icon: Receipt
     },
     {
       name: 'Product Billing',
       path: '/wholesale/product-billing',
-      icon: '🛍️'
+      icon: ShoppingBag
     },
     {
-
       name: 'Jama/Kharch (Silver)',
       path: '/wholesale/jama-kharch-silver',
-      icon: '💎'
+      icon: Gem
     },
     {
       name: 'Jama/Kharch (Amount)',
       path: '/wholesale/jama-kharch-cash',
-      icon: '💵'
+      icon: Banknote
     },
     {
       name: 'Bullen',
       path: '/wholesale/bullen',
-      icon: '🧮'
+      icon: Calculator
     }
   ];
 
@@ -66,12 +78,14 @@ const WholesaleDashboard = ({ children }) => {
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
               className="p-2 hover:bg-blue-700 rounded-lg transition-colors"
             >
-              {isSidebarOpen ? '◀' : '▶'}
+              {isSidebarOpen ? <ChevronLeft className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
             </button>
           </div>
 
           <nav className="space-y-2">
-            {menuItems.map((item) => (
+            {menuItems.map((item) => {
+              const IconComponent = item.icon;
+              return (
               <Link
                 key={item.path}
                 to={item.path}
@@ -80,10 +94,11 @@ const WholesaleDashboard = ({ children }) => {
                   : 'hover:bg-blue-700/50'
                   }`}
               >
-                <span className="text-2xl">{item.icon}</span>
+                <IconComponent className="w-5 h-5 flex-shrink-0" />
                 {isSidebarOpen && <span className="font-medium">{item.name}</span>}
               </Link>
-            ))}
+              );
+            })}
           </nav>
         </div>
 
@@ -93,7 +108,7 @@ const WholesaleDashboard = ({ children }) => {
             to="/admin"
             className="flex items-center gap-3 p-3 hover:bg-blue-700/50 rounded-lg transition-colors mb-2"
           >
-            <span className="text-2xl">🏠</span>
+            <Home className="w-5 h-5 flex-shrink-0" />
             {isSidebarOpen && <span>Back to Admin</span>}
           </Link>
 
@@ -101,7 +116,7 @@ const WholesaleDashboard = ({ children }) => {
             onClick={handleLogout}
             className="w-full flex items-center gap-3 p-3 hover:bg-red-600 rounded-lg transition-colors"
           >
-            <span className="text-2xl">🚪</span>
+            <LogOut className="w-5 h-5 flex-shrink-0" />
             {isSidebarOpen && <span>Logout</span>}
           </button>
         </div>

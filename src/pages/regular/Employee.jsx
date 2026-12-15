@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Users, CircleDollarSign, CreditCard } from 'lucide-react';
 import RegularDashboard from './RegularDashboard';
 import EmployeeList from './EmployeeList';
 import SalarySection from './SalarySection';
@@ -16,33 +17,36 @@ const Employee = () => {
         <div className="flex gap-4 mb-6 border-b">
           <button
             onClick={() => setActiveTab('employees')}
-            className={`px-6 py-3 font-medium transition-colors ${
+            className={`px-6 py-3 font-medium transition-colors inline-flex items-center gap-2 ${
               activeTab === 'employees'
                 ? 'text-blue-600 border-b-2 border-blue-600'
                 : 'text-gray-600 hover:text-blue-600'
             }`}
           >
-            👥 Employees
+            <Users className="w-4 h-4" />
+            <span>Employees</span>
           </button>
           <button
             onClick={() => setActiveTab('salary')}
-            className={`px-6 py-3 font-medium transition-colors ${
+            className={`px-6 py-3 font-medium transition-colors inline-flex items-center gap-2 ${
               activeTab === 'salary'
                 ? 'text-green-600 border-b-2 border-green-600'
                 : 'text-gray-600 hover:text-green-600'
             }`}
           >
-            💰 Salary
+            <CircleDollarSign className="w-4 h-4" />
+            <span>Salary</span>
           </button>
-          <button                                              
-            onClick={() => setActiveTab('baki')}               
-            className={`px-6 py-3 font-medium transition-colors $
-              activeTab === 'baki'                             
-                ? 'text-purple-600 border-b-2 border-purple-600' /* ← ADD THIS */
-                : 'text-gray-600 hover:text-purple-600'        {/* ← ADD THIS */
-            }`}                                                
-          >                                                    
-            💳 Baki Transactions                               
+          <button
+            onClick={() => setActiveTab('baki')}
+            className={`px-6 py-3 font-medium transition-colors inline-flex items-center gap-2 ${
+              activeTab === 'baki'
+                ? 'text-purple-600 border-b-2 border-purple-600'
+                : 'text-gray-600 hover:text-purple-600'
+            }`}
+          >
+            <CreditCard className="w-4 h-4" />
+            <span>Baki Transactions</span>
           </button>                                            
         </div>
 

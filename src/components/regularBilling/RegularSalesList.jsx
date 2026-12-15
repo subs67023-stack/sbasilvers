@@ -4,6 +4,7 @@ import api from '../../utils/api';
 import CreateRegularSale from './CreateRegularSale';
 import PaymentModal from './PaymentModal';
 import { generateRegularPDF } from '../../utils/regularPdfGenerator';
+import { BarChart3 } from 'lucide-react';
 
 export default function RegularSalesList() {
   const [sales, setSales] = useState([]);
@@ -191,7 +192,7 @@ export default function RegularSalesList() {
               onClick={handleExportSales}
               className="px-3 py-1 bg-green-600 text-white rounded text-sm hover:bg-green-700"
             >
-              📊 Export Excel
+              <BarChart3 className="w-4 h-4 inline-block" /> Export Excel
             </button>
           </div>
           {showFilters && (

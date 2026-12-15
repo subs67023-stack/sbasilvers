@@ -3,6 +3,7 @@ import RegularDashboard from './RegularDashboard';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import autoTable from 'jspdf-autotable';
+import { BarChart3, CircleDot, Check, FileText, Plus, X } from 'lucide-react';
 
 
 const MetalCalculator = () => {
@@ -354,7 +355,7 @@ const MetalCalculator = () => {
 
     if (r.needCopper) {
       resultRows.push(
-        ['✅ Copper to Add', `${r.copperToAdd} g`],
+        ['Copper to Add', `${r.copperToAdd} g`],
         ['', ''],
         ['Final Total Pure Silver', `${r.finalTotalPure} g`],
         ['Final Total Weight', `${r.finalTotalWeight} g`],
@@ -362,7 +363,7 @@ const MetalCalculator = () => {
       );
     } else {
       resultRows.push(
-        ['✅ Pure Silver to Add', `${r.pureSilverToAdd} g`],
+        ['Pure Silver to Add', `${r.pureSilverToAdd} g`],
         ['', ''],
         ['Final Total Pure', `${r.finalTotalPure} g`],
         ['Final Total Weight', `${r.finalTotalWeight} g`],
@@ -835,7 +836,7 @@ const MetalCalculator = () => {
 
               {type1Result && (
                 <div className="mt-6 p-6 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-lg border-2 border-indigo-200">
-                  <h4 className="font-bold text-lg mb-4 text-indigo-800">📊 Results:</h4>
+                  <h4 className="font-bold text-lg mb-4 text-indigo-800"><BarChart3 className="w-4 h-4 inline-block" /> Results:</h4>
 
                   <div className="bg-white p-4 rounded-lg mb-4 border-l-4 border-orange-500">
                     <h5 className="font-semibold text-sm mb-2 text-gray-700">Current Status:</h5>
@@ -849,7 +850,7 @@ const MetalCalculator = () => {
                   {type1Result.needCopper ? (
                     // Show Copper Addition (Type 1 Logic)
                     <div className="bg-gradient-to-r from-yellow-100 to-orange-100 p-6 rounded-lg border-2 border-orange-500">
-                      <h5 className="font-bold text-lg mb-2 text-orange-800">🟠 Required Addition:</h5>
+                      <h5 className="font-bold text-lg mb-2 text-orange-800"><CircleDot className="w-4 h-4 inline-block" /> Required Addition:</h5>
                       <p className="text-2xl font-bold text-orange-700 mb-2">
                         Add {type1Result.copperToAdd} g of Copper
                       </p>
@@ -860,13 +861,13 @@ const MetalCalculator = () => {
                         </p>
                         <p>Final Total Pure Silver: <strong>{type1Result.finalTotalPure} g</strong></p>
                         <p>Final Total Weight: <strong>{type1Result.finalTotalWeight} g</strong></p>
-                        <p>Final Purity: <strong className="text-orange-600">{type1Result.finalPurity}%</strong> ✓</p>
+                        <p>Final Purity: <strong className="text-orange-600">{type1Result.finalPurity}%</strong> <Check className="w-4 h-4 inline-block" /></p>
                       </div>
                     </div>
                   ) : (
                     // Show Pure Silver Addition (Original Type 4 Logic)
                     <div className="bg-gradient-to-r from-green-100 to-emerald-100 p-6 rounded-lg border-2 border-green-500">
-                      <h5 className="font-bold text-lg mb-2 text-green-800">✅ Required Addition:</h5>
+                      <h5 className="font-bold text-lg mb-2 text-green-800"><Check className="w-4 h-4 inline-block" /> Required Addition:</h5>
                       <p className="text-2xl font-bold text-green-700 mb-2">
                         Add {type1Result.pureSilverToAdd} g of Pure Silver (100%)
                       </p>
@@ -874,7 +875,7 @@ const MetalCalculator = () => {
                         <p>Target Purity: <strong>{type1Result.targetPurity}%</strong></p>
                         <p>Final Total Pure: <strong>{type1Result.finalTotalPure} g</strong></p>
                         <p>Final Total Weight: <strong>{type1Result.finalTotalWeight} g</strong></p>
-                        <p>Final Purity: <strong className="text-green-600">{type1Result.finalPurity}%</strong> ✓</p>
+                        <p>Final Purity: <strong className="text-green-600">{type1Result.finalPurity}%</strong> <Check className="w-4 h-4 inline-block" /></p>
                       </div>
                     </div>
                   )}
@@ -883,7 +884,7 @@ const MetalCalculator = () => {
                     onClick={downloadPDFType1}
                     className="mt-4 w-full px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
                   >
-                    📄 Download PDF
+                    <FileText className="w-4 h-4 inline-block" /> Download PDF
                   </button>
                 </div>
               )}
@@ -974,7 +975,7 @@ const MetalCalculator = () => {
                 <div className="col-span-2 flex flex-col items-center justify-center my-4">
                   <div className="w-full p-6 bg-yellow-300 border-2 border-yellow-600 rounded-xl shadow-lg flex flex-col items-center">
                     <span className="text-lg font-semibold text-yellow-900 mb-2">
-                      🟠 Required Copper/Filler to Add
+                      <CircleDot className="w-4 h-4 inline-block" /> Required Copper/Filler to Add
                     </span>
                     <span className="text-3xl font-extrabold text-yellow-800 tracking-wide">
                       {type2Result.copperToAdd} g
@@ -1048,7 +1049,7 @@ const MetalCalculator = () => {
               <div className="flex justify-between items-center mb-3">
                 <div>
                   <h5 className="font-bold text-base text-purple-900 flex items-center gap-2">
-                    <span>➕</span> Add Existing Silver ({type3Data.targetPurity || '62.5'}% Purity)
+                    <span><Plus className="w-4 h-4 inline-block" /></span> Add Existing Silver ({type3Data.targetPurity || '62.5'}% Purity)
                   </h5>
                   <p className="text-xs text-gray-600">
                     If you already have silver of this same {type3Data.targetPurity || '62.5'}% purity, add it here to combine with calculated batch.
@@ -1096,7 +1097,7 @@ const MetalCalculator = () => {
                         className="text-red-500 hover:text-red-700 text-sm font-bold px-2"
                         title="Remove item"
                       >
-                        ✕
+                        <X className="w-4 h-4 inline-block" />
                       </button>
                     )}
                   </div>
@@ -1153,7 +1154,7 @@ const MetalCalculator = () => {
                 {/* Combined Total Summary Card */}
                 <div className="mt-6 bg-white p-4 rounded-xl border-2 border-purple-500 shadow-md">
                   <h6 className="font-bold text-sm text-purple-950 mb-3 border-b pb-1 flex justify-between items-center">
-                    <span>📊 Final Total Silver (+ of Both)</span>
+                    <span><BarChart3 className="w-4 h-4 inline-block" /> Final Total Silver (+ of Both)</span>
                     <span className="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-bold">
                       Tounch: {type3Result.targetPurity}%
                     </span>
@@ -1180,7 +1181,7 @@ const MetalCalculator = () => {
                 <button
                   onClick={downloadPDFType3}
                   className="w-full px-6 py-3 mt-4 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition-colors shadow">
-                  📄 Download PDF (With All Details & Total Silver)
+                  <FileText className="w-4 h-4 inline-block" /> Download PDF (With All Details & Total Silver)
                 </button>
               </div>
             )}
@@ -1251,7 +1252,7 @@ const MetalCalculator = () => {
                 <div className="flex justify-between items-center mb-3">
                   <div>
                     <h5 className="font-bold text-base text-pink-900 flex items-center gap-2">
-                      <span>➕</span> Add Existing Silver (37% Purity)
+                      <span><Plus className="w-4 h-4 inline-block" /></span> Add Existing Silver (37% Purity)
                     </h5>
                     <p className="text-xs text-gray-600">
                       If you already have silver of this same 37% purity, add it here to combine with calculated batch.
@@ -1299,7 +1300,7 @@ const MetalCalculator = () => {
                           className="text-red-500 hover:text-red-700 text-sm font-bold px-2"
                           title="Remove item"
                         >
-                          ✕
+                          <X className="w-4 h-4 inline-block" />
                         </button>
                       )}
                     </div>
@@ -1322,7 +1323,7 @@ const MetalCalculator = () => {
 
               {type4Result && (
                 <div className="mt-6 p-6 bg-gradient-to-br from-pink-50 to-purple-50 rounded-lg border-2 border-pink-200">
-                  <h4 className="font-bold text-lg mb-4 text-pink-800">📊 Results:</h4>
+                  <h4 className="font-bold text-lg mb-4 text-pink-800"><BarChart3 className="w-4 h-4 inline-block" /> Results:</h4>
 
                   {/* Step 1: Adjust to 52% */}
                   <div className="bg-white p-4 rounded-lg mb-4 border-l-4 border-blue-500">
@@ -1365,14 +1366,14 @@ const MetalCalculator = () => {
                     <h5 className="font-semibold text-sm mb-2 text-green-800">Calculated Batch Status:</h5>
                     <div className="space-y-1 text-sm">
                       <p>Calculated Batch Weight: <strong className="text-green-700">{type4Result.finalWeight} g</strong></p>
-                      <p>Calculated Batch Purity: <strong className="text-green-700">{type4Result.finalPurity}%</strong> ✓</p>
+                      <p>Calculated Batch Purity: <strong className="text-green-700">{type4Result.finalPurity}%</strong> <Check className="w-4 h-4 inline-block" /></p>
                     </div>
                   </div>
 
                   {/* Combined Total Summary Card */}
                   <div className="mt-4 bg-white p-4 rounded-xl border-2 border-pink-500 shadow-md">
                     <h6 className="font-bold text-sm text-pink-950 mb-3 border-b pb-1 flex justify-between items-center">
-                      <span>📊 Final Total Silver (+ of Both)</span>
+                      <span><BarChart3 className="w-4 h-4 inline-block" /> Final Total Silver (+ of Both)</span>
                       <span className="text-xs bg-pink-100 text-pink-800 px-2 py-0.5 rounded font-bold">
                         Tounch: 37.00%
                       </span>
@@ -1400,7 +1401,7 @@ const MetalCalculator = () => {
                     onClick={downloadPDFType4}
                     className="mt-4 w-full px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition-colors shadow"
                   >
-                    📄 Download PDF (With All Details & Total Silver)
+                    <FileText className="w-4 h-4 inline-block" /> Download PDF (With All Details & Total Silver)
                   </button>
                 </div>
               )}

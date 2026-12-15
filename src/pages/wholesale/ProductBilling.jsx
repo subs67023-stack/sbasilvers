@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { FileText, PlusCircle, Users } from 'lucide-react';
 import WholesaleDashboard from './WholesaleDashboard';
 import ProductSalesListSection from '../../components/product-billing/ProductSalesListSection';
 import CreateSaleSection from '../../components/product-billing/CreateSaleSection';
@@ -9,9 +10,9 @@ const ProductBillingDashboard = () => {
     const [activeTab, setActiveTab] = useState('sales');
 
     const tabs = [
-        { id: 'sales', label: '🧾 Sales List', icon: '📄' },
-        { id: 'create', label: '➕ Create Product Bill', icon: '📝' },
-        { id: 'customers', label: '👥 Product Customers', icon: '👤' }
+        { id: 'sales', label: 'Sales List', icon: FileText },
+        { id: 'create', label: 'Create Product Bill', icon: PlusCircle },
+        { id: 'customers', label: 'Product Customers', icon: Users }
     ];
 
     return (
@@ -30,17 +31,19 @@ const ProductBillingDashboard = () => {
             {/* Tabs Navigation */}
             <div className="bg-white rounded-xl shadow-lg overflow-hidden">
                 <div className="flex border-b overflow-x-auto">
-                    {tabs.map((tab) => (
+                    {tabs.map((tab) => {
+                        const IconComponent = tab.icon;
+                        return (
                         <button
                             key={tab.id}
                             onClick={() => setActiveTab(tab.id)}
-                            className={`flex-1 px-6 py-4 font-semibold transition-all duration-300 relative whitespace-nowrap ${activeTab === tab.id
+                            className={`flex-1 px-6 py-4 font-semibold transition-all duration-300 relative whitespace-nowrap inline-flex items-center justify-center gap-2 ${activeTab === tab.id
                                 ? 'text-indigo-600 bg-indigo-50'
                                 : 'text-gray-600 hover:text-indigo-500 hover:bg-gray-50'
                                 }`}
                         >
-                            <span className="text-2xl mr-2">{tab.icon}</span>
-                            {tab.label}
+                            <IconComponent className="w-5 h-5" />
+                            <span>{tab.label}</span>
                             {activeTab === tab.id && (
                                 <motion.div
                                     layoutId="activeTab"
@@ -49,7 +52,8 @@ const ProductBillingDashboard = () => {
                                 />
                             )}
                         </button>
-                    ))}
+                        );
+                    })}
                 </div>
 
                 {/* Tab Content */}

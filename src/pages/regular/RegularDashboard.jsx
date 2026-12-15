@@ -1,5 +1,19 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import {
+  BarChart3,
+  Coins,
+  Gem,
+  Banknote,
+  Scale,
+  Calculator,
+  Users,
+  Home,
+  LogOut,
+  ChevronLeft,
+  ChevronRight,
+  CircleDollarSign,
+} from 'lucide-react';
 
 const RegularDashboard = ({ children }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -10,42 +24,42 @@ const RegularDashboard = ({ children }) => {
     {
       name: 'Dashboard',
       path: '/regular',
-      icon: '📊'
+      icon: BarChart3
     },
     {
       name: 'Billing',
       path: '/regular/billing',
-      icon: '💰'
+      icon: CircleDollarSign
     },
     {
       name: 'Pital Kaam',
       path: '/regular/pital-kaam',
-      icon: '🪙'
+      icon: Coins
     },
     {
       name: 'Jama/Kharch (Silver)',
       path: '/regular/jama-kharch-silver',
-      icon: '💎'
+      icon: Gem
     },
     {
       name: 'Jama/Kharch (Amount)',
       path: '/regular/jama-kharch-cash',
-      icon: '💵'
+      icon: Banknote
     },
     {
       name: 'Mel Calculator',
       path: '/regular/metal-calculator',
-      icon: '⚖️'
+      icon: Scale
     },
     {
       name: 'Bullen',
       path: '/regular/bullen',
-      icon: '🧮'
+      icon: Calculator
     },
-    {                                    // ← ADD THIS
-      name: 'Employee',                  // ← ADD THIS
-      path: '/regular/employee',         // ← ADD THIS
-      icon: '👥'                         // ← ADD THIS
+    {
+      name: 'Employee',
+      path: '/regular/employee',
+      icon: Users
     }
   ];
 
@@ -57,7 +71,7 @@ const RegularDashboard = ({ children }) => {
   return (
     <div className="flex h-screen bg-gray-100">
       {/* Sidebar */}
-      <aside 
+      <aside
         className={`bg-gradient-to-b from-purple-900 to-purple-800 text-white transition-all duration-300 ${
           isSidebarOpen ? 'w-64' : 'w-20'
         } flex flex-col`}
@@ -71,25 +85,28 @@ const RegularDashboard = ({ children }) => {
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
               className="p-2 hover:bg-purple-700 rounded-lg transition-colors"
             >
-              {isSidebarOpen ? '◀' : '▶'}
+              {isSidebarOpen ? <ChevronLeft className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
             </button>
           </div>
 
           <nav className="space-y-2">
-            {menuItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${
-                  location.pathname === item.path
-                    ? 'bg-purple-700 text-white shadow-lg'
-                    : 'hover:bg-purple-700/50'
-                }`}
-              >
-                <span className="text-2xl">{item.icon}</span>
-                {isSidebarOpen && <span className="font-medium">{item.name}</span>}
-              </Link>
-            ))}
+            {menuItems.map((item) => {
+              const IconComponent = item.icon;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${
+                    location.pathname === item.path
+                      ? 'bg-purple-700 text-white shadow-lg'
+                      : 'hover:bg-purple-700/50'
+                  }`}
+                >
+                  <IconComponent className="w-5 h-5 flex-shrink-0" />
+                  {isSidebarOpen && <span className="font-medium">{item.name}</span>}
+                </Link>
+              );
+            })}
           </nav>
         </div>
 
@@ -99,15 +116,15 @@ const RegularDashboard = ({ children }) => {
             to="/admin"
             className="flex items-center gap-3 p-3 hover:bg-purple-700/50 rounded-lg transition-colors mb-2"
           >
-            <span className="text-2xl">🏠</span>
+            <Home className="w-5 h-5 flex-shrink-0" />
             {isSidebarOpen && <span>Back to Admin</span>}
           </Link>
-          
+
           <button
             onClick={handleLogout}
             className="w-full flex items-center gap-3 p-3 hover:bg-red-600 rounded-lg transition-colors"
           >
-            <span className="text-2xl">🚪</span>
+            <LogOut className="w-5 h-5 flex-shrink-0" />
             {isSidebarOpen && <span>Logout</span>}
           </button>
         </div>

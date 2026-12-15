@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import * as XLSX from 'xlsx';
 import { formatDate } from '../../utils/dateUtils';
+import { BarChart3, FileEdit, Trash2 } from 'lucide-react';
 
 const BakiTransactionSection = () => {
   const [employees, setEmployees] = useState([]);
@@ -140,20 +141,20 @@ const BakiTransactionSection = () => {
             onClick={exportToExcel}
             className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2"
           >
-            📊 Export
+            <BarChart3 className="w-4 h-4 inline-block" /> Export
           </button>
           <button
             onClick={() => setShowForm(!showForm)}
             className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"
           >
-            {showForm ? '✕ Cancel' : '+ Add Baki Transaction'}
+            {showForm ? 'Cancel' : '+ Add Baki Transaction'}
           </button>
         </div>
       </div>
 
       {/* Info Box */}
       <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-        <h4 className="font-semibold text-blue-800 mb-2">📝 What is Baki Transaction?</h4>
+        <h4 className="font-semibold text-blue-800 mb-2"><FileEdit className="w-4 h-4 inline-block" /> What is Baki Transaction?</h4>
         <ul className="text-sm text-blue-700 space-y-1">
           <li>• <strong>Baki Given:</strong> When employee takes advance money (increases their debt)</li>
           <li>• <strong>Baki Returned:</strong> When employee returns money (reduces their debt)</li>
@@ -304,7 +305,7 @@ const BakiTransactionSection = () => {
                             : 'bg-green-100 text-green-700'
                         }`}
                       >
-                        {txn.type === 'given' ? '📤 Baki Uchal' : '📥 Baki Jama'}
+                        {txn.type === 'given' ? 'Baki Uchal' : 'Baki Jama'}
                       </span>
                     </td>
                     <td className={`border p-3 text-right font-semibold ${
@@ -320,7 +321,7 @@ const BakiTransactionSection = () => {
                         onClick={() => handleDelete(txn.id)}
                         className="px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-sm"
                       >
-                        🗑️
+                        <Trash2 className="w-4 h-4 inline-block" />
                       </button>
                     </td>
                   </tr>

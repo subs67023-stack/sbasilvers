@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../utils/api';
 import { generatePDF } from '../../utils/pdfGenerator';
+import { X } from 'lucide-react';
 
 export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
     const [loading, setLoading] = useState(false);
@@ -467,7 +468,7 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
                                         {(parseFloat(item.grossWeight) / 1000 * parseFloat(item.laborRatePerKg)).toFixed(0)}
                                     </td>
                                     <td className="border p-1 text-center">
-                                        <button type="button" onClick={() => removeItem(index)} className="text-red-500 font-bold">✕</button>
+                                        <button type="button" onClick={() => removeItem(index)} className="text-red-500 font-bold"><X className="w-4 h-4 inline-block" /></button>
                                     </td>
                                 </tr>
                             ))}

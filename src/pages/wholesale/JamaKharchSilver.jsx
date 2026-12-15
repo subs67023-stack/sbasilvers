@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import WholesaleDashboard from './WholesaleDashboard';
 import api from '../../utils/api';
 import * as XLSX from 'xlsx';
+import { Gem, Download, Upload, ScrollText, BarChart3, Plus, Sparkles, Coins, Save, FileText, Pencil, Trash2, Calendar, Users, X } from 'lucide-react';
 
 const getTodayDate = () => {
   const d = new Date();
@@ -374,7 +375,7 @@ const JamaKharchSilver = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-gray-200 mb-6 gap-4">
           <div>
             <h1 className="text-2xl font-black text-gray-800 flex items-center gap-2">
-              <span>💎</span> Wholesale Jama / Kharch (Silver)
+              <span><Gem className="w-4 h-4 inline-block" /></span> Wholesale Jama / Kharch (Silver)
             </h1>
             <p className="text-xs text-gray-500 mt-1">
               Fine & Raw silver debit/credit ledger, automatic date sorting & stock analysis
@@ -435,7 +436,7 @@ const JamaKharchSilver = () => {
                 : 'bg-gray-100 text-gray-700 border-transparent hover:bg-gray-200'
             }`}
           >
-            <span>📥</span> JAMA (चांदी आवक)
+            <span><Download className="w-4 h-4 inline-block" /></span> JAMA (चांदी आवक)
           </button>
           <button
             onClick={() => setActiveTab('KHARCHA')}
@@ -445,7 +446,7 @@ const JamaKharchSilver = () => {
                 : 'bg-gray-100 text-gray-700 border-transparent hover:bg-gray-200'
             }`}
           >
-            <span>📤</span> KHARCHA (चांदी जावक)
+            <span><Upload className="w-4 h-4 inline-block" /></span> KHARCHA (चांदी जावक)
           </button>
           <button
             onClick={() => setActiveTab('ALL')}
@@ -455,7 +456,7 @@ const JamaKharchSilver = () => {
                 : 'bg-gray-100 text-gray-700 border-transparent hover:bg-gray-200'
             }`}
           >
-            <span>📜</span> ALL LEDGER
+            <span><ScrollText className="w-4 h-4 inline-block" /></span> ALL LEDGER
           </button>
           <button
             onClick={() => setActiveTab('ANALYSIS')}
@@ -465,7 +466,7 @@ const JamaKharchSilver = () => {
                 : 'bg-gray-100 text-gray-700 border-transparent hover:bg-gray-200'
             }`}
           >
-            <span>📊</span> ANALYSIS (विश्लेषण)
+            <span><BarChart3 className="w-4 h-4 inline-block" /></span> ANALYSIS (विश्लेषण)
           </button>
         </div>
 
@@ -478,7 +479,7 @@ const JamaKharchSilver = () => {
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 mb-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-4 border-b border-gray-200 gap-2">
                 <h3 className="text-base font-bold text-gray-800 flex items-center gap-2">
-                  <span>➕</span> Add New Silver Entry (
+                  <span><Plus className="w-4 h-4 inline-block" /></span> Add New Silver Entry (
                   <span className={activeTab === 'KHARCHA' ? 'text-rose-600' : 'text-emerald-600'}>
                     {activeTab === 'KHARCHA' ? 'KHARCHA' : 'JAMA'}
                   </span>
@@ -492,7 +493,7 @@ const JamaKharchSilver = () => {
                       silverFormType === 'fine' ? 'bg-white text-blue-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'
                     }`}
                   >
-                    ✨ Fine Silver
+                    <Sparkles className="w-4 h-4 inline-block" /> Fine Silver
                   </button>
                   <button
                     type="button"
@@ -501,7 +502,7 @@ const JamaKharchSilver = () => {
                       silverFormType === 'raw' ? 'bg-white text-blue-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'
                     }`}
                   >
-                    🪙 Raw Silver (Touch)
+                    <Coins className="w-4 h-4 inline-block" /> Raw Silver (Touch)
                   </button>
                 </div>
               </div>
@@ -521,7 +522,7 @@ const JamaKharchSilver = () => {
                       required
                     />
                     <p className="text-[11px] text-gray-500 mt-0.5">
-                      {isToday(fineFormData.date) ? '⭐️ Today will be on top' : '📌 Will sort to its exact date'}
+                      {isToday(fineFormData.date) ? 'Today will be on top' : 'Will sort to its exact date'}
                     </p>
                   </div>
 
@@ -570,7 +571,7 @@ const JamaKharchSilver = () => {
                           : 'bg-emerald-700 hover:bg-emerald-800'
                       }`}
                     >
-                      <span>💾</span> Save Fine Silver {activeTab === 'KHARCHA' ? 'Kharcha' : 'Jama'}
+                      <span><Save className="w-4 h-4 inline-block" /></span> Save Fine Silver {activeTab === 'KHARCHA' ? 'Kharcha' : 'Jama'}
                     </button>
                   </div>
                 </form>
@@ -587,7 +588,7 @@ const JamaKharchSilver = () => {
                       required
                     />
                     <p className="text-[11px] text-gray-500 mt-0.5">
-                      {isToday(rawFormData.date) ? '⭐️ Today on top' : '📌 To exact date'}
+                      {isToday(rawFormData.date) ? 'Today on top' : 'To exact date'}
                     </p>
                   </div>
 
@@ -662,7 +663,7 @@ const JamaKharchSilver = () => {
                           : 'bg-emerald-700 hover:bg-emerald-800'
                       }`}
                     >
-                      <span>💾</span> Save Raw Silver {activeTab === 'KHARCHA' ? 'Kharcha' : 'Jama'}
+                      <span><Save className="w-4 h-4 inline-block" /></span> Save Raw Silver {activeTab === 'KHARCHA' ? 'Kharcha' : 'Jama'}
                     </button>
                   </div>
                 </form>
@@ -685,13 +686,13 @@ const JamaKharchSilver = () => {
                   onClick={handleDownloadPDF}
                   className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 text-sm font-semibold shadow-sm"
                 >
-                  📄 PDF Report
+                  <FileText className="w-4 h-4 inline-block" /> PDF Report
                 </button>
                 <button
                   onClick={exportToExcel}
                   className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors flex items-center gap-2 text-sm font-semibold shadow-sm"
                 >
-                  📊 Export Excel
+                  <BarChart3 className="w-4 h-4 inline-block" /> Export Excel
                 </button>
               </div>
             </div>
@@ -710,7 +711,7 @@ const JamaKharchSilver = () => {
                     className="px-3 py-1 bg-white hover:bg-gray-100 border border-gray-300 rounded-lg text-xs font-bold text-gray-700 flex items-center gap-1.5 shadow-sm transition-all"
                     title="Click to toggle Date sort order"
                   >
-                    <span>{dateSortOrder === 'desc' ? '📅 Newest First ⬇️' : '📅 Oldest First ⬆️'}</span>
+                    <span>{dateSortOrder === 'desc' ? 'Newest First ' : 'Oldest First '}</span>
                   </button>
                 </div>
               </div>
@@ -794,7 +795,7 @@ const JamaKharchSilver = () => {
                                       : 'bg-indigo-100 text-indigo-800'
                                   }`}
                                 >
-                                  {txn.silverType === 'raw' ? '🪙 Raw' : '✨ Fine'}
+                                  {txn.silverType === 'raw' ? 'Raw' : 'Fine'}
                                 </span>
                               </td>
 
@@ -823,14 +824,14 @@ const JamaKharchSilver = () => {
                                   className="text-blue-600 hover:text-blue-800 p-1 rounded hover:bg-blue-50 transition font-medium"
                                   title="Edit entry"
                                 >
-                                  ✏️ Edit
+                                  <Pencil className="w-4 h-4 inline-block" /> Edit
                                 </button>
                                 <button
                                   onClick={() => handleDelete(txn.id)}
                                   className="text-rose-600 hover:text-rose-800 p-1 rounded hover:bg-rose-50 transition"
                                   title="Delete entry"
                                 >
-                                  🗑️ Delete
+                                  <Trash2 className="w-4 h-4 inline-block" /> Delete
                                 </button>
                               </td>
                             </tr>
@@ -972,7 +973,7 @@ const JamaKharchSilver = () => {
                 {/* Monthly Silver Breakdown */}
                 <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
                   <h3 className="text-base font-bold text-gray-800 mb-3 flex items-center gap-2">
-                    <span>📅</span> Monthly Silver Flow Breakdown
+                    <span><Calendar className="w-4 h-4 inline-block" /></span> Monthly Silver Flow Breakdown
                   </h3>
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-sm">
@@ -1020,7 +1021,7 @@ const JamaKharchSilver = () => {
                 <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
                   <div className="flex flex-col md:flex-row md:items-center justify-between mb-3 gap-2">
                     <h3 className="text-base font-bold text-gray-800 flex items-center gap-2">
-                      <span>👥</span> Party / Karigar Wise Silver Ledger
+                      <span><Users className="w-4 h-4 inline-block" /></span> Party / Karigar Wise Silver Ledger
                     </h3>
                     <input
                       type="text"
@@ -1076,14 +1077,14 @@ const JamaKharchSilver = () => {
             <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full p-6 animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto">
               <div className="flex justify-between items-center pb-3 border-b mb-4">
                 <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-                  <span>✏️</span> Edit Silver Transaction
+                  <span><Pencil className="w-4 h-4 inline-block" /></span> Edit Silver Transaction
                 </h3>
                 <button
                   type="button"
                   onClick={() => setEditingTxn(null)}
                   className="text-gray-400 hover:text-gray-600 text-xl font-bold"
                 >
-                  ✕
+                  <X className="w-4 h-4 inline-block" />
                 </button>
               </div>
 
@@ -1107,8 +1108,8 @@ const JamaKharchSilver = () => {
                       className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm font-bold"
                       required
                     >
-                      <option value="JAMA" className="text-emerald-700 font-bold">📥 JAMA (आवक)</option>
-                      <option value="KHARCHA" className="text-rose-700 font-bold">📤 KHARCHA (जावक)</option>
+                      <option value="JAMA" className="text-emerald-700 font-bold"><Download className="w-4 h-4 inline-block" /> JAMA (आवक)</option>
+                      <option value="KHARCHA" className="text-rose-700 font-bold"><Upload className="w-4 h-4 inline-block" /> KHARCHA (जावक)</option>
                     </select>
                   </div>
                 </div>
@@ -1125,7 +1126,7 @@ const JamaKharchSilver = () => {
                           : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-gray-300'
                       }`}
                     >
-                      ✨ Fine Silver
+                      <Sparkles className="w-4 h-4 inline-block" /> Fine Silver
                     </button>
                     <button
                       type="button"
@@ -1136,7 +1137,7 @@ const JamaKharchSilver = () => {
                           : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-gray-300'
                       }`}
                     >
-                      🪙 Raw Silver (Touch)
+                      <Coins className="w-4 h-4 inline-block" /> Raw Silver (Touch)
                     </button>
                   </div>
                 </div>
@@ -1244,7 +1245,7 @@ const JamaKharchSilver = () => {
                     disabled={editLoading}
                     className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-bold shadow transition flex items-center gap-1.5"
                   >
-                    {editLoading ? 'Saving...' : '💾 Save Changes'}
+                    {editLoading ? 'Saving...' : 'Save Changes'}
                   </button>
                 </div>
               </form>

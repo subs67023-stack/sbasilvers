@@ -5,6 +5,7 @@ import * as XLSX from 'xlsx';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import RegularDashboard from './RegularDashboard';
+import { BarChart3, FileText } from 'lucide-react';
 
 const BullenLedger = () => {
   const { bullenName } = useParams();
@@ -232,13 +233,13 @@ const BullenLedger = () => {
               onClick={exportToExcel}
               className="px-5 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2 text-sm font-medium"
             >
-              📊 Export to Excel
+              <BarChart3 className="w-4 h-4 inline-block" /> Export to Excel
             </button>
             <button
               onClick={exportToPDF}
               className="px-5 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 flex items-center gap-2 text-sm font-medium"
             >
-              📄 Export to PDF
+              <FileText className="w-4 h-4 inline-block" /> Export to PDF
             </button>
           </div>
         </div>

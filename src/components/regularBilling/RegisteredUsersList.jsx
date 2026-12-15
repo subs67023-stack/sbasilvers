@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../utils/api';
 import CustomerLedgerModal from './CustomerLedgerModal';
+import { BarChart3, BookOpen } from 'lucide-react';
 
 export default function RegisteredUsersList() {
   const [customers, setCustomers] = useState([]);
@@ -118,7 +119,7 @@ export default function RegisteredUsersList() {
             onClick={handleExportExcel}
             className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2"
           >
-            <span>📊</span>
+            <span><BarChart3 className="w-4 h-4 inline-block" /></span>
             Export to Excel
           </motion.button>
         </div>
@@ -202,7 +203,7 @@ export default function RegisteredUsersList() {
                           onClick={() => setSelectedCustomerForLedger(customer)}
                           className="px-3 py-1 bg-blue-100 text-blue-800 rounded hover:bg-blue-200 text-sm font-semibold transition"
                         >
-                          📖 Details
+                          <BookOpen className="w-4 h-4 inline-block" /> Details
                         </button>
                       </td>
                     </motion.tr>

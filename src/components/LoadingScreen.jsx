@@ -1,4 +1,5 @@
 import React from 'react';
+import { Gem } from 'lucide-react';
 
 const LoadingScreen = () => {
   return (
@@ -26,8 +27,8 @@ const LoadingScreen = () => {
           ></div>
 
           {/* Center Jewel Icon */}
-          <div className="relative text-3xl select-none filter drop-shadow-[0_0_14px_rgba(59,130,246,0.7)] animate-bounce-slow">
-            💎
+          <div className="relative text-cyan-300 select-none filter drop-shadow-[0_0_14px_rgba(59,130,246,0.7)] animate-bounce-slow">
+            <Gem className="w-9 h-9" strokeWidth={2} />
           </div>
         </div>
 

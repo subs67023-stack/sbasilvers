@@ -5,6 +5,7 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import RegularDashboard from './RegularDashboard';
 import { formatDate } from '../../utils/dateUtils';
+import { BarChart3 } from 'lucide-react';
 
 const EmployeeLedger = () => {
   const { id } = useParams();
@@ -252,7 +253,7 @@ const exportToPDF = () => {
             onClick={exportToPDF}
             className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2"
           >
-            📊 Export to PDF
+            <BarChart3 className="w-4 h-4 inline-block" /> Export to PDF
           </button>
         </div>
 

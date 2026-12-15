@@ -3,6 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import api from '../utils/api';
 import ProductCard from '../components/common/ProductCard';
 import LoadingSkeleton from '../components/common/LoadingSkeleton';
+import { Search, Frown } from 'lucide-react';
 
 const SearchPage = () => {
   const [searchParams] = useSearchParams();
@@ -34,7 +35,7 @@ const SearchPage = () => {
       <div className="bg-white/90 backdrop-blur-sm border-b shadow-md animate-slide-down">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="text-center">
-            <div className="text-5xl mb-4 animate-bounce-slow">🔍</div>
+            <div className="text-5xl mb-4 animate-bounce-slow"><Search className="w-4 h-4 inline-block" /></div>
             <h1 className="text-3xl font-bold text-secondary-dark mb-2">
               Search Results
             </h1>
@@ -64,7 +65,7 @@ const SearchPage = () => {
             </div>
           ) : (
             <div className="text-center py-20 animate-fade-in">
-              <div className="text-6xl mb-4">😔</div>
+              <div className="text-6xl mb-4"><Frown className="w-4 h-4 inline-block" /></div>
               <h3 className="text-2xl font-bold text-secondary-dark mb-2">
                 No Results Found
               </h3>

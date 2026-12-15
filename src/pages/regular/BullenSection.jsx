@@ -4,6 +4,7 @@ import * as XLSX from 'xlsx';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { useNavigate } from 'react-router-dom'; 
+import { ClipboardList, BarChart3, FileText, Trash2, RefreshCw } from 'lucide-react';
 
 const BullenSection = () => {
   const [activeType, setActiveType] = useState('type1');
@@ -649,7 +650,7 @@ const BullenSection = () => {
           onClick={() => { window.location.href = '/regular-billing/bullen-list'; }}
           className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2"
         >
-          📋 Bullen List
+          <ClipboardList className="w-4 h-4 inline-block" /> Bullen List
         </button>
       </div>
 
@@ -942,13 +943,13 @@ const BullenSection = () => {
                 onClick={exportToExcel}
                 className="px-5 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2 text-sm font-medium"
               >
-                📊 Export to Excel
+                <BarChart3 className="w-4 h-4 inline-block" /> Export to Excel
               </button>
               <button
                 onClick={exportToPDF}
                 className="px-5 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors flex items-center gap-2 text-sm font-medium"
               >
-                📄 Export to PDF
+                <FileText className="w-4 h-4 inline-block" /> Export to PDF
               </button>
             </div>
           </div>
@@ -1009,7 +1010,7 @@ const BullenSection = () => {
                               onClick={() => handleDelete(entry.id)}
                               className="text-red-600 hover:text-red-800"
                             >
-                              🗑️ Delete
+                              <Trash2 className="w-4 h-4 inline-block" /> Delete
                             </button>
                           </td>
                         </tr>
@@ -1056,7 +1057,7 @@ const BullenSection = () => {
                   : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
               }`}
             >
-              🔄 Kachi to Kachi Badal
+              <RefreshCw className="w-4 h-4 inline-block" /> Kachi to Kachi Badal
             </button>
           </div>
 
@@ -1617,13 +1618,13 @@ const BullenSection = () => {
                 onClick={exportToExcel}
                 className="px-5 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2 text-sm font-medium"
               >
-                📊 Export to Excel
+                <BarChart3 className="w-4 h-4 inline-block" /> Export to Excel
               </button>
               <button
                 onClick={exportToPDF}
                 className="px-5 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors flex items-center gap-2 text-sm font-medium"
               >
-                📄 Export to PDF
+                <FileText className="w-4 h-4 inline-block" /> Export to PDF
               </button>
             </div>
           </div>
@@ -1684,7 +1685,7 @@ const BullenSection = () => {
                                 onClick={() => handleDelete(entry.id)}
                                 className="text-red-600 hover:text-red-800"
                               >
-                                🗑️ Delete
+                                <Trash2 className="w-4 h-4 inline-block" /> Delete
                               </button>
                             </td>
                           </tr>
@@ -1747,7 +1748,7 @@ const BullenSection = () => {
                                 onClick={() => handleDelete(entry.id)}
                                 className="text-red-600 hover:text-red-800"
                               >
-                                🗑️ Delete
+                                <Trash2 className="w-4 h-4 inline-block" /> Delete
                               </button>
                             </td>
                           </tr>
@@ -1800,7 +1801,7 @@ const BullenSection = () => {
                                 onClick={() => handleDelete(entry.id)}
                                 className="text-red-600 hover:text-red-800"
                               >
-                                🗑️ Delete
+                                <Trash2 className="w-4 h-4 inline-block" /> Delete
                               </button>
                             </td>
                           </tr>

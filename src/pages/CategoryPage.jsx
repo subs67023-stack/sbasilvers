@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import api from '../utils/api';
 import ProductCard from '../components/common/ProductCard';
 import LoadingSkeleton from '../components/common/LoadingSkeleton';
+import { Crown, User, Package } from 'lucide-react';
 
 const CategoryPage = () => {
   const { category } = useParams();
@@ -30,19 +31,19 @@ const CategoryPage = () => {
       title: "LADIES' SILVER JEWELS",
       subtitle: 'Crafted for Elegance, Designed for You',
       hero: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1200',
-      icon: '👸'
+      icon: <Crown className="w-5 h-5 inline-block" />
     },
     gents: {
       title: "GENTS' COLLECTION",
       subtitle: 'Sophisticated Silver Pieces for Men',
       hero: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1200',
-      icon: '🤵'
+      icon: <User className="w-5 h-5 inline-block" />
     },
     lords: {
       title: "LORDS' SILVER JEWELS",
       subtitle: 'Exquisite Craftsmanship for the Elite',
       hero: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=1200',
-      icon: '👑'
+      icon: <Crown className="w-5 h-5 inline-block" />
     }
   };
 
@@ -114,7 +115,7 @@ const CategoryPage = () => {
             </div>
           ) : (
             <div className="text-center py-20 animate-fade-in">
-              <div className="text-6xl mb-4">📦</div>
+              <div className="text-6xl mb-4"><Package className="w-4 h-4 inline-block" /></div>
               <h3 className="text-2xl font-bold text-secondary-dark mb-2">
                 No Products Yet
               </h3>

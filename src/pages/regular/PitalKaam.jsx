@@ -4,6 +4,7 @@ import api from '../../utils/api';
 import { generateKharediPDF, generateVeekhariPDF } from '../../utils/pitalKaamPdfGenerator';
 import PitalCustomerLedgerModal from '../../components/regularBilling/PitalCustomerLedgerModal';
 import { formatDate } from '../../utils/dateUtils';
+import { Coins, RefreshCw, ShoppingCart, CircleDollarSign, BarChart3, Users, Save, Search, FileText, Pencil, Trash2, Package, Eye } from 'lucide-react';
 
 export default function PitalKaam() {
   const [activeTab, setActiveTab] = useState('kharedi'); // 'kharedi' | 'veekhari' | 'analysis' | 'customers'
@@ -363,7 +364,7 @@ export default function PitalKaam() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
           <div>
             <div className="flex items-center gap-3">
-              <span className="text-3xl">🪙</span>
+              <span className="text-3xl"><Coins className="w-4 h-4 inline-block" /></span>
               <h1 className="text-2xl font-bold text-gray-900">Pital Kaam (पीतळ काम)</h1>
               <span className="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full border border-amber-200">
                 Brass Management
@@ -385,7 +386,7 @@ export default function PitalKaam() {
               }}
               className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5"
             >
-              <span>🔄</span> Refresh Data
+              <span><RefreshCw className="w-4 h-4 inline-block" /></span> Refresh Data
             </button>
           </div>
         </div>
@@ -401,7 +402,7 @@ export default function PitalKaam() {
                 : 'text-gray-600 border-transparent hover:text-gray-900'
             }`}
           >
-            <span>🛒</span> Kharedi (खरेदी)
+            <span><ShoppingCart className="w-4 h-4 inline-block" /></span> Kharedi (खरेदी)
             <span className="ml-1 text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
               {kharediSummary.count || 0}
             </span>
@@ -416,7 +417,7 @@ export default function PitalKaam() {
                 : 'text-gray-600 border-transparent hover:text-gray-900'
             }`}
           >
-            <span>💰</span> Veekhari (विक्री)
+            <span><CircleDollarSign className="w-4 h-4 inline-block" /></span> Veekhari (विक्री)
             <span className="ml-1 text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
               {veekhariSummary.count || 0}
             </span>
@@ -431,7 +432,7 @@ export default function PitalKaam() {
                 : 'text-gray-600 border-transparent hover:text-gray-900'
             }`}
           >
-            <span>📊</span> Analysis (विश्लेषण)
+            <span><BarChart3 className="w-4 h-4 inline-block" /></span> Analysis (विश्लेषण)
           </button>
 
           {/* Tab 4: Customers */}
@@ -443,7 +444,7 @@ export default function PitalKaam() {
                 : 'text-gray-600 border-transparent hover:text-gray-900'
             }`}
           >
-            <span>👥</span> Customers (ग्राहक / पार्टी)
+            <span><Users className="w-4 h-4 inline-block" /></span> Customers (ग्राहक / पार्टी)
             <span className="ml-1 text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">
               {kharediParties.length + veekhariCustomers.length}
             </span>
@@ -480,7 +481,7 @@ export default function PitalKaam() {
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
               <div className="flex justify-between items-center border-b border-gray-100 pb-3 mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-full bg-amber-600 text-white flex items-center justify-center text-xs font-bold">🛒</span>
+                  <span className="w-7 h-7 rounded-full bg-amber-600 text-white flex items-center justify-center text-xs font-bold"><ShoppingCart className="w-4 h-4 inline-block" /></span>
                   <h2 className="text-base font-bold text-gray-900">
                     {kharediForm.id ? 'Edit Kharedi Entry' : 'New Kharedi (खरेदी) Entry'}
                   </h2>
@@ -596,7 +597,7 @@ export default function PitalKaam() {
                     disabled={loading}
                     className="px-6 py-2.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shadow transition flex items-center gap-2"
                   >
-                    <span>💾</span>
+                    <span><Save className="w-4 h-4 inline-block" /></span>
                     <span>{loading ? 'Saving...' : kharediForm.id ? 'Update & Get PDF' : 'Save & Download PDF'}</span>
                   </button>
                 </div>
@@ -610,7 +611,7 @@ export default function PitalKaam() {
                   Kharedi Transactions ({kharediList.length})
                 </h3>
                 <div className="relative w-full sm:w-64">
-                  <span className="absolute left-3 top-2.5 text-gray-400 text-xs">🔍</span>
+                  <span className="absolute left-3 top-2.5 text-gray-400 text-xs"><Search className="w-4 h-4 inline-block" /></span>
                   <input
                     type="text"
                     placeholder="Search name or bill no..."
@@ -662,7 +663,7 @@ export default function PitalKaam() {
                                 className="p-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-lg transition"
                                 title="Download PDF Voucher (No type)"
                               >
-                                📄
+                                <FileText className="w-4 h-4 inline-block" />
                               </button>
                               <button
                                 onClick={() => {
@@ -680,14 +681,14 @@ export default function PitalKaam() {
                                 className="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg transition"
                                 title="Edit Entry"
                               >
-                                ✏️
+                                <Pencil className="w-4 h-4 inline-block" />
                               </button>
                               <button
                                 onClick={() => handleDeleteEntry(entry.id, 'kharedi')}
                                 className="p-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition"
                                 title="Delete Entry"
                               >
-                                🗑️
+                                <Trash2 className="w-4 h-4 inline-block" />
                               </button>
                             </div>
                           </td>
@@ -743,7 +744,7 @@ export default function PitalKaam() {
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
               <div className="flex justify-between items-center border-b border-gray-100 pb-3 mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">💰</span>
+                  <span className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold"><CircleDollarSign className="w-4 h-4 inline-block" /></span>
                   <h2 className="text-base font-bold text-gray-900">
                     {veekhariForm.id ? 'Edit Veekhari Entry' : 'New Veekhari (विक्री) Entry'}
                   </h2>
@@ -824,7 +825,7 @@ export default function PitalKaam() {
                 <div className="border border-emerald-200/70 rounded-xl p-4 bg-emerald-50/25 space-y-3">
                   <div className="flex justify-between items-center">
                     <div className="flex items-center gap-2">
-                      <span className="text-emerald-800 font-bold text-xs uppercase tracking-wide">📦 Products / Items</span>
+                      <span className="text-emerald-800 font-bold text-xs uppercase tracking-wide"><Package className="w-4 h-4 inline-block" /> Products / Items</span>
                       <span className="text-[11px] text-gray-500">
                         ({veekhariForm.items.length} {veekhariForm.items.length === 1 ? 'item' : 'items'})
                       </span>
@@ -903,7 +904,7 @@ export default function PitalKaam() {
                                   className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded transition"
                                   title="Remove product"
                                 >
-                                  🗑️
+                                  <Trash2 className="w-4 h-4 inline-block" />
                                 </button>
                               )}
                             </td>
@@ -987,7 +988,7 @@ export default function PitalKaam() {
                     disabled={loading}
                     className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow transition flex items-center gap-2"
                   >
-                    <span>💾</span>
+                    <span><Save className="w-4 h-4 inline-block" /></span>
                     <span>{loading ? 'Saving...' : veekhariForm.id ? 'Update & Get PDF' : 'Save & Download Bill PDF'}</span>
                   </button>
                 </div>
@@ -1001,7 +1002,7 @@ export default function PitalKaam() {
                   Veekhari Transactions ({veekhariList.length})
                 </h3>
                 <div className="relative w-full sm:w-64">
-                  <span className="absolute left-3 top-2.5 text-gray-400 text-xs">🔍</span>
+                  <span className="absolute left-3 top-2.5 text-gray-400 text-xs"><Search className="w-4 h-4 inline-block" /></span>
                   <input
                     type="text"
                     placeholder="Search name or bill no..."
@@ -1075,7 +1076,7 @@ export default function PitalKaam() {
                                 className="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg transition"
                                 title="Download PDF Bill (No type, No taken rate)"
                               >
-                                📄
+                                <FileText className="w-4 h-4 inline-block" />
                               </button>
                               <button
                                 onClick={() => {
@@ -1109,14 +1110,14 @@ export default function PitalKaam() {
                                 className="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg transition"
                                 title="Edit Entry"
                               >
-                                ✏️
+                                <Pencil className="w-4 h-4 inline-block" />
                               </button>
                               <button
                                 onClick={() => handleDeleteEntry(entry.id, 'veekhari')}
                                 className="p-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition"
                                 title="Delete Entry"
                               >
-                                🗑️
+                                <Trash2 className="w-4 h-4 inline-block" />
                               </button>
                             </div>
                           </td>
@@ -1321,7 +1322,7 @@ export default function PitalKaam() {
               </div>
 
               <div className="relative w-full sm:w-64">
-                <span className="absolute left-3 top-2.5 text-gray-400 text-xs">🔍</span>
+                <span className="absolute left-3 top-2.5 text-gray-400 text-xs"><Search className="w-4 h-4 inline-block" /></span>
                 <input
                   type="text"
                   placeholder="Search name..."
@@ -1345,7 +1346,7 @@ export default function PitalKaam() {
                     : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
                 }`}
               >
-                <span>🛒</span> Kharedi Parties (Suppliers)
+                <span><ShoppingCart className="w-4 h-4 inline-block" /></span> Kharedi Parties (Suppliers)
                 <span className="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px]">
                   {kharediParties.length}
                 </span>
@@ -1359,7 +1360,7 @@ export default function PitalKaam() {
                     : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
                 }`}
               >
-                <span>💰</span> Veekhari Customers (Buyers)
+                <span><CircleDollarSign className="w-4 h-4 inline-block" /></span> Veekhari Customers (Buyers)
                 <span className="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px]">
                   {veekhariCustomers.length}
                 </span>
@@ -1408,7 +1409,7 @@ export default function PitalKaam() {
                               onClick={() => setSelectedLedgerTarget({ name: party.name, type: 'kharedi' })}
                               className="px-3 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-lg text-xs font-semibold transition border border-amber-200"
                             >
-                              👁️ View Kharedi Ledger
+                              <Eye className="w-4 h-4 inline-block" /> View Kharedi Ledger
                             </button>
                           </td>
                         </tr>
@@ -1471,7 +1472,7 @@ export default function PitalKaam() {
                               onClick={() => setSelectedLedgerTarget({ name: cust.name, type: 'veekhari' })}
                               className="px-3 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg text-xs font-semibold transition border border-emerald-200"
                             >
-                              👁️ View Veekhari Ledger
+                              <Eye className="w-4 h-4 inline-block" /> View Veekhari Ledger
                             </button>
                           </td>
                         </tr>
