@@ -94,7 +94,7 @@ export const generateGSTBillPDF = async (bill) => {
         drawText(bill.billNumber, 450, headerTopOffset + 1, 11, philosopherFont); // Was Bold
 
         // 2. Receiver / Transport Boxes
-        const boxTopOffset = headerTopOffset + 18;
+        const boxTopOffset = headerTopOffset + 16;
         const leftBoxX = 125;
         const rightBoxX = 430;
 
@@ -118,7 +118,7 @@ export const generateGSTBillPDF = async (bill) => {
         drawText(bill.customer?.phone || '', leftBoxX, boxTopOffset + (lineSpacing * 5), 9);
 
         // Line 6: State & Code 
-        const stateOffset = boxTopOffset - 1 + (lineSpacing * 6);
+        const stateOffset = boxTopOffset - 2 + (lineSpacing * 6);
         drawText(bill.state, 125, stateOffset, 9);
         drawText(bill.stateCode, 270, stateOffset, 9);
 
@@ -139,46 +139,52 @@ export const generateGSTBillPDF = async (bill) => {
 
         const xSr = 54;
         const xDesc = 68;
-        const xHsn = 311;
-        const xQty = 358;
-        const xRate = 412;
-        const xPer = 458;
-        const xAmt = 496;
+        const xHsn = 310;
+        const xQty = 352;
+        const xRate = 402;
+        const xPer = 454;
+        const xAmt = 484;
 
         const items = bill.items || [];
         items.forEach((item, index) => {
             const hsnText = item.hsn ? String(item.hsn) : '';
             const hsnSize = hsnText.length > 8 ? 7.5 : 8.5;
+            const qtyText = parseFloat(item.quantity || 0).toFixed(2);
+            const amtText = parseFloat(item.amount || 0).toFixed(2);
+            const amtSize = amtText.length > 9 ? 8 : 9;
             drawText((index + 1).toString(), xSr, currentYOffset, 9);
             drawText(item.description, xDesc, currentYOffset, 9);
             drawText(hsnText, xHsn, currentYOffset, hsnSize);
-            drawText(item.quantity.toString(), xQty, currentYOffset, 9);
+            drawText(qtyText, xQty, currentYOffset, 9);
             drawText(item.ratePerGm.toString(), xRate, currentYOffset, 9);
             drawText("gm", xPer, currentYOffset, 9);
-            drawText(item.amount.toString(), xAmt, currentYOffset, 9);
+            drawText(amtText, xAmt, currentYOffset, amtSize);
             currentYOffset += rowHeight;
         });
 
 
         // 4. Footer & Totals Row
-        const totalRowOffset = 576;
-        drawText(parseFloat(bill.totalQuantity || 0).toFixed(3), xQty, totalRowOffset, 9, philosopherFont);
-        drawText(parseFloat(bill.totalAmount || 0).toFixed(2), xAmt, totalRowOffset, 9, philosopherFont);
+        const totalRowOffset = 582;
+        const totalQtyText = parseFloat(bill.totalQuantity || 0).toFixed(2);
+        const totalAmtText = parseFloat(bill.totalAmount || 0).toFixed(2);
+        drawText(totalQtyText, xQty, totalRowOffset, 9, philosopherFont);
+        drawText(totalAmtText, xAmt, totalRowOffset, totalAmtText.length > 9 ? 8 : 9, philosopherFont);
 
-        const taxX = 496;
-        if (parseFloat(bill.sgstAmount) > 0) drawText(parseFloat(bill.sgstAmount).toFixed(2), taxX, 597, 9.5);
-        if (parseFloat(bill.cgstAmount) > 0) drawText(parseFloat(bill.cgstAmount).toFixed(2), taxX, 612, 9.5);
-        if (parseFloat(bill.igstAmount) > 0) drawText(parseFloat(bill.igstAmount).toFixed(2), taxX, 627, 9.5);
+        const taxX = 484;
+        if (parseFloat(bill.sgstAmount) > 0) drawText(parseFloat(bill.sgstAmount).toFixed(2), taxX, 604, 9.5);
+        if (parseFloat(bill.cgstAmount) > 0) drawText(parseFloat(bill.cgstAmount).toFixed(2), taxX, 619, 9.5);
+        if (parseFloat(bill.igstAmount) > 0) drawText(parseFloat(bill.igstAmount).toFixed(2), taxX, 634, 9.5);
 
-        drawText(parseFloat(bill.grandTotal || 0).toFixed(2), taxX, 646, 9.5, philosopherFont);
+        const grandTotalText = parseFloat(bill.grandTotal || 0).toFixed(2);
+        drawText(grandTotalText, taxX, 653, grandTotalText.length > 9 ? 8.5 : 9.5, philosopherFont);
 
         // Payment Mode
         const paymentText = bill.paymentMode || '-';
-        drawText(paymentText, 128, 646, 9);
+        drawText(paymentText, 128, 652, 9);
 
         // Words
         const words = `${bill.amountInWords || numberToWords(bill.grandTotal)}`;
-        drawText(words, 175, 670, 8.5, philosopherFont);
+        drawText(words, 180, 678, 8.5, philosopherFont);
 
         const pdfBytes = await pdfDoc.save();
         const blob = new Blob([pdfBytes], { type: 'application/pdf' });
