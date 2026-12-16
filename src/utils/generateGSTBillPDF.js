@@ -88,10 +88,10 @@ export const generateGSTBillPDF = async (bill) => {
         const headerTopOffset = 229;
 
         // Invoice Date (User Preference: 125)
-        drawText(formatDate(bill.date), 115, headerTopOffset + 1, 10);
+        drawText(formatDate(bill.date), 115, headerTopOffset - 1, 10);
 
         // Invoice No (User Preference: 450)
-        drawText(bill.billNumber, 450, headerTopOffset + 1, 11, philosopherFont); // Was Bold
+        drawText(bill.billNumber, 450, headerTopOffset - 1, 11, philosopherFont); // Was Bold
 
         // 2. Receiver / Transport Boxes
         const boxTopOffset = headerTopOffset + 16;
@@ -139,10 +139,10 @@ export const generateGSTBillPDF = async (bill) => {
 
         const xSr = 54;
         const xDesc = 68;
-        const xHsn = 310;
+        const xHsn = 307;
         const xQty = 352;
-        const xRate = 402;
-        const xPer = 454;
+        const xRate = 400;
+        const xPer = 451;
         const xAmt = 484;
 
         const items = bill.items || [];
@@ -180,11 +180,11 @@ export const generateGSTBillPDF = async (bill) => {
 
         // Payment Mode
         const paymentText = bill.paymentMode || '-';
-        drawText(paymentText, 128, 652, 9);
+        drawText(paymentText, 128, 651, 9);
 
         // Words
         const words = `${bill.amountInWords || numberToWords(bill.grandTotal)}`;
-        drawText(words, 180, 678, 8.5, philosopherFont);
+        drawText(words, 185, 675, 8.5, philosopherFont);
 
         const pdfBytes = await pdfDoc.save();
         const blob = new Blob([pdfBytes], { type: 'application/pdf' });
