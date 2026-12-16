@@ -9,6 +9,7 @@ export default function ProductSalesListSection() {
     const [loading, setLoading] = useState(true);
     const [selectedSale, setSelectedSale] = useState(null);
     const [showCreate, setShowCreate] = useState(false);
+    const [editingSale, setEditingSale] = useState(null);
 
     // Payment Modal State
     const [showPaymentModal, setShowPaymentModal] = useState(false);
@@ -75,6 +76,19 @@ export default function ProductSalesListSection() {
     const handleMakePayment = (sale) => {
         setPaymentSale(sale);
         setShowPaymentModal(true);
+    };
+
+    const handleEditSale = async (saleId) => {
+        try {
+            const response = await api.get(`/product-billing/sales/${saleId}`);
+            if (response.data.success) {
+                setEditingSale(response.data.data);
+                setShowCreate(true);
+            }
+        } catch (error) {
+            console.error('Error loading sale for edit:', error);
+            alert('Failed to load sale for editing');
+        }
     };
 
     const handleGeneratePdf = (sale) => {
@@ -144,7 +158,7 @@ export default function ProductSalesListSection() {
 
                 {!showCreate && (
                     <button
-                        onClick={() => setShowCreate(true)}
+                        onClick={() => { setEditingSale(null); setShowCreate(true); }}
                         className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 h-10 shadow-md"
                     >
                         + Create Product Bill
@@ -152,7 +166,7 @@ export default function ProductSalesListSection() {
                 )}
             </div>
 
-            {/* CREATE SCREEN */}
+            {/* CREATE / EDIT SCREEN */}
             <AnimatePresence>
                 {showCreate && (
                     <motion.div
@@ -161,11 +175,16 @@ export default function ProductSalesListSection() {
                         exit={{ opacity: 0, y: -20 }}
                     >
                         <CreateSaleSection
+                            editingSale={editingSale}
                             onSaleCreated={() => {
                                 setShowCreate(false);
+                                setEditingSale(null);
                                 fetchSales();
                             }}
-                            onCancel={() => setShowCreate(false)}
+                            onCancel={() => {
+                                setShowCreate(false);
+                                setEditingSale(null);
+                            }}
                         />
                     </motion.div>
                 )}
@@ -239,6 +258,12 @@ export default function ProductSalesListSection() {
                                                             onClick={() => viewSaleDetails(sale.id)}
                                                         >
                                                             View
+                                                        </button>
+                                                        <button
+                                                            className="px-2 py-1 text-[11px] bg-amber-500 text-white rounded hover:bg-amber-600"
+                                                            onClick={() => handleEditSale(sale.id)}
+                                                        >
+                                                            Edit
                                                         </button>
                                                         <button
                                                             className="px-2 py-1 text-[11px] bg-green-600 text-white rounded hover:bg-green-700"

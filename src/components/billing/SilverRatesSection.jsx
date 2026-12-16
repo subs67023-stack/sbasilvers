@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../utils/api';
 import { formatDate } from '../../utils/dateUtils';
+import { generateProducerStockLedgerPDF } from '../../utils/customerLedgerPdfGenerator';
 import { Trash2, Package, Plus, X, Save, FileText } from 'lucide-react';
 
 export default function WholesaleStockManager() {
@@ -590,14 +591,14 @@ function ProductProducerView({ producers, products }) {
 
       {selectedProdId && (
         <div className="flex gap-2 justify-end mb-2">
-          <button className="px-4 py-2 bg-orange-600 text-white rounded shadow text-sm hover:bg-orange-700">
-            ↩ Return Material
-          </button>
           <button
-            onClick={() => alert('Ledger View requires integration.')}
-            className="px-4 py-2 bg-gray-800 text-white rounded shadow text-sm hover:bg-gray-900"
+            onClick={() => {
+              const producer = producers.find(p => String(p.id) === String(selectedProdId)) || { name: 'Producer' };
+              generateProducerStockLedgerPDF(producer, prodProducts);
+            }}
+            className="px-4 py-2 bg-gray-800 text-white rounded shadow text-sm hover:bg-gray-900 inline-flex items-center gap-1.5"
           >
-            <FileText className="w-4 h-4 inline-block" /> View Ledger
+            <FileText className="w-4 h-4 inline-block" /> Download Ledger PDF
           </button>
         </div>
       )}

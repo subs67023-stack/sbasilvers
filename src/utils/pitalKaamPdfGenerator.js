@@ -1,5 +1,6 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { addUnifiedPdfHeader } from './pdfHeader';
 import { numberToWords } from './numberToWords';
 import { formatDate } from './dateUtils';
 
@@ -17,30 +18,7 @@ export const generateKharediPDF = (entry) => {
     });
 
     const pageWidth = doc.internal.pageSize.getWidth();
-    let yPos = 6;
-
-    // Header Logo (if present)
-    try {
-      doc.addImage('/SBA2.jpg', 'JPEG', 8, yPos, 16, 12);
-    } catch (e) {
-      // ignore
-    }
-
-    // Top Title (Compact)
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10.5);
-    doc.text('|| Shree Dhuluba Prasan ||', pageWidth / 2, yPos + 3.5, { align: 'center' });
-
-    doc.setFontSize(9);
-    doc.setTextColor(180, 83, 9); // Amber/Brass
-    doc.text('PITAL KAAM - KHAREDI VOUCHER', pageWidth / 2, yPos + 8, { align: 'center' });
-
-    doc.setFontSize(7);
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(100);
-    doc.text('Brass Raw Material Purchase Receipt', pageWidth / 2, yPos + 11.5, { align: 'center' });
-
-    yPos += 14;
+    let yPos = addUnifiedPdfHeader(doc, 'PITAL KAAM - KHAREDI VOUCHER', 'Brass Raw Material Purchase Receipt', { titleColor: [180, 83, 9] });
 
     // Party & Voucher Box (STRICTLY NO "Type" field)
     const boxH = 12;
@@ -167,30 +145,7 @@ export const generateVeekhariPDF = (entry) => {
     });
 
     const pageWidth = doc.internal.pageSize.getWidth();
-    let yPos = 6;
-
-    // Header Logo (if present)
-    try {
-      doc.addImage('/SBA2.jpg', 'JPEG', 8, yPos, 16, 12);
-    } catch (e) {
-      // ignore
-    }
-
-    // Top Title (Compact)
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10.5);
-    doc.text('|| Shree Dhuluba Prasan ||', pageWidth / 2, yPos + 3.5, { align: 'center' });
-
-    doc.setFontSize(9);
-    doc.setTextColor(16, 185, 129); // Emerald Green
-    doc.text('PITAL KAAM - VEEKHARI ESTIMATE / BILL', pageWidth / 2, yPos + 8, { align: 'center' });
-
-    doc.setFontSize(7);
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(100);
-    doc.text('Brass Material Sales Voucher', pageWidth / 2, yPos + 11.5, { align: 'center' });
-
-    yPos += 14;
+    let yPos = addUnifiedPdfHeader(doc, 'PITAL KAAM - VIKRI BILL', 'Brass Material Sales Voucher', { titleColor: [16, 185, 129] });
 
     // Customer & Bill Box (STRICTLY NO "Type" field)
     const boxH = 12;
@@ -349,28 +304,12 @@ export const generateCustomerLedgerPDF = (customerName, customerType = 'kharedi'
     });
 
     const pageWidth = doc.internal.pageSize.getWidth();
-    let yPos = 8;
-
-    // Header (Compact & Moved Up)
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.text('|| Shree Dhuluba Prasan ||', pageWidth / 2, yPos + 4, { align: 'center' });
-
-    doc.setFontSize(9.5);
-    doc.setTextColor(isKharedi ? 180 : 16, isKharedi ? 83 : 185, isKharedi ? 9 : 129);
-    doc.text(
-      isKharedi ? 'PITAL KAAM - KHAREDI PARTY STATEMENT' : 'PITAL KAAM - VEEKHARI CUSTOMER STATEMENT',
-      pageWidth / 2,
-      yPos + 9,
-      { align: 'center' }
+    let yPos = addUnifiedPdfHeader(
+      doc,
+      isKharedi ? 'PITAL KAAM - KHAREDI PARTY STATEMENT' : 'PITAL KAAM - VIKRI CUSTOMER STATEMENT',
+      `${isKharedi ? 'Party Name' : 'Customer Name'}: ${customerName}`,
+      { titleColor: isKharedi ? [180, 83, 9] : [16, 185, 129] }
     );
-
-    doc.setFontSize(8);
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(100);
-    doc.text(`${isKharedi ? 'Party Name' : 'Customer Name'}: ${customerName}`, pageWidth / 2, yPos + 13.5, { align: 'center' });
-
-    yPos += 17;
 
     // Summary Box
     doc.setDrawColor(220);

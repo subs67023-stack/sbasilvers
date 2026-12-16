@@ -4,7 +4,7 @@ import api from '../../utils/api';
 import { generatePDF } from '../../utils/pdfGenerator';
 import { X } from 'lucide-react';
 
-export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
+export default function ProductCreateSaleSection({ onSaleCreated, onCancel, editingSale = null }) {
     const [loading, setLoading] = useState(false);
     const [customers, setCustomers] = useState([]);
     const [wholesaleProducts, setWholesaleProducts] = useState([]);
@@ -62,6 +62,36 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
         fetchCustomers();
         fetchWholesaleProducts();
     }, []);
+
+    useEffect(() => {
+        if (editingSale) {
+            setFormData({
+                customerId: String(editingSale.customerId || ''),
+                billingType: editingSale.billingType || 'wholesale',
+                date: editingSale.saleDate ? new Date(editingSale.saleDate).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
+                includePreviousDue: true,
+                notes: editingSale.notes || ''
+            });
+            setSettlePieces(editingSale.settledPieces ? String(editingSale.settledPieces) : '');
+            setUserModifiedSettlePieces(true);
+            if (editingSale.items && editingSale.items.length > 0) {
+                setItems(editingSale.items.map(it => ({
+                    productId: it.productId ? String(it.productId) : '',
+                    description: it.description || '',
+                    pieces: it.pieces !== undefined && it.pieces !== null ? String(it.pieces) : '',
+                    grossWeight: it.grossWeight !== undefined ? String(it.grossWeight) : '',
+                    stoneWeight: it.stoneWeight !== undefined ? String(it.stoneWeight) : '',
+                    netWeight: it.netWeight !== undefined ? String(it.netWeight) : '',
+                    wastage: it.wastage !== undefined ? String(it.wastage) : '',
+                    touch: it.touch !== undefined ? String(it.touch) : '',
+                    laborRatePerKg: it.laborRatePerKg !== undefined ? String(it.laborRatePerKg) : ''
+                })));
+            }
+            if (editingSale.customer) {
+                setSelectedCustomer(editingSale.customer);
+            }
+        }
+    }, [editingSale]);
 
     const fetchCustomers = async () => {
         try {
@@ -354,9 +384,11 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
                 payload.notes += paymentNote;
             }
 
-            const response = await api.post('/product-billing/sales', payload);
+            const response = editingSale
+                ? await api.put(`/product-billing/sales/${editingSale.id}`, payload)
+                : await api.post('/product-billing/sales', payload);
             if (response.data.success) {
-                alert('Product Bill Created Successfully!');
+                alert(editingSale ? 'Product Bill Updated Successfully!' : 'Product Bill Created Successfully!');
                 if (onSaleCreated) onSaleCreated();
                 try {
                     generatePDF(response.data.data);
@@ -372,7 +404,7 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel }) {
     return (
         <div className="bg-white rounded-lg shadow-lg p-6 relative">
             <div className="flex justify-between items-center mb-6">
-                <h2 className="text-2xl font-bold text-gray-800">Create Product Bill</h2>
+                <h2 className="text-2xl font-bold text-gray-800">{editingSale ? 'Edit Product Bill' : 'Create Product Bill'}</h2>
                 <button onClick={onCancel} className="text-gray-500 hover:text-gray-700">Cancel</button>
             </div>
 

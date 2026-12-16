@@ -4,6 +4,7 @@ import api from '../../utils/api';
 import * as XLSX from 'xlsx';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { addUnifiedPdfHeader } from '../../utils/pdfHeader';
 import WholesaleDashboard from './WholesaleDashboard';
 import { BarChart3, FileText } from 'lucide-react';
 
@@ -106,18 +107,11 @@ const BullenLedger = () => {
 
   const exportToPDF = () => {
     const doc = new jsPDF('l', 'mm', 'a4');
-    const pageWidth = doc.internal.pageSize.getWidth();
-    let y = 14;
-
-    doc.setFontSize(16);
-    doc.setFont(undefined, 'bold');
-    doc.text('SBA SILVERS', pageWidth / 2, y, { align: 'center' });
-    y += 7;
-
-    doc.setFontSize(11);
-    doc.setFont(undefined, 'normal');
-    doc.text(`Wholesale Bullen Ledger: ${bullenName} | Generated: ${new Date().toLocaleDateString()}`, pageWidth / 2, y, { align: 'center' });
-    y += 6;
+    const y = addUnifiedPdfHeader(
+      doc,
+      'WHOLESALE BULLEN LEDGER',
+      `Bullen: ${bullenName} | Generated: ${new Date().toLocaleDateString()}`
+    );
 
     const head = [['Date', 'Type', 'From No', 'Weight (g)', 'Total Wt', 'Touch', 'Fine (g)', 'Bhav', 'Badal', 'Raw Silver', 'Total Silver', 'Gut Return', 'Total Amount', 'Taken Info', 'Description']];
 

@@ -3,6 +3,7 @@ import api from '../../utils/api';
 import * as XLSX from 'xlsx';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { addUnifiedPdfHeader } from '../../utils/pdfHeader';
 import { useNavigate } from 'react-router-dom'; 
 import { ClipboardList, BarChart3, FileText, Trash2, RefreshCw } from 'lucide-react';
 
@@ -478,22 +479,14 @@ const BullenSection = () => {
 
   const exportToPDF = () => {
     const doc = new jsPDF('l', 'mm', 'a4');
-    const pageWidth = doc.internal.pageSize.getWidth();
-    let y = 14;
-
-    // Header Title
-    doc.setFontSize(16);
-    doc.setFont(undefined, 'bold');
-    doc.text('SBA SILVERS', pageWidth / 2, y, { align: 'center' });
-    y += 7;
-
-    doc.setFontSize(11);
-    doc.setFont(undefined, 'normal');
     const typeTitle = activeType === 'type3'
       ? `Badala Report - ${activeSaleType === 'gut' ? 'Gut Badal' : activeSaleType === 'kach_to_kach' ? 'Kachi to Kachi Badal' : 'Kachi Badal'}`
       : `${activeSaleType === 'gut' ? 'Gut' : 'Kachi'} ${activeType === 'type1' ? 'Vikari (Sale)' : 'Kharedi (Purchase)'} Report`;
-    doc.text(`${typeTitle} | Date: ${new Date().toLocaleDateString()}`, pageWidth / 2, y, { align: 'center' });
-    y += 6;
+    const y = addUnifiedPdfHeader(
+      doc,
+      'REGULAR BULLEN REPORT',
+      `${typeTitle} | Date: ${new Date().toLocaleDateString()}`
+    );
 
     let head = [];
     let body = [];

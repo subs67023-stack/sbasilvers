@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { addUnifiedPdfHeader } from '../../utils/pdfHeader';
 import { formatDate } from '../../utils/dateUtils';
 import { FileText, Trash2 } from 'lucide-react';
 
@@ -107,32 +108,12 @@ const SalarySection = () => {
 
       // Header - small, modern and placed high up (compact)
       let y = 8;
-      doc.setFillColor(34, 197, 94); // Green accent top bar
-      doc.rect(14, y, pageWidth - 28, 1.5, 'F');
-      y += 7;
-
-      doc.setFontSize(15);
-      doc.setFont(undefined, 'bold');
-      doc.setTextColor(30, 41, 59);
-      doc.text('SBA SILVERS', 14, y);
-
-      doc.setFontSize(10);
-      doc.setFont(undefined, 'bold');
-      doc.setTextColor(34, 197, 94);
-      doc.text('SALARY PAYMENT VOUCHER', pageWidth - 14, y, { align: 'right' });
-      y += 5;
-
-      doc.setFontSize(8);
-      doc.setFont(undefined, 'normal');
-      doc.setTextColor(100);
-      doc.text(`Voucher No: SAL-${salary.id || Date.now()}`, 14, y);
-      doc.text(`Issue Date: ${formatDate(new Date())}`, pageWidth - 14, y, { align: 'right' });
-      y += 5;
-
-      // Divider line
-      doc.setDrawColor(220, 225, 230);
-      doc.line(14, y, pageWidth - 14, y);
-      y += 4;
+      y = addUnifiedPdfHeader(
+        doc,
+        'SALARY PAYMENT VOUCHER',
+        `Voucher No: SAL-${salary.id || Date.now()} | Issue Date: ${formatDate(new Date())}`,
+        { titleColor: [34, 197, 94] }
+      );
 
       // Employee Information Box
       autoTable(doc, {

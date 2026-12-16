@@ -1,5 +1,6 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { addUnifiedPdfHeader } from './pdfHeader';
 import { formatDate } from './dateUtils';
 
 /**
@@ -16,30 +17,12 @@ export const generateProductionBatchPDF = (batch) => {
     });
 
     const pageWidth = doc.internal.pageSize.getWidth();
-    let yPos = 7;
-
-    // Header Logo (if present)
-    try {
-      doc.addImage('/SBA2.jpg', 'JPEG', 12, yPos, 20, 13);
-    } catch (e) {
-      // Ignore if image missing
-    }
-
-    // Company Header (Compact)
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.text('|| Shree Dhuluba Prasan ||', pageWidth / 2, yPos + 4, { align: 'center' });
-
-    doc.setFontSize(9.5);
-    doc.setTextColor(30, 64, 175); // Royal Blue
-    doc.text('PRODUCTION BATCH & COSTING STATEMENT', pageWidth / 2, yPos + 8.5, { align: 'center' });
-
-    doc.setFontSize(7.5);
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(100);
-    doc.text('Raw Material Purchase, Jewelry Manufacturing & Profit / Cost Reduction Report', pageWidth / 2, yPos + 12, { align: 'center' });
-
-    yPos += 15;
+    let yPos = addUnifiedPdfHeader(
+      doc,
+      'PRODUCTION BATCH & COSTING STATEMENT',
+      'Raw Material Purchase, Jewelry Manufacturing & Profit / Cost Reduction Report',
+      { titleColor: [30, 64, 175] }
+    );
 
     // Batch Meta Details Box (Compact)
     const boxH = 16;

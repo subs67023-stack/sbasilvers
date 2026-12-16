@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import WholesaleDashboard from './WholesaleDashboard';
 import api from '../../utils/api';
+import { generateJamaKharchSilverPDF } from '../../utils/jamaKharchPdfGenerator';
 import * as XLSX from 'xlsx';
 import { Gem, Download, Upload, ScrollText, BarChart3, Plus, Sparkles, Coins, Save, FileText, Pencil, Trash2, Calendar, Users, X } from 'lucide-react';
 
@@ -261,22 +262,12 @@ const JamaKharchSilver = () => {
     }
   };
 
-  const handleDownloadPDF = async () => {
-    try {
-      const response = await api.get('/wholesale-jama-kharch/silver/pdf', {
-        responseType: 'blob'
-      });
-      const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `wholesale-silver-report-${getTodayDate()}.pdf`);
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-    } catch (error) {
-      console.error('Error downloading PDF:', error);
-      alert('Failed to download PDF');
-    }
+  const handleDownloadPDF = () => {
+    generateJamaKharchSilverPDF(
+      filteredTransactions,
+      'WHOLESALE SILVER JAMA / KHARCH REPORT',
+      `wholesale-silver-report-${getTodayDate()}.pdf`
+    );
   };
 
   const exportToExcel = () => {
@@ -1108,8 +1099,8 @@ const JamaKharchSilver = () => {
                       className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm font-bold"
                       required
                     >
-                      <option value="JAMA" className="text-emerald-700 font-bold"><Download className="w-4 h-4 inline-block" /> JAMA (आवक)</option>
-                      <option value="KHARCHA" className="text-rose-700 font-bold"><Upload className="w-4 h-4 inline-block" /> KHARCHA (जावक)</option>
+                      <option value="JAMA" className="text-emerald-700 font-bold">JAMA (आवक)</option>
+                      <option value="KHARCHA" className="text-rose-700 font-bold">KHARCHA (जावक)</option>
                     </select>
                   </div>
                 </div>

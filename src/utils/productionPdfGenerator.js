@@ -1,5 +1,6 @@
 import jsPDF from 'jspdf';
-import 'jspdf-autotable';
+import autoTable from 'jspdf-autotable';
+import { addUnifiedPdfHeader } from './pdfHeader';
 import { formatDate } from './dateUtils';
 
 /**
@@ -16,23 +17,7 @@ export const generateProductionPDF = (saleData) => {
 
   // ========== HEADER SECTION (Compact & Moved Up) ==========
   
-  // Add logo if available
-  try {
-    const logo = '/SBA2.jpg';
-    doc.addImage(logo, 'JPEG', margin, yPos, 20, 13);
-  } catch (error) {
-    // console.log('Logo not found, skipping...');
-  }
-
-  // Company Name (Center)
-  doc.setFontSize(10.5);
-  doc.setFont('helvetica', 'bold');
-  doc.text('|| SHREE DHULUBA PRASAN ||', pageWidth / 2, yPos + 4, { align: 'center' });
-  
-  doc.setFontSize(9.5);
-  doc.text('ESTIMATE', pageWidth / 2, yPos + 9, { align: 'center' });
-
-  yPos += 15;
+  yPos = addUnifiedPdfHeader(doc, 'ESTIMATE');
 
   // ========== CUSTOMER & VOUCHER DETAILS (TWO COLUMNS - COMPACT) ==========
   
@@ -110,7 +95,7 @@ export const generateProductionPDF = (saleData) => {
     { content: totals.amount.toFixed(2), styles: { fontStyle: 'bold' } }
   ]);
 
-  doc.autoTable({
+  autoTable(doc, {
     startY: yPos,
     head: [[
       'Description',
@@ -290,7 +275,7 @@ export const generateCustomerLedgerPDF = (customerData) => {
       `₹${parseFloat(sale.pendingAmount || 0).toFixed(2)}`
     ]);
 
-    doc.autoTable({
+    autoTable(doc, {
       startY: yPos,
       head: [['Voucher No', 'Date', 'Silver (gm)', 'Amount', 'Pending Silver', 'Pending Amount']],
       body: tableData,

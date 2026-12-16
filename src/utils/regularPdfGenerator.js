@@ -1,5 +1,6 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { addUnifiedPdfHeader } from './pdfHeader';
 import { formatDate } from './dateUtils';
 
 export const generateRegularPDF = sale => {
@@ -12,27 +13,7 @@ export const generateRegularPDF = sale => {
 
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
-    let yPosition = 7;
-
-    // ===== HEADER SECTION (Compact & Moved Up) =====
-    const logoPath = '/SBA2.jpg';
-    try {
-      doc.addImage(logoPath, 'JPEG', 10, yPosition, 20, 13);
-    } catch (error) {
-      // console.log('Logo not found');
-    }
-
-    doc.setFontSize(8);
-    doc.setFont(undefined, 'bold');
-    doc.text('|| Shree Dhuluba Prasan ||', pageWidth / 2, yPosition + 4, { align: 'center' });
-
-    doc.setFontSize(11);
-    doc.text('REGULAR BILLING INVOICE', pageWidth / 2, yPosition + 9, { align: 'center' });
-
-    doc.setFontSize(8.5);
-    doc.setFont(undefined, 'normal');
-
-    yPosition += 15;
+    let yPosition = addUnifiedPdfHeader(doc, 'REGULAR BILLING INVOICE');
 
     // Customer Details (Left) & Voucher / Date (Right)
     doc.setFont(undefined, 'bold');

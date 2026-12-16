@@ -95,17 +95,17 @@ export const generateGSTBillPDF = async (bill) => {
 
         // 2. Receiver / Transport Boxes
         const boxTopOffset = headerTopOffset + 18;
-        const leftBoxX = 123;
-        const rightBoxX = 420;
+        const leftBoxX = 125;
+        const rightBoxX = 430;
 
-        // REFINED SPACING: Reduced to 12 to match template lines
-        const lineSpacing = 11;
+        // REFINED SPACING: Match template lines
+        const lineSpacing = 10.6;
 
         // LEFT BOX (Receiver)
         const cleanAddress = (bill.customer?.address || '').replace(/\n/g, ', ').substring(0, 45);
 
         // Line 0: Name
-        drawText(bill.customer?.name, leftBoxX, boxTopOffset, 9, philosopherFont); // Was Bold
+        drawText(bill.customer?.name, leftBoxX, boxTopOffset, 9, philosopherFont);
         // Line 1: Address
         drawText(cleanAddress, leftBoxX, boxTopOffset + lineSpacing, 9);
         // Line 2: PAN
@@ -118,8 +118,8 @@ export const generateGSTBillPDF = async (bill) => {
         drawText(bill.customer?.phone || '', leftBoxX, boxTopOffset + (lineSpacing * 5), 9);
 
         // Line 6: State & Code 
-        const stateOffset = boxTopOffset - 2 + (lineSpacing * 6);
-        drawText(bill.state, 123, stateOffset + 2, 9); // Check visual if 100 X is correct for label
+        const stateOffset = boxTopOffset - 1 + (lineSpacing * 6);
+        drawText(bill.state, 125, stateOffset, 9);
         drawText(bill.stateCode, 270, stateOffset, 9);
 
         // RIGHT BOX (Transport)
@@ -137,19 +137,21 @@ export const generateGSTBillPDF = async (bill) => {
         let currentYOffset = 360;
         const rowHeight = 22;
 
-        const xSr = 50;
-        const xDesc = 65;
-        const xHsn = 315;
-        const xQty = 350;
-        const xRate = 400;
-        const xPer = 450;
-        const xAmt = 495;
+        const xSr = 54;
+        const xDesc = 68;
+        const xHsn = 311;
+        const xQty = 358;
+        const xRate = 412;
+        const xPer = 458;
+        const xAmt = 496;
 
         const items = bill.items || [];
         items.forEach((item, index) => {
+            const hsnText = item.hsn ? String(item.hsn) : '';
+            const hsnSize = hsnText.length > 8 ? 7.5 : 8.5;
             drawText((index + 1).toString(), xSr, currentYOffset, 9);
             drawText(item.description, xDesc, currentYOffset, 9);
-            drawText(item.hsn, xHsn, currentYOffset, 9);
+            drawText(hsnText, xHsn, currentYOffset, hsnSize);
             drawText(item.quantity.toString(), xQty, currentYOffset, 9);
             drawText(item.ratePerGm.toString(), xRate, currentYOffset, 9);
             drawText("gm", xPer, currentYOffset, 9);
@@ -158,33 +160,25 @@ export const generateGSTBillPDF = async (bill) => {
         });
 
 
-        // 4. Footer
-        const footerOffset = 610;
+        // 4. Footer & Totals Row
+        const totalRowOffset = 576;
+        drawText(parseFloat(bill.totalQuantity || 0).toFixed(3), xQty, totalRowOffset, 9, philosopherFont);
+        drawText(parseFloat(bill.totalAmount || 0).toFixed(2), xAmt, totalRowOffset, 9, philosopherFont);
 
-        const taxX = 530;
-        if (parseFloat(bill.sgstAmount) > 0) drawText(parseFloat(bill.sgstAmount).toFixed(2), taxX - 35, footerOffset + 5, 10);
-        if (parseFloat(bill.cgstAmount) > 0) drawText(parseFloat(bill.cgstAmount).toFixed(2), taxX - 35, footerOffset + 18, 10);
-        if (parseFloat(bill.igstAmount) > 0) drawText(parseFloat(bill.igstAmount).toFixed(2), taxX - 35, footerOffset + 35, 10);
+        const taxX = 496;
+        if (parseFloat(bill.sgstAmount) > 0) drawText(parseFloat(bill.sgstAmount).toFixed(2), taxX, 597, 9.5);
+        if (parseFloat(bill.cgstAmount) > 0) drawText(parseFloat(bill.cgstAmount).toFixed(2), taxX, 612, 9.5);
+        if (parseFloat(bill.igstAmount) > 0) drawText(parseFloat(bill.igstAmount).toFixed(2), taxX, 627, 9.5);
 
-        drawText(bill.grandTotal.toString(), taxX - 35, footerOffset + 55, 10, philosopherFont); // Was Bold
+        drawText(parseFloat(bill.grandTotal || 0).toFixed(2), taxX, 646, 9.5, philosopherFont);
 
         // Payment Mode
-        let paymentText = bill.paymentMode || '-';
-        if (bill.paymentDate) {
-            paymentText += ``;
-        }
-        drawText(paymentText, 127, footerOffset + 53, 9);
-        //drawText(formatDate(bill.paymentDate), 219, footerOffset + 53, 9);
-
-        // --- TOTALS ROW (New) ---
-        // Placing Total Quantity and Total Amount in the "Total" row below items
-        const totalRowOffset = 595; // Estimated Y for the Total row
-        drawText(parseFloat(bill.totalQuantity || 0).toFixed(3), xQty, totalRowOffset, 9, philosopherFont); // Was Bold
-        drawText(parseFloat(bill.totalAmount || 0).toFixed(2), xAmt, totalRowOffset, 9, philosopherFont); // Was Bold
+        const paymentText = bill.paymentMode || '-';
+        drawText(paymentText, 128, 646, 9);
 
         // Words
         const words = `${bill.amountInWords || numberToWords(bill.grandTotal)}`;
-        drawText(words, 165, footerOffset + 80, 9, philosopherFont); // Was Bold
+        drawText(words, 175, 670, 8.5, philosopherFont);
 
         const pdfBytes = await pdfDoc.save();
         const blob = new Blob([pdfBytes], { type: 'application/pdf' });

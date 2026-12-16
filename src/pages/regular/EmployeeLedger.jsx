@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import api from '../../utils/api';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { addUnifiedPdfHeader } from '../../utils/pdfHeader';
 import RegularDashboard from './RegularDashboard';
 import { formatDate } from '../../utils/dateUtils';
 import { BarChart3 } from 'lucide-react';
@@ -70,25 +71,11 @@ const EmployeeLedger = () => {
 const exportToPDF = () => {
   const doc = new jsPDF('l', 'mm', 'a4'); // landscape mode
   const pageWidth = doc.internal.pageSize.getWidth();
-  let yPosition = 10;
-
-  // --- HEADER SECTION ---
-  doc.setFontSize(16);
-  doc.setFont(undefined, 'bold');
-  doc.setTextColor(30, 41, 59);
-  doc.text('SBA SILVERS', 14, yPosition);
-
-  doc.setFontSize(9);
-  doc.setFont(undefined, 'normal');
-  doc.setTextColor(100);
-  doc.text(`Generated on: ${formatDate(new Date())}`, pageWidth - 14, yPosition, { align: 'right' });
-  doc.setTextColor(0);
-  yPosition += 6;
-
-  doc.setFontSize(12);
-  doc.setFont(undefined, 'bold');
-  doc.text(`Employee Ledger: ${employee?.name || 'N/A'}`, 14, yPosition);
-  yPosition += 7;
+  let yPosition = addUnifiedPdfHeader(
+    doc,
+    `EMPLOYEE LEDGER: ${employee?.name || 'N/A'}`,
+    `Generated on: ${formatDate(new Date())}`
+  );
 
   // Employee Info
   doc.setFontSize(11);

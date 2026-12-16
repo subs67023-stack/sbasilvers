@@ -1,30 +1,21 @@
 import jsPDF from 'jspdf';
-import 'jspdf-autotable';
+import autoTable from 'jspdf-autotable';
+import { addUnifiedPdfHeader } from './pdfHeader';
 import { formatDate } from './dateUtils';
 
 export const generateBillPDF = (sale, customer) => {
   const doc = new jsPDF();
 
-  // Company header (Compact & Moved Up)
-  doc.setFillColor(25, 47, 89); // Navy blue
-  doc.rect(0, 0, 210, 16, 'F');
-  
-  doc.setTextColor(255, 255, 255);
-  doc.setFontSize(13);
-  doc.setFont(undefined, 'bold');
-  doc.text('BILLING', 105, 10.5, { align: 'center' });
-  
-  doc.setFontSize(8.5);
-  doc.setFont(undefined, 'normal');
-  doc.text(`Date: ${formatDate(sale.saleDate)}`, 195, 10.5, { align: 'right' });
+  let yPos = addUnifiedPdfHeader(doc, 'BILLING', `Date: ${formatDate(sale.saleDate)}`);
 
   // Customer info (Compact)
   doc.setTextColor(0, 0, 0);
   doc.setFontSize(10);
   doc.setFont(undefined, 'bold');
-  doc.text(`Customer: ${customer.name}`, 14, 22);
+  doc.text(`Customer: ${customer.name}`, 14, yPos);
   doc.setFont(undefined, 'normal');
-  doc.text(`Billing Date: ${formatDate(sale.saleDate)}`, 195, 22, { align: 'right' });
+  doc.text(`Billing Date: ${formatDate(sale.saleDate)}`, 195, yPos, { align: 'right' });
+  yPos += 5;
 
   // Table data
   const tableData = sale.items.map(item => [
@@ -40,8 +31,8 @@ export const generateBillPDF = (sale, customer) => {
   ]);
 
   // Add table
-  doc.autoTable({
-    startY: 27,
+  autoTable(doc, {
+    startY: yPos,
     head: [['Product', 'Net Wt', 'Price', 'Touch', 'Wastage', 'Hi/Hob', 'Labour', 'Silver', 'Amount']],
     body: tableData,
     theme: 'grid',

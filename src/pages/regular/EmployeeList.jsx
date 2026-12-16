@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import api from '../../utils/api';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { addUnifiedPdfHeader } from '../../utils/pdfHeader';
 import { formatDate } from '../../utils/dateUtils';
 import { FileText, ClipboardList, Trash2 } from 'lucide-react';
 
@@ -81,29 +82,11 @@ const EmployeeList = () => {
 
   const exportToPDF = () => {
     const doc = new jsPDF('p', 'mm', 'a4');
-    const pageWidth = doc.internal.pageSize.getWidth();
-    let yPosition = 8; // Compact raised header
-
-    // Header Title
-    doc.setFontSize(16);
-    doc.setFont(undefined, 'bold');
-    doc.setTextColor(30, 41, 59);
-    doc.text('SBA SILVERS', 14, yPosition);
-
-    // Subtitle / Date
-    doc.setFontSize(9);
-    doc.setFont(undefined, 'normal');
-    doc.setTextColor(100);
-    doc.text(`Generated on: ${formatDate(new Date())} | Total Employees: ${filteredEmployees.length}`, pageWidth - 14, yPosition, { align: 'right' });
-    doc.setTextColor(0);
-
-    yPosition += 6;
-
-    doc.setFontSize(11);
-    doc.setFont(undefined, 'bold');
-    doc.text('Employee Directory & Baki Report', 14, yPosition);
-
-    yPosition += 6;
+    let yPosition = addUnifiedPdfHeader(
+      doc,
+      'EMPLOYEE DIRECTORY & BAKI REPORT',
+      `Generated on: ${formatDate(new Date())} | Total Employees: ${filteredEmployees.length}`
+    );
 
     const totalBaki = filteredEmployees.reduce((sum, emp) => sum + (parseFloat(emp.bakiAmount) || 0), 0);
 

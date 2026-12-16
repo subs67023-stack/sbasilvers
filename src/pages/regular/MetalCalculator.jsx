@@ -3,6 +3,7 @@ import RegularDashboard from './RegularDashboard';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import autoTable from 'jspdf-autotable';
+import { addUnifiedPdfHeader } from '../../utils/pdfHeader';
 import { BarChart3, CircleDot, Check, FileText, Plus, X } from 'lucide-react';
 
 
@@ -323,10 +324,11 @@ const MetalCalculator = () => {
     const { name } = type1Data;
     const r = type1Result;
 
-    doc.setFontSize(16);
-    doc.text(name || 'Silver Calculation', 15, 15);
-    doc.setFontSize(12);
-    doc.text('Metal Calculator Type 1 - Multi-Batch Purity Adjustment', 15, 25);
+    const startY = addUnifiedPdfHeader(
+      doc,
+      name || 'SILVER CALCULATION',
+      'Metal Calculator Type 1 - Multi-Batch Purity Adjustment'
+    );
 
     const batchRows = r.batchDetails.map(b => [
       `Batch ${b.batchNumber}`,
@@ -336,7 +338,7 @@ const MetalCalculator = () => {
     ]);
 
     autoTable(doc, {
-      startY: 35,
+      startY,
       head: [['Batch', 'Weight', 'Purity', 'Pure Silver']],
       body: batchRows,
       theme: 'grid',
@@ -388,10 +390,11 @@ const MetalCalculator = () => {
     const { pureSilverWeight, targetPurity, name } = type2Data;
     const r = type2Result;
 
-    doc.setFontSize(16);
-    doc.text(name || 'Silver Calculation', 15, 15);
-    doc.setFontSize(12);
-    doc.text('Metal Calculator Type 2 - Dilution', 15, 25);
+    const startY = addUnifiedPdfHeader(
+      doc,
+      name || 'SILVER CALCULATION',
+      'Metal Calculator Type 2 - Dilution'
+    );
 
     const columns = [{ header: 'Field', dataKey: 'field' }, { header: 'Value', dataKey: 'value' }];
 
@@ -403,7 +406,7 @@ const MetalCalculator = () => {
     ];
 
     autoTable(doc, {
-      startY: 30,
+      startY,
       head: [columns.map(c => c.header)],
       body: rows.map(row => [row.field, row.value]),
       theme: 'grid',
@@ -427,16 +430,15 @@ const MetalCalculator = () => {
     const grandTotalWeight = calculatedBatchWeight + totalAddedWeight;
     const grandTotalFine = calculatedBatchFine + totalAddedFine;
 
-    doc.setFontSize(16);
-    doc.text(name || 'Silver Calculation', 15, 15);
-    doc.setFontSize(11);
-    doc.setTextColor(100);
-    doc.text(`Dak Mel (${r.targetPurity}%) Calculation & Combined Silver Report | Date: ${new Date().toLocaleDateString('en-IN')}`, 15, 23);
-    doc.setTextColor(0);
+    const startY = addUnifiedPdfHeader(
+      doc,
+      name || 'SILVER CALCULATION',
+      `Dak Mel (${r.targetPurity}%) Calculation & Combined Silver Report | Date: ${new Date().toLocaleDateString('en-IN')}`
+    );
 
     // Section 1: Calculation Details
-    doc.setFontSize(12);
-    doc.text('1. Calculation Details (Newly Prepared Batch)', 15, 32);
+    doc.setFontSize(11);
+    doc.text('1. Calculation Details (Newly Prepared Batch)', 15, startY);
 
     const calcRows = [
       ['Initial Pure Silver Weight', `${r.pureSilver} g`],
@@ -449,7 +451,7 @@ const MetalCalculator = () => {
     ];
 
     autoTable(doc, {
-      startY: 36,
+      startY: startY + 4,
       head: [['Parameter', 'Value']],
       body: calcRows,
       theme: 'grid',
@@ -533,16 +535,15 @@ const MetalCalculator = () => {
     const grandTotalWeight = calculatedBatchWeight + totalAddedWeight;
     const grandTotalFine = calculatedBatchFine + totalAddedFine;
 
-    doc.setFontSize(16);
-    doc.text(name || 'Silver Calculation', 15, 15);
-    doc.setFontSize(11);
-    doc.setTextColor(100);
-    doc.text(`Dakh Mel 37% Calculation & Combined Silver Report | Date: ${new Date().toLocaleDateString('en-IN')}`, 15, 23);
-    doc.setTextColor(0);
+    const startY = addUnifiedPdfHeader(
+      doc,
+      name || 'SILVER CALCULATION',
+      `Dakh Mel 37% Calculation & Combined Silver Report | Date: ${new Date().toLocaleDateString('en-IN')}`
+    );
 
     // Section 1: Calculation Details
-    doc.setFontSize(12);
-    doc.text('1. Calculation Details (Newly Prepared Batch)', 15, 32);
+    doc.setFontSize(11);
+    doc.text('1. Calculation Details (Newly Prepared Batch)', 15, startY);
 
     const calcRows = [
       ['Input Silver Weight', `${r.inputWeight} g`],
@@ -559,7 +560,7 @@ const MetalCalculator = () => {
     ];
 
     autoTable(doc, {
-      startY: 36,
+      startY: startY + 4,
       head: [['Parameter', 'Value']],
       body: calcRows,
       theme: 'grid',

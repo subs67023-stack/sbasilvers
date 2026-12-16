@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../utils/api';
-import { X } from 'lucide-react';
+import { generateWholesaleCustomerLedgerPDF } from '../../utils/customerLedgerPdfGenerator';
+import { X, FileText } from 'lucide-react';
 
 export default function CustomerLedgerModal({ customer, onClose }) {
   const [transactions, setTransactions] = useState([]);
@@ -53,12 +54,21 @@ export default function CustomerLedgerModal({ customer, onClose }) {
                 <h2 className="text-2xl font-bold">Customer Ledger</h2>
                 <p className="text-sm opacity-90">{customer.name} - {customer.phone}</p>
               </div>
-              <button
-                onClick={onClose}
-                className="text-white hover:bg-white/20 rounded-full p-2 transition"
-              >
-                <X className="w-4 h-4 inline-block" />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => generateWholesaleCustomerLedgerPDF(transactions, customer)}
+                  className="bg-white text-purple-700 hover:bg-purple-50 px-3 py-1.5 rounded-lg font-semibold text-sm inline-flex items-center gap-1.5 shadow-sm transition"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>Download PDF</span>
+                </button>
+                <button
+                  onClick={onClose}
+                  className="text-white hover:bg-white/20 rounded-full p-2 transition"
+                >
+                  <X className="w-4 h-4 inline-block" />
+                </button>
+              </div>
             </div>
           </div>
 
