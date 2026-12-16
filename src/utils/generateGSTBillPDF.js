@@ -142,7 +142,7 @@ export const generateGSTBillPDF = async (bill) => {
         const xHsn = 307;
         const xQty = 352;
         const xRate = 400;
-        const xPer = 451;
+        const xPer = 449;
         const xAmt = 484;
 
         const items = bill.items || [];
@@ -184,7 +184,7 @@ export const generateGSTBillPDF = async (bill) => {
 
         // Words
         const words = `${bill.amountInWords || numberToWords(bill.grandTotal)}`;
-        drawText(words, 185, 675, 8.5, philosopherFont);
+        drawText(words, 189, 675, 8.5, philosopherFont);
 
         const pdfBytes = await pdfDoc.save();
         const blob = new Blob([pdfBytes], { type: 'application/pdf' });
