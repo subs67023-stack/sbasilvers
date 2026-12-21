@@ -270,10 +270,10 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel, edit
     const totals = calculateTotals();
 
     useEffect(() => {
-        if (!userModifiedSettlePieces && totals.totalPieces > 0) {
-            setSettlePieces(totals.totalPieces.toString());
+        if (!userModifiedSettlePieces && totals.totalSilverWeight > 0) {
+            setSettlePieces(totals.totalSilverWeight.toString());
         }
-    }, [totals.totalPieces, userModifiedSettlePieces]);
+    }, [totals.totalSilverWeight, userModifiedSettlePieces]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -372,7 +372,7 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel, edit
             };
 
             if (pcsToSettle > 0) {
-                payload.notes = (payload.notes ? payload.notes + '\n' : '') + `[Settled Pieces]: ${pcsToSettle} pcs`;
+                payload.notes = (payload.notes ? payload.notes + '\n' : '') + `[Settled Silver]: ${pcsToSettle} g`;
             }
 
             // Append detailed payment info to notes if silver payments exist
@@ -512,14 +512,14 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel, edit
                 <div className="bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-lg border border-green-200">
                     <h3 className="text-lg font-bold mb-4 text-gray-800">Payment</h3>
 
-                    {/* Pieces Settle UI */}
+                    {/* Silver Settle UI */}
                     <div className="bg-white p-3 rounded-lg border border-blue-200 mb-4 shadow-sm">
                         <div className="flex justify-between items-center mb-1">
                             <label className="block text-xs font-bold text-blue-900">
-                                Settle Pcs (Pieces Settled)
+                                Silver Settled (g)
                             </label>
                             <span className="text-xs text-blue-700 font-medium">
-                                Total Pcs Sold: <b>{totals.totalPieces} pcs</b>
+                                Total Silver Sold: <b>{totals.totalSilverWeight} g</b>
                             </span>
                         </div>
                         <input
@@ -531,10 +531,10 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel, edit
                                 setUserModifiedSettlePieces(true);
                             }}
                             className="w-full p-2 border rounded font-bold text-base text-blue-900 bg-white focus:ring-2 focus:ring-blue-500"
-                            placeholder="Pieces settled with this bill"
+                            placeholder="Grams of silver settled with this bill"
                         />
                         <p className="text-[11px] text-gray-500 mt-1">
-                            Pieces sold in this bill that are settled with this payment.
+                            Grams of silver sold in this bill that are settled with this payment.
                         </p>
                     </div>
 
@@ -672,19 +672,19 @@ export default function ProductCreateSaleSection({ onSaleCreated, onCancel, edit
                                 <span>Bal. Labor</span>
                                 <span>₹{totals.balanceLabor}</span>
                             </div>
-                            {/* Pieces Summary */}
+                            {/* Silver Settled Summary */}
                             <div className="border-t pt-2 mt-2 space-y-1">
                                 <div className="flex justify-between text-xs text-blue-900">
-                                    <span>Total Pcs Sold:</span>
-                                    <span className="font-bold">{totals.totalPieces} pcs</span>
+                                    <span>Total Silver Sold:</span>
+                                    <span className="font-bold">{totals.totalSilverWeight} g</span>
                                 </div>
                                 <div className="flex justify-between text-xs text-green-700">
-                                    <span>- Settled Pcs:</span>
-                                    <span className="font-bold">{parseInt(settlePieces) || 0} pcs</span>
+                                    <span>- Settled Silver:</span>
+                                    <span className="font-bold">{parseInt(settlePieces) || 0} g</span>
                                 </div>
                                 <div className="flex justify-between text-xs text-orange-700 font-semibold">
-                                    <span>Unsettled Pcs:</span>
-                                    <span>{Math.max(0, totals.totalPieces - (parseInt(settlePieces) || 0))} pcs</span>
+                                    <span>Unsettled Silver:</span>
+                                    <span>{Math.max(0, totals.totalSilverWeight - (parseInt(settlePieces) || 0))} g</span>
                                 </div>
                             </div>
                         </div>

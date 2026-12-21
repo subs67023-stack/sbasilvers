@@ -204,7 +204,7 @@ export default function ProductSalesListSection() {
                                             <th className="border p-2 text-left">Date</th>
                                             <th className="border p-2 text-left">Voucher</th>
                                             <th className="border p-2 text-left">Customer</th>
-                                            <th className="border p-2 text-center">Pcs (Sold/Set)</th>
+                                            <th className="border p-2 text-center">Silver Sold (g)</th>
                                             <th className="border p-2 text-right">Total Silver</th>
                                             <th className="border p-2 text-right">Total Amount</th>
                                             <th className="border p-2 text-right">Bal Silver</th>
@@ -228,11 +228,11 @@ export default function ProductSalesListSection() {
                                                 </td>
                                                 <td className="border p-2 text-center">
                                                     <div className="font-semibold text-gray-800">
-                                                        {sale.totalPieces || sale.items?.reduce((s, i) => s + (parseInt(i.pieces) || 0), 0) || 0}
+                                                        {parseFloat(sale.totalSilverWeight || 0).toFixed(2)} g
                                                     </div>
                                                     {parseInt(sale.settledPieces) > 0 && (
                                                         <span className="text-[10px] text-green-700 bg-green-50 px-1 py-0.5 rounded border border-green-200 block mt-0.5">
-                                                            {sale.settledPieces} settled
+                                                            {sale.settledPieces} g settled
                                                         </span>
                                                     )}
                                                 </td>

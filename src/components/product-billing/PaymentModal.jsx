@@ -25,21 +25,17 @@ export default function ProductPaymentModal({ open, sale, onClose, onUpdate }) {
         fine: ''
     });
 
-    const totalPcsSold = sale?.totalPieces > 0
-        ? parseInt(sale.totalPieces)
-        : (sale?.items?.reduce((sum, item) => sum + (parseInt(item.pieces) || 0), 0) || 0);
+    const totalSilverSold = Math.round(parseFloat(sale?.totalSilverWeight || 0));
 
     const alreadySettled = parseInt(sale?.settledPieces) || 0;
-    const remainingPcs = Math.max(0, totalPcsSold - alreadySettled);
+    const remainingSilverToSettle = Math.max(0, totalSilverSold - alreadySettled);
 
     useEffect(() => {
         if (sale && open) {
-            const total = sale.totalPieces > 0
-                ? parseInt(sale.totalPieces)
-                : (sale.items?.reduce((sum, item) => sum + (parseInt(item.pieces) || 0), 0) || 0);
+            const total = Math.round(parseFloat(sale.totalSilverWeight || 0));
             const settled = parseInt(sale.settledPieces) || 0;
             const rem = Math.max(0, total - settled);
-            // Default to remaining pcs if any, otherwise total pcs
+            // Default to remaining silver (g) if any, otherwise total silver (g)
             setSettlePieces(rem > 0 ? rem.toString() : (total > 0 ? total.toString() : ''));
         }
     }, [sale, open]);
@@ -161,21 +157,21 @@ export default function ProductPaymentModal({ open, sale, onClose, onUpdate }) {
                             Silver Due: {Math.round(parseFloat(sale.balanceSilver || 0))} g
                         </div>
                         <div className="text-blue-700 font-bold text-xs">
-                            Pcs Sold: {totalPcsSold}
-                            {alreadySettled > 0 && <span className="block text-[10px] text-green-700 font-normal">({alreadySettled} settled)</span>}
+                            Silver Sold: {totalSilverSold} g
+                            {alreadySettled > 0 && <span className="block text-[10px] text-green-700 font-normal">({alreadySettled} g settled)</span>}
                         </div>
                     </div>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
-                    {/* Pieces Settle UI */}
+                    {/* Silver Settle UI */}
                     <div className="bg-blue-50 p-3 rounded border border-blue-200">
                         <div className="flex justify-between items-center mb-1">
                             <label className="block text-xs font-bold text-blue-900">
-                                Settle Pcs (Pieces Settled)
+                                Silver Settled (g)
                             </label>
                             <span className="text-xs text-blue-700 font-medium">
-                                Sold: <b>{totalPcsSold} pcs</b> {alreadySettled > 0 && `| Remaining: ${remainingPcs} pcs`}
+                                Sold: <b>{totalSilverSold} g</b> {alreadySettled > 0 && `| Remaining: ${remainingSilverToSettle} g`}
                             </span>
                         </div>
                         <input
@@ -184,10 +180,10 @@ export default function ProductPaymentModal({ open, sale, onClose, onUpdate }) {
                             value={settlePieces}
                             onChange={e => setSettlePieces(e.target.value)}
                             className="w-full p-2 border rounded font-bold text-base text-blue-900 bg-white focus:ring-2 focus:ring-blue-500"
-                            placeholder="Enter pieces settled"
+                            placeholder="Enter grams of silver settled"
                         />
                         <p className="text-[11px] text-gray-500 mt-1">
-                            Pieces sold in this bill that are settled with this payment.
+                            Grams of silver sold in this bill that are settled with this payment.
                         </p>
                     </div>
 
